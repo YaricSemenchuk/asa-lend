@@ -155,8 +155,7 @@ language. It repeats what the terms promise, so change it together with them.
 The Yearly switch starts on, as in the design, and changes the price on the card,
 the note in the head of the table and the Price row. "Talk to sales" opens a short
 form that posts to `/api/demo` with `source: "Talk to sales (pricing)"`; the team's
-chat titles the request by it. The form has no frame: it is made of the parts of
-"Book a demo".
+chat titles the request by it. Its frames are on the page "Log In & Book a demo".
 
 `icons/pricing.svg` is a sprite of the Figma icons. `img/plan-bg*.webp` is the sky
 of "Safe", baked for the Enterprise card.
@@ -172,10 +171,11 @@ deploy. While the CMS is down the last pages stay up.
 every item opens with a bold label is not bulleted: two such items are paragraphs,
 more are a grey card.
 
-`src/content/blog.ts` holds what the CMS has no field for, both optional: a cover
-drawn for a post (`covers`, by slug), and short names for the headings in "On this
-page" (`shortHeadings`). Without them a post shows its CMS cover and its full
-headings.
+`src/content/blog.ts` holds what the design has and the CMS does not, all optional:
+for a post, by slug (`edits`), the drawn covers, the words on its card and the day,
+and short names for the headings in "On this page" (`shortHeadings`). They win over
+the CMS: to change the day of such a post, change it there. Without them a post
+shows its CMS cover, title, day and full headings.
 
 ## Legal
 

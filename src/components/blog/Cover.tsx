@@ -1,10 +1,10 @@
-import { covers } from "@/content/blog";
+import { edits } from "@/content/blog";
 import { pictureUrl, type Post } from "@/lib/posts";
 import s from "./Blog.module.css";
 
 /** The picture of a post, in the list (`card`) or over the article (`post`). */
 export function Cover({ post, variant }: { post: Post; variant: "card" | "post" }) {
-  const drawn = covers[post.slug];
+  const drawn = edits[post.slug]?.cover;
   const src = drawn?.[variant] ?? pictureUrl(post.cover);
   if (!src) return null;
 

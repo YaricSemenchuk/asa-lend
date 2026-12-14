@@ -17,12 +17,13 @@ export type Part =
   | { kind: "cta"; title?: string; text?: string; label: string; href: string };
 
 const BOLD = /^\*\*([^*]+)\*\*$/;
-const LABELLED = /^\*\*[^*]+\*\*/;
+const LABEL = /^\*\*([^*]+)\*\*/;
 
 /**
  * The CMS blocks as the article lays them out. Lists where every item opens with
  * a bold label are not bullets in the design: one or two of them read as
- * paragraphs, more make a grey card, titled by an all-bold line before it.
+ * paragraphs, more make a grey card, titled by an all-bold line before it. The
+ * labels themselves are plain there, so the asterisks go.
  */
 export function layOut(blocks: Block[] = []): Part[] {
   const parts: Part[] = [];
@@ -56,9 +57,10 @@ export function layOut(blocks: Block[] = []): Part[] {
         break;
 
       case "list": {
-        const items = (block.items ?? []).filter((item) => item.trim());
-        if (!items.length) break;
-        if (block.ordered || !items.every((item) => LABELLED.test(item))) {
+        const source = (block.items ?? []).filter((item) => item.trim());
+        if (!source.length) break;
+        const items = source.map((item) => item.replace(LABEL, "$1"));
+        if (block.ordered || !source.every((item) => LABEL.test(item))) {
           parts.push({ kind: "list", ordered: !!block.ordered, items });
         } else if (items.length < 3) {
           parts.push(...items.map((text) => ({ kind: "text" as const, text })));

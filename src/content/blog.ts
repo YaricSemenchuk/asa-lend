@@ -19,18 +19,33 @@ export const blog = {
 };
 
 /**
- * Covers drawn for the site, by the post's slug: one for the list, one for the
- * article and one for phones. Any other post shows the cover set in the CMS.
+ * What the design has for a post and the CMS does not, by slug; every part wins
+ * over the CMS. A post without an entry shows its CMS cover, title and day.
  */
-export const covers: Record<
+export const edits: Record<
   string,
-  { card: string; post: string; phone: string; alt: string }
+  {
+    /** Drawn covers: for the list, for the article and for phones. */
+    cover?: { card: string; post: string; phone: string; alt: string };
+    /** The words on the card in the list; the article keeps its own. */
+    card?: { title: string; excerpt: string };
+    /** The day on the page, YYYY-MM-DD. */
+    date?: string;
+  }
 > = {
   "apple-ads-automation": {
-    card: "/img/blog/apple-ads-automation-card.webp",
-    post: "/img/blog/apple-ads-automation-post.webp",
-    phone: "/img/blog/apple-ads-automation-phone.webp",
-    alt: "A rule that lowers the bid by 10% once CPA has been above $4.00 for three days, and a chart where CPA goes down after it fires.",
+    cover: {
+      card: "/img/blog/apple-ads-automation-card.webp",
+      post: "/img/blog/apple-ads-automation-post.webp",
+      phone: "/img/blog/apple-ads-automation-phone.webp",
+      alt: "A rule that lowers the bid by 10% once CPA has been above $4.00 for three days, and a chart where CPA goes down after it fires.",
+    },
+    card: {
+      title: "How teams automate Apple Ads with rules",
+      excerpt:
+        "A short overview of how rules, bids and revenue tracking work together, so campaigns keep running while you focus on the product.",
+    },
+    date: "2026-12-04",
   },
 };
 

@@ -107,6 +107,11 @@
   line-height: var(--h3-lh);
 }
 
+/* Sora has no italics, and the design leaves such words plain */
+.body em {
+  font-style: normal;
+}
+
 .body a:not([class]) {
   color: var(--text-accent);
   text-decoration: none;
@@ -155,6 +160,10 @@ ol.list li {
 
 blockquote.note {
   display: block;
+}
+
+.note h4 {
+  font-weight: 600;
 }
 
 .note ul {

@@ -1,8 +1,7 @@
-import type { Content } from "@/content";
 import { links } from "@/lib/links";
 import s from "./Demo.module.css";
 
-/** The agreement to the privacy policy under a form; `id` is the checkbox's. */
+/** The agreement under a form, ending in the privacy policy; `id` is the checkbox's. */
 export function Consent({
   id,
   copy,
@@ -11,7 +10,8 @@ export function Consent({
   error,
 }: {
   id: string;
-  copy: Content["demo"];
+  /** `end` closes the sentence after the link. */
+  copy: { consent: string; privacy: string; end?: string };
   checked: boolean;
   onChange: (checked: boolean) => void;
   error?: string;
@@ -33,6 +33,7 @@ export function Consent({
         <a href={links.privacy} target="_blank" rel="noopener">
           {copy.privacy}
         </a>
+        {copy.end}
       </label>
       {error && (
         <p id={`${id}-error`} className={s.error}>

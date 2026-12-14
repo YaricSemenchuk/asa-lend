@@ -51,7 +51,12 @@ export function SalesDialog({ open, ...props }: Props) {
 function Card({ copy, form, locale, onClose }: Omit<Props, "open">) {
   const reduce = useReducedMotion();
   const card = useRef<HTMLDivElement>(null);
-  const [values, setValues] = useState({ name: "", email: "", company: "", consent: false });
+  const [values, setValues] = useState({
+    name: "",
+    company: "",
+    email: "",
+    consent: true, // ticked in the design
+  });
   const [errors, setErrors] = useState<Partial<Record<keyof typeof values, string>>>({});
   const [state, setState] = useState<"idle" | "sending" | "failed" | "done">("idle");
   const started = useRef(false);
@@ -105,13 +110,13 @@ function Card({ copy, form, locale, onClose }: Omit<Props, "open">) {
     if (state === "sending") return;
 
     const found: typeof errors = {};
-    for (const field of ["name", "email", "company"] as const) {
+    for (const field of ["name", "company", "email"] as const) {
       if (!values[field].trim()) found[field] = form.errorRequired;
     }
     if (!found.email && !EMAIL.test(values.email.trim())) found.email = form.errorEmail;
     if (!values.consent) found.consent = form.errorRequired;
     setErrors(found);
-    const first = (["name", "email", "company", "consent"] as const).find((f) => found[f]);
+    const first = (["name", "company", "email", "consent"] as const).find((f) => found[f]);
     if (first) {
       setState("idle");
       card.current?.querySelector<HTMLElement>(`#sales-${first}`)?.focus();
@@ -162,9 +167,9 @@ function Card({ copy, form, locale, onClose }: Omit<Props, "open">) {
       aria-modal="true"
       aria-labelledby="sales-title"
       className={s.card}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.98 }}
-      animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-      exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
+      animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      exit={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
       transition={{ duration: reduce ? 0.01 : 0.22, ease: EASE }}
     >
       {state === "done" ? (
@@ -175,12 +180,14 @@ function Card({ copy, form, locale, onClose }: Omit<Props, "open">) {
       ) : (
         <form className={s.form} onSubmit={submit} noValidate>
           <h2 id="sales-title">{copy.title}</h2>
-          {input("name", { type: "text", autoComplete: "name" })}
-          {input("email", { type: "email", inputMode: "email", autoComplete: "email" })}
-          {input("company", { type: "text", autoComplete: "organization" })}
+          <div className={s.fields}>
+            {input("name", { type: "text", autoComplete: "name" })}
+            {input("company", { type: "text", autoComplete: "organization" })}
+            {input("email", { type: "email", inputMode: "email", autoComplete: "email" })}
+          </div>
           <Consent
             id="sales-consent"
-            copy={form}
+            copy={{ ...copy, end: "." }}
             checked={values.consent}
             onChange={(checked) => set("consent", checked)}
             error={errors.consent}

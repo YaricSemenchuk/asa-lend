@@ -214,6 +214,8 @@ export const pricing = {
   },
   sales: {
     title: "Schedule a call with us",
+    consent: "By submitting, you agree we’ll use your details to reply. See our",
+    privacy: "Privacy Policy",
     doneTitle: "Thank you\nfor contacting sales",
     doneBody: "We’ll reach out within 1 business day to pick a time that works for you",
   },

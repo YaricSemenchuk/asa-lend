@@ -506,7 +506,7 @@ export const en: Content = {
       "A new automation rule in Promobile: if CPA rises above $24, decrease the bid by 8%, between a floor of $0.80 and a ceiling of $2.50.",
     name: { label: "Full name", placeholder: "John Doe" },
     email: { label: "Work email", placeholder: "johndoe@email.com" },
-    company: { label: "Company name", placeholder: "johndoe's pepperridge" },
+    company: { label: "Company name", placeholder: "johndoe’s pepperridge" },
     role: {
       label: "Job Title",
       placeholder: "Select Role",

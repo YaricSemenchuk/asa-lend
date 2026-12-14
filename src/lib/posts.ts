@@ -1,3 +1,4 @@
+import { edits } from "@/content/blog";
 import { SITE } from "./site";
 
 /**
@@ -41,12 +42,20 @@ export async function getPosts(): Promise<Post[]> {
     });
     if (!res.ok) throw new Error(`${SOURCE} answered ${res.status}`);
     const { posts } = (await res.json()) as { posts?: Post[] };
-    return (posts ?? []).filter((post) => post.slug && post.title);
+    return (posts ?? []).filter((post) => post.slug && post.title).map(edited);
   } catch (error) {
     if (process.env.NEXT_PHASE !== "phase-production-build") throw error;
     console.warn("[blog] building without posts:", error);
     return [];
   }
+}
+
+/** The day can come from content/blog.ts; a post is not changed before it is out. */
+function edited(post: Post): Post {
+  const date = edits[post.slug]?.date;
+  if (!date) return post;
+  const changed = post._updatedAt ?? "";
+  return { ...post, date, _updatedAt: changed > date ? changed : date };
 }
 
 export async function getPost(slug: string) {
