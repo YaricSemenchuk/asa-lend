@@ -1,0 +1,271 @@
+/* The list of posts. Figma: page "Blog", frames Desktop 1440 / Desktop 1280 /
+   Mobile 390. */
+
+.hero {
+  padding-block: 120px;
+  text-align: center;
+}
+
+.hero p {
+  margin-top: 24px;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.topic {
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--bg-surface-muted);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+button.topic {
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.topic[aria-pressed="true"] {
+  background: var(--bg-inverse);
+  color: var(--text-on-dark-primary);
+}
+
+@media (hover: hover) {
+  button.topic[aria-pressed="false"]:hover {
+    background: var(--bg-pressed);
+  }
+}
+
+/* --- picture ------------------------------------------------------------- */
+
+.cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 40px;
+  background: var(--bg-surface);
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: inherit;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.forCard img {
+  aspect-ratio: 720 / 378;
+}
+
+.forPost img {
+  aspect-ratio: 1200 / 560;
+}
+
+/* --- cards --------------------------------------------------------------- */
+
+.posts {
+  display: grid;
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+  padding-inline: var(--gutter);
+}
+
+.posts article {
+  position: relative;
+  padding-bottom: 120px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 32px;
+}
+
+.text h2 a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* the whole card leads to the article */
+.text h2 a::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 120px;
+  border-radius: 40px;
+}
+
+.text h2 a:focus-visible {
+  outline: none;
+}
+
+.text h2 a:focus-visible::after {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 4px;
+}
+
+.text p {
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.text .meta {
+  color: var(--text-tertiary);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.time::after {
+  content: "·";
+  margin-inline: 8px;
+}
+
+.time:last-child::after {
+  content: none;
+}
+
+.empty {
+  padding-bottom: 120px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .posts article:hover h2 a {
+    color: var(--text-accent);
+  }
+}
+
+/* --- layouts ------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .hero {
+    padding-block: 80px;
+  }
+
+  .posts article,
+  .empty {
+    padding-bottom: 80px;
+  }
+
+  .text h2 a::after {
+    bottom: 80px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding-block: 40px;
+    text-align: left;
+  }
+
+  .hero p {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .topics {
+    justify-content: flex-start;
+    margin-top: 16px;
+  }
+
+  /* the picture runs from edge to edge */
+  .cover {
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .cover img {
+    aspect-ratio: 390 / 244;
+  }
+
+  .text {
+    padding-top: 20px;
+  }
+
+  .text p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .text .meta {
+    order: -1;
+  }
+
+  .time {
+    display: none;
+  }
+
+  .empty {
+    text-align: left;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .hero {
+    padding-block: 80px;
+  }
+
+  .hero p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .topic {
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .cover {
+    border-radius: 35px;
+  }
+
+  .posts {
+    grid-template-columns: minmax(0, 624px);
+  }
+
+  .posts article,
+  .empty {
+    padding-bottom: 80px;
+  }
+
+  .text h2 a::after {
+    bottom: 80px;
+  }
+
+  .text p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .text .meta {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

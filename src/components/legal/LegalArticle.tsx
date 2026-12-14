@@ -1,6 +1,6 @@
 import { Fragment } from "react";
-import { Link } from "@/i18n/navigation";
 import type { LegalDoc, LegalTable } from "@/content/legal";
+import { RichText } from "@/components/ui/RichText";
 import s from "./Legal.module.css";
 
 export function LegalArticle({
@@ -25,7 +25,7 @@ export function LegalArticle({
           {section.body.map((block, i) =>
             typeof block === "string" ? (
               <p key={i}>
-                <Text>{block}</Text>
+                <RichText>{block}</RichText>
               </p>
             ) : (
               <Table key={i} table={block} />
@@ -56,7 +56,7 @@ function Table({ table }: { table: LegalTable }) {
           <tr key={row[0]} role="row">
             {row.map((cell, i) => (
               <td key={i} role="cell" data-label={table.head[i]}>
-                <Text>{cell}</Text>
+                <RichText>{cell}</RichText>
               </td>
             ))}
           </tr>
@@ -64,33 +64,4 @@ function Table({ table }: { table: LegalTable }) {
       </tbody>
     </table>
   );
-}
-
-/** Plain text with `[label](href)` links. */
-function Text({ children }: { children: string }) {
-  // split() with two groups: text, label, href, text, label, href, ... text
-  const parts = children.split(/\[([^\]]+)\]\(([^)]+)\)/);
-
-  return parts.map((part, i) => {
-    if (i % 3 === 0) return part;
-    if (i % 3 === 2) return null;
-
-    const href = parts[i + 1];
-    if (href.startsWith("/")) {
-      return (
-        <Link key={i} href={href}>
-          {part}
-        </Link>
-      );
-    }
-    return (
-      <a
-        key={i}
-        href={href}
-        {...(href.startsWith("https:") && { target: "_blank", rel: "noopener" })}
-      >
-        {part}
-      </a>
-    );
-  });
 }

@@ -1,0 +1,121 @@
+/* The list of "Legal" documents and of the parts of a blog article: one look in
+   the Figma file. */
+
+.nav {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  align-self: start;
+}
+
+.nav p {
+  color: var(--text-tertiary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.nav ul {
+  position: relative;
+  margin-top: 12px;
+}
+
+.nav a {
+  position: relative;
+  display: block;
+  padding: 14px 0 14px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-tertiary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* the parts of an article end without a line, the documents with one */
+@media (min-width: 1024px) {
+  .nav li:last-child a[href^="#"] {
+    border-bottom: 0;
+  }
+}
+
+.nav a[aria-current] {
+  color: var(--text-primary);
+}
+
+.nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto -1px 0;
+  width: 4px;
+  background: var(--accent-solid);
+}
+
+@media (hover: hover) {
+  .nav a:hover {
+    color: var(--text-primary);
+  }
+}
+
+/* No frame between 768 and 1099: there is no room for the list up to 1023, so
+   the tabs of the phone come in early. */
+@media (max-width: 1023px) {
+  .nav {
+    top: var(--header-h);
+    z-index: 20;
+    margin-inline: calc(-1 * var(--gutter));
+    background: var(--bg-page);
+  }
+
+  .nav p {
+    display: none;
+  }
+
+  .nav ul {
+    display: flex;
+    gap: 16px;
+    margin-top: 0;
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    box-shadow: inset 0 -1px var(--border-subtle);
+  }
+
+  .nav ul::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav a {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+
+  .nav a[aria-current] {
+    border-bottom: 4px solid var(--border-accent);
+    font-weight: 600;
+  }
+
+  .nav a[aria-current]::before {
+    display: none;
+  }
+
+  .nav a:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .nav p {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .nav a {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

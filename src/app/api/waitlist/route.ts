@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { EMAIL, deliver, rateLimited } from "@/lib/inbox";
+import { EMAIL } from "@/lib/email";
+import { deliver, rateLimited } from "@/lib/inbox";
 
 export async function POST(request: Request) {
   if (rateLimited("waitlist", request)) {

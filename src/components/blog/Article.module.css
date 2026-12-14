@@ -1,0 +1,297 @@
+/* An article. Figma: page "Blog", frames Desktop 1440 / Desktop 1280 /
+   Mobile 390. */
+
+.crumbs {
+  display: flex;
+  gap: 8px;
+  padding-block: 24px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.crumbs li {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.crumbs li:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.crumbs li:last-child span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crumbs a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  padding-block: 24px 64px;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.intro h1 {
+  max-width: 880px;
+}
+
+.lede {
+  max-width: 720px;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.facts {
+  display: flex;
+  gap: 32px;
+}
+
+.facts div {
+  display: grid;
+  gap: 2px;
+}
+
+.facts dt {
+  color: var(--text-tertiary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 720px);
+  gap: 96px;
+  padding-block: 64px var(--section-padding);
+}
+
+/* --- text ---------------------------------------------------------------- */
+
+.body {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-content: start;
+  font-size: 18px;
+  line-height: 28px;
+  overflow-wrap: break-word;
+}
+
+.body h2 {
+  padding-top: 40px;
+  scroll-margin-top: calc(var(--header-h) - 8px);
+}
+
+.body h2:first-child {
+  padding-top: 0;
+}
+
+.body h3 {
+  padding-top: 12px;
+  font-size: var(--h3);
+  line-height: var(--h3-lh);
+}
+
+.body a:not([class]) {
+  color: var(--text-accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.list li {
+  position: relative;
+  padding-left: 20px;
+}
+
+ul.list li::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+ol.list {
+  padding-left: 8px;
+  list-style: decimal outside;
+}
+
+ol.list li {
+  margin-left: 20px;
+  padding-left: 6px;
+}
+
+.note {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: var(--bg-surface);
+}
+
+blockquote.note {
+  display: block;
+}
+
+.note ul {
+  display: grid;
+  gap: 8px;
+}
+
+.note > :global(a) {
+  margin-top: 8px;
+}
+
+.body figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.body figcaption {
+  margin-top: 12px;
+  color: var(--text-tertiary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (hover: hover) {
+  .crumbs a:hover {
+    color: var(--text-primary);
+  }
+
+  .body a:not([class]):hover {
+    color: var(--accent-hover);
+  }
+}
+
+/* --- layouts ------------------------------------------------------------- */
+
+/* the list next to the text becomes a strip of tabs over it, see SideNav */
+@media (max-width: 1023px) {
+  .content {
+    display: block;
+    padding-top: 40px;
+  }
+
+  .body {
+    max-width: 720px;
+    margin-top: 32px;
+  }
+
+  .body h2 {
+    scroll-margin-top: calc(var(--header-h) + 44px);
+  }
+}
+
+@media (max-width: 767px) {
+  .crumbs {
+    padding-block: 16px 8px;
+  }
+
+  .intro {
+    gap: 20px;
+    padding-bottom: 40px;
+  }
+
+  .intro h1 {
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .body {
+    gap: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .body h2 {
+    padding-top: 32px;
+  }
+
+  ul.list li::before {
+    top: 9px;
+  }
+
+  .note {
+    padding: 20px 24px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .crumbs,
+  .facts dt {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .crumbs {
+    align-items: center;
+    height: 68px;
+  }
+
+  .facts {
+    gap: 44px;
+  }
+
+  .intro h1 {
+    max-width: 760px;
+  }
+
+  .lede {
+    max-width: 624px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .facts dd {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .content {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 64px;
+    padding-top: 56px;
+  }
+
+  .body {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  ul.list li::before {
+    top: 9px;
+  }
+}

@@ -1,16 +1,15 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import type { ReactNode } from "react";
 import type { Content } from "@/content";
 import { Button } from "@/components/ui/Button";
 import { trackDemoFormStart, trackLead } from "@/lib/analytics";
-import { links } from "@/lib/links";
+import { EMAIL } from "@/lib/email";
+import { Consent } from "./Consent";
+import { Row } from "./Row";
 import { Select } from "./Select";
 import { SentToast } from "./SentToast";
 import s from "./Demo.module.css";
-
-const EMAIL = /^[^@\s]+@[^@\s.]+\.[^@\s]+$/;
 
 const EMPTY = {
   name: "",
@@ -147,29 +146,13 @@ export function DemoForm({ copy, locale }: { copy: Content["demo"]; locale: stri
           />
         </Row>
 
-        <div className={s.consent}>
-          <input
-            id="demo-consent"
-            type="checkbox"
-            checked={values.consent}
-            onChange={(e) => set("consent", e.target.checked)}
-            aria-required
-            aria-invalid={!!errors.consent}
-            aria-describedby={errors.consent ? "demo-consent-error" : undefined}
-          />
-          <label htmlFor="demo-consent">
-            {copy.consent}{" "}
-            {/* a new tab, so a half-filled form survives */}
-            <a href={links.privacy} target="_blank" rel="noopener">
-              {copy.privacy}
-            </a>
-          </label>
-          {errors.consent && (
-            <p id="demo-consent-error" className={s.error}>
-              {errors.consent}
-            </p>
-          )}
-        </div>
+        <Consent
+          id="demo-consent"
+          copy={copy}
+          checked={values.consent}
+          onChange={(checked) => set("consent", checked)}
+          error={errors.consent}
+        />
 
         <Button type="submit" disabled={sending}>
           {sending ? copy.submitting : copy.submit}
@@ -184,31 +167,5 @@ export function DemoForm({ copy, locale }: { copy: Content["demo"]; locale: stri
 
       <SentToast copy={copy} open={sent} onClose={closeToast} />
     </>
-  );
-}
-
-function Row({
-  id,
-  label,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  error?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className={s.row}>
-      <label id={`${id}-label`} htmlFor={id}>
-        {label}
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-error`} className={s.error}>
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

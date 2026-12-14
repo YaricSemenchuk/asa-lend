@@ -17,6 +17,7 @@ import { Press } from "@/components/sections/Press";
 import { Faq } from "@/components/sections/Faq";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Footer } from "@/components/sections/Footer";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { WaitlistProvider } from "@/components/waitlist/WaitlistProvider";
 
 export function generateStaticParams() {
@@ -47,10 +48,7 @@ export default async function LandingPage({
 
   return (
     <WaitlistProvider copy={c.waitlist} locale={locale}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={faqSchema} />
 
       <Nav nav={c.nav} />
 

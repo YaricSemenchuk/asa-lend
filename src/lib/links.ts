@@ -12,20 +12,21 @@ export const links = {
   /** Sign-in page of the platform. Override it to point a preview at staging. */
   logIn: process.env.NEXT_PUBLIC_LOGIN_URL || "https://ads.promobile.app/login",
 
-  // Pages of www.promobile.app that live outside this app, see site.ts. The
-  // address is absolute so that they open from a preview or localhost too.
-  pricing: `${SITE}/pricing`,
-  blog: `${SITE}/blog`,
-  /** One comparison, by the competitor's slug. */
-  versus: (slug: string) => `${SITE}/vs/${slug}`,
-  /** There is no index of the comparisons: the footer lists them. */
-  compare: "/#compare",
-
   // pages of this app; the rest of the documents are listed on the page itself
+  pricing: "/pricing",
+  blog: "/blog",
   privacy: "/legal/privacy",
   terms: "/legal/terms",
   refunds: "/legal/refunds",
   cookies: "/legal/cookies",
+
+  /**
+   * One comparison, by the competitor's slug. These pages live outside this app,
+   * see site.ts: the address is absolute so that they open from a preview too.
+   */
+  versus: (slug: string) => `${SITE}/vs/${slug}`,
+  /** There is no index of the comparisons: the footer lists them. */
+  compare: "/#compare",
 
   email: "mailto:hello@promobile.app",
   careers: "https://www.linkedin.com/company/promobile-app/jobs/",

@@ -49,6 +49,25 @@
   color: var(--text-secondary);
   font-size: var(--body);
   line-height: var(--body-lh);
+  white-space: pre-line;
+}
+
+.answer a,
+.answer p button {
+  color: var(--text-accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.answer :is(a, button):focus-visible {
+  border-radius: 4px;
+}
+
+@media (hover: hover) {
+  .answer :is(a, button):hover {
+    color: var(--accent-hover);
+  }
 }
 
 /* a plus that turns into a cross */

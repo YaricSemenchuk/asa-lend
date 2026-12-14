@@ -11,7 +11,7 @@ declare global {
 }
 
 export type CtaName = "book_demo" | "demo_request" | "login";
-export type CtaLocation = "header" | "hero" | "cta_banner";
+export type CtaLocation = "header" | "hero" | "cta_banner" | "pricing" | "article";
 
 const FORM_ID = "demo_request";
 
@@ -24,18 +24,42 @@ function push(event: Record<string, string>) {
   window.dataLayer.push(event);
 }
 
-/** The blog article a visit's first button click came from; the blog sets the cookie. */
+const ORIGIN_COOKIE = "pm_origin_article";
+
+/** The blog article a visit's first button click came from. */
 function originArticle() {
-  const match = document.cookie.match(/(?:^|;\s*)pm_origin_article=([^;]*)/);
+  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${ORIGIN_COOKIE}=([^;]*)`));
   return match ? decodeURIComponent(match[1]) : "";
 }
 
+/** The address of the article on screen, or "" on any other page. */
+function currentArticle() {
+  const path = window.location.pathname.replace(/\/+$/, "");
+  return /^\/blog\/[^/]+$/.test(path) ? path : "";
+}
+
+/** The first article wins; the platform on its own subdomain reads the cookie too. */
+function rememberArticle(article: string) {
+  if (!article || originArticle()) return;
+  const { hostname, protocol } = window.location;
+  const shared = /(^|\.)promobile\.app$/.test(hostname);
+  document.cookie = [
+    `${ORIGIN_COOKIE}=${encodeURIComponent(article)}`,
+    "path=/",
+    "samesite=lax",
+    ...(shared ? ["domain=.promobile.app"] : []),
+    ...(protocol === "https:" ? ["secure"] : []),
+  ].join("; ");
+}
+
 export function trackCta(name: CtaName, location: CtaLocation) {
+  const article = currentArticle();
+  rememberArticle(article);
   push({
     event: "cta_click",
     cta_name: name,
     cta_location: location,
-    article_id: "",
+    article_id: article,
     origin_article_id: originArticle(),
   });
 }

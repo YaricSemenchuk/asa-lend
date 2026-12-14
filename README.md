@@ -1,8 +1,8 @@
 # Promobile landing
 
 Marketing site for [promobile.app](https://promobile.app) — Apple Ads and ASO
-in one workspace. The landing and the "Book a demo" page, built from the "New
-Landing" Figma file, English only for now.
+in one workspace. The landing, pricing, the blog, the legal pages and "Book a
+demo", built from the "New Landing" Figma file, English only for now.
 
 ```bash
 npm install
@@ -71,8 +71,8 @@ It is shown at 1200×680.
 ## Where it runs
 
 `www.promobile.app` is the Express server of the `promobile-asa-land` repository.
-It takes `/`, `/book-a-demo`, `/legal/*` and the assets from this app, deployed on
-Railway as `asa-lend` on every push to `main`, and serves the pricing, blog and
+It takes `/`, `/pricing`, `/blog/*`, `/book-a-demo`, `/legal/*` and the assets from
+this app, deployed on Railway as `asa-lend` on every push to `main`, and serves the
 comparison pages itself. A new page here has to be added to `LANDING_PAGES` in that
 server before it opens on `www`.
 
@@ -146,6 +146,36 @@ does (`lib/inbox.ts`), to `DEMO_TO` or, without it, `WAITLIST_TO`.
 
 "Monthly Apple Ads spend" starts on "Not running yet", shown muted until
 somebody picks a value. It is sent as is and never flagged as missing.
+
+## Pricing
+
+`/pricing`. The copy is in `src/content/pricing.ts`, in English for every
+language. It repeats what the terms promise, so change it together with them.
+
+The Yearly switch starts on, as in the design, and changes the price on the card,
+the note in the head of the table and the Price row. "Talk to sales" opens a short
+form that posts to `/api/demo` with `source: "Talk to sales (pricing)"`; the team's
+chat titles the request by it. The form has no frame: it is made of the parts of
+"Book a demo".
+
+`icons/pricing.svg` is a sprite of the Figma icons. `img/plan-bg*.webp` is the sky
+of "Safe", baked for the Enterprise card.
+
+## Blog
+
+`/blog` and `/blog/<slug>`. Posts are written in the CMS at
+`www.promobile.app/studio`; `lib/posts.ts` reads them from
+`www.promobile.app/api/posts` and keeps them for a minute, so a new post needs no
+deploy. While the CMS is down the last pages stay up.
+
+`lib/article.ts` turns the CMS blocks into the layout of the design. A list where
+every item opens with a bold label is not bulleted: two such items are paragraphs,
+more are a grey card.
+
+`src/content/blog.ts` holds what the CMS has no field for, both optional: a cover
+drawn for a post (`covers`, by slug), and short names for the headings in "On this
+page" (`shortHeadings`). Without them a post shows its CMS cover and its full
+headings.
 
 ## Legal
 

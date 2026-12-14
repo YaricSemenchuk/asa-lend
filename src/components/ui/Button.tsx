@@ -4,7 +4,7 @@ import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 import s from "./Button.module.css";
 
-type Variant = "primary" | "secondary";
+type Variant = "primary" | "secondary" | "light";
 type Size = "md" | "sm";
 
 type Props = {

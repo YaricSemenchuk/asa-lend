@@ -3,6 +3,7 @@
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { Content } from "@/content";
+import { RichText } from "@/components/ui/RichText";
 import { useFinePointer } from "@/lib/useFinePointer";
 import s from "./Faq.module.css";
 
@@ -14,7 +15,15 @@ const INTENT = 110;
 /** The list reflows as it opens: ignore hovers until it settles. */
 const LOCK = 480;
 
-export function Faq({ copy }: { copy: Content["faq"] }) {
+export function Faq({
+  copy,
+  actions,
+}: {
+  /** Answers take `[label](href)` links and line breaks. */
+  copy: Content["faq"];
+  /** Links that do something on the page instead, by href. */
+  actions?: Record<string, () => void>;
+}) {
   // first one open: the access question is the one everybody arrives with
   const [open, setOpen] = useState<number | null>(0);
   const baseId = useId();
@@ -76,6 +85,7 @@ export function Faq({ copy }: { copy: Content["faq"] }) {
             key={item.q}
             id={`${baseId}-${i}`}
             item={item}
+            actions={actions}
             open={open === i}
             onToggle={() => (open === i ? setOpen(null) : show(i))}
             onEnter={() => enter(i)}
@@ -90,6 +100,7 @@ export function Faq({ copy }: { copy: Content["faq"] }) {
 function Item({
   id,
   item,
+  actions,
   open,
   onToggle,
   onEnter,
@@ -97,6 +108,7 @@ function Item({
 }: {
   id: string;
   item: { q: string; a: string };
+  actions?: Record<string, () => void>;
   open: boolean;
   onToggle: () => void;
   onEnter: () => void;
@@ -147,7 +159,7 @@ function Item({
                 transition: { duration: reduce ? 0.01 : 0.2 },
               }}
             >
-              {item.a}
+              <RichText actions={actions}>{item.a}</RichText>
             </m.p>
           </m.div>
         )}

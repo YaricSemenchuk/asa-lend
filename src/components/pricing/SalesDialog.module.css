@@ -1,0 +1,96 @@
+/* "Schedule a call with us". Not in the Figma file: the fields are those of
+   "Book a demo", the card is the wait list's. */
+
+.overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-overlay);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--bg-page);
+  box-shadow: 0 24px 64px var(--black-16);
+}
+
+.card h2 {
+  padding-right: 40px;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.done {
+  text-align: center;
+}
+
+.done h2 {
+  padding: 0;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  line-height: 34px;
+  white-space: pre-line;
+}
+
+.done p {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  text-wrap: balance;
+}
+
+.close {
+  position: absolute;
+  top: 26px;
+  right: 26px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.close svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--button-secondary-bg);
+  }
+}
+
+@media (max-width: 767px) {
+  .overlay {
+    padding: 16px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .close {
+    top: 18px;
+    right: 18px;
+  }
+}

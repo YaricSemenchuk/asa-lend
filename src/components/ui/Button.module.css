@@ -55,6 +55,21 @@
   background: var(--button-secondary-bg-hover);
 }
 
+/* white, for a coloured ground */
+.light {
+  background: var(--button-light-bg);
+  color: var(--text-primary);
+}
+
+.light:hover,
+.light:focus-visible {
+  background: var(--button-light-bg-hover);
+}
+
+.light:focus-visible {
+  outline-color: currentColor;
+}
+
 .sm {
   height: 36px;
   padding: 0 16px;

@@ -1,7 +1,5 @@
 /** Server side of the two forms: the wait list and "Book a demo". */
 
-export const EMAIL = /^[^@\s]+@[^@\s.]+\.[^@\s]+$/;
-
 /** Crude per-instance throttle. Swap for a shared store when this scales out. */
 const seen = new Map<string, number>();
 const WINDOW_MS = 60_000;
