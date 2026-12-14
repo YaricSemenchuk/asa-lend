@@ -2,6 +2,7 @@
 
 import type { Content } from "@/content";
 import { Button } from "@/components/ui/Button";
+import { trackCta } from "@/lib/analytics";
 import { links } from "@/lib/links";
 import { useWaitlist } from "@/components/waitlist/WaitlistProvider";
 import s from "./Footer.module.css";
@@ -20,7 +21,9 @@ export function ClosingCta({ copy }: { copy: Content["cta"] }) {
         </a>
       </p>
       <div className={s.buttons}>
-        <Button href={links.bookDemo}>{copy.primary}</Button>
+        <Button href={links.bookDemo} onClick={() => trackCta("book_demo", "cta_banner")}>
+          {copy.primary}
+        </Button>
         <Button variant="secondary" onClick={waitlist.open}>
           {copy.secondary}
         </Button>

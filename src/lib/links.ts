@@ -1,3 +1,5 @@
+import { SITE } from "./site";
+
 /**
  * Every outbound destination in one place. Swap these once the real
  * wait-list backend is decided; nothing else changes.
@@ -10,13 +12,18 @@ export const links = {
   /** Sign-in page of the platform. Override it to point a preview at staging. */
   logIn: process.env.NEXT_PUBLIC_LOGIN_URL || "https://ads.promobile.app/login",
 
-  pricing: "/pricing",
-  blog: "/blog",
-  compare: "/compare",
-  privacy: "/privacy",
-  terms: "/terms",
-  refunds: "/refunds",
-  cookies: "/cookies",
+  // Pages of www.promobile.app that live outside this app, see site.ts. The
+  // address is absolute so that they open from a preview or localhost too.
+  pricing: `${SITE}/pricing`,
+  blog: `${SITE}/blog`,
+  privacy: `${SITE}/legal/privacy`,
+  terms: `${SITE}/legal/terms`,
+  refunds: `${SITE}/legal/refunds`,
+  cookies: `${SITE}/legal/cookies`,
+  /** One comparison, by the competitor's slug. */
+  versus: (slug: string) => `${SITE}/vs/${slug}`,
+  /** There is no index of the comparisons: the footer lists them. */
+  compare: "/#compare",
 
   email: "mailto:hello@promobile.app",
   careers: "https://www.linkedin.com/company/promobile-app/jobs/",

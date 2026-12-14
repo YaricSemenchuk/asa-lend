@@ -6,6 +6,7 @@ import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { usePathname } from "@/i18n/navigation";
 import type { Content } from "@/content";
+import { trackCta } from "@/lib/analytics";
 import { links } from "@/lib/links";
 import s from "./Nav.module.css";
 
@@ -57,10 +58,20 @@ export function Nav({
           </nav>
 
           <div className={s.end}>
-            <Button href={links.logIn} variant="secondary" size="sm" className={s.logIn}>
+            <Button
+              href={links.logIn}
+              variant="secondary"
+              size="sm"
+              className={s.logIn}
+              onClick={() => trackCta("login", "header")}
+            >
               {nav.logIn}
             </Button>
-            <Button href={links.bookDemo} size="sm">
+            <Button
+              href={links.bookDemo}
+              size="sm"
+              onClick={() => trackCta("demo_request", "header")}
+            >
               {nav.bookDemo}
             </Button>
           </div>

@@ -15,5 +15,12 @@ const LIVE: Locale[] = ["en"];
 export const routing = defineRouting({
   locales: LIVE,
   defaultLocale: "en",
-  localePrefix: "always",
+  // English sits at the root, as it always has on www.promobile.app
+  localePrefix: "as-needed",
+  // hreflang is in the metadata; the header would name the host behind the proxy
+  alternateLinks: false,
 });
+
+/** The public path of a page in a language: `/` and `/book-a-demo`, or `/ru/book-a-demo`. */
+export const localePath = (locale: string, path = "") =>
+  (locale === routing.defaultLocale ? path : `/${locale}${path}`) || "/";

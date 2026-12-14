@@ -11,7 +11,7 @@ export default function middleware(request: NextRequest) {
   // a language that is switched off; temporary, because it may come back
   if (hidden.some((language) => language === first)) {
     const url = request.nextUrl.clone();
-    url.pathname = ["", routing.defaultLocale, ...rest].join("/");
+    url.pathname = `/${rest.join("/")}`;
     return NextResponse.redirect(url, 307);
   }
 

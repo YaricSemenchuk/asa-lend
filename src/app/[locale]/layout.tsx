@@ -5,9 +5,11 @@ import { setRequestLocale } from "next-intl/server";
 import { JetBrains_Mono, Rubik, Sora } from "next/font/google";
 import type { ReactNode } from "react";
 
-import { routing, type Locale } from "@/i18n/routing";
+import { localePath, routing, type Locale } from "@/i18n/routing";
 import { getContent } from "@/content";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { Tags } from "@/components/Tags";
+import { SITE } from "@/lib/site";
 import "../globals.css";
 
 const sora = Sora({
@@ -35,8 +37,6 @@ const jetbrains = JetBrains_Mono({
   preload: false,
 });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://promobile.app";
-
 /** BCP-47 tags for <html lang> and hreflang. Our route segment is "uk". */
 const HTML_LANG: Record<Locale, string> = { en: "en", ru: "ru", uk: "uk" };
 
@@ -58,15 +58,15 @@ export async function generateMetadata({
     title: c.meta.title,
     description: c.meta.description,
     alternates: {
-      canonical: `/${locale}`,
+      canonical: localePath(locale),
       languages: Object.fromEntries([
-        ...routing.locales.map((l) => [HTML_LANG[l], `/${l}`]),
-        ["x-default", `/${routing.defaultLocale}`],
+        ...routing.locales.map((l) => [HTML_LANG[l], localePath(l)]),
+        ["x-default", localePath(routing.defaultLocale)],
       ]),
     },
     openGraph: {
       type: "website",
-      url: `${SITE}/${locale}`,
+      url: localePath(locale),
       siteName: "Promobile",
       title: c.meta.title,
       description: c.meta.description,
@@ -78,6 +78,7 @@ export async function generateMetadata({
       description: c.meta.description,
     },
     robots: { index: true, follow: true },
+    icons: { icon: { url: "/favicon.svg", type: "image/svg+xml" } },
   };
 }
 
@@ -108,6 +109,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
+        <Tags />
       </body>
     </html>
   );

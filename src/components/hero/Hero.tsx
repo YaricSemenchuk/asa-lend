@@ -5,6 +5,7 @@ import { useLocale } from "next-intl";
 import type { Content } from "@/content";
 import { Button } from "@/components/ui/Button";
 import { EASE } from "@/components/motion/variants";
+import { trackCta } from "@/lib/analytics";
 import { links } from "@/lib/links";
 import { useWaitlist } from "@/components/waitlist/WaitlistProvider";
 import { DashboardLoop } from "./DashboardLoop";
@@ -74,7 +75,9 @@ export function Hero({ copy }: { copy: Content["hero"] }) {
           </AnimatePresence>
 
           <m.div variants={item} className={s.buttons}>
-            <Button href={links.bookDemo}>{copy.primary}</Button>
+            <Button href={links.bookDemo} onClick={() => trackCta("book_demo", "hero")}>
+              {copy.primary}
+            </Button>
             <Button variant="secondary" onClick={waitlist.open}>
               {copy.secondary}
             </Button>

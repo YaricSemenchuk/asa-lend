@@ -6,7 +6,7 @@ Landing" Figma file, English only for now.
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000 -> /en
+npm run dev          # http://localhost:3000
 npm run build && npm start
 npm run typecheck
 npm run sync-tokens  # diff our tokens against a live platform build
@@ -68,6 +68,21 @@ NEXT_PUBLIC_HERO_LOOP_POSTER=/media/dashboard-poster.webp
 
 It is shown at 1200×680.
 
+## Where it runs
+
+`www.promobile.app` is the Express server of the `promobile-asa-land` repository.
+It takes `/`, `/book-a-demo` and the assets from this app, deployed on Railway as
+`asa-lend` on every push to `main`, and serves the pricing, blog, comparison and
+legal pages itself. A new page here has to be added to `LANDING_PAGES` in that
+server before it opens on `www`.
+
+There `/api/demo` and `/api/waitlist` are answered by the server too: requests go
+to the team's Telegram chat and Slack channel. The routes in this app only serve
+the bare Railway address.
+
+`components/Tags.tsx` loads Google Tag Manager and Snitcher on `promobile.app`
+only; the events are in `lib/analytics.ts`.
+
 ## Log in
 
 The button leads to the platform, `https://ads.promobile.app/login`. Set
@@ -77,8 +92,8 @@ environment.
 ## Languages
 
 Only English is live. `ru` and `uk` are written but hidden: no page, no
-hreflang, no sitemap entry, no switcher, and `/ru/…` and `/uk/…` redirect to
-`/en/…` (307, so browsers do not remember it). To bring one back, add it to
+hreflang, no sitemap entry, no switcher, and `/ru/…` and `/uk/…` redirect to the
+English page (307, so browsers do not remember it). English has no prefix. To bring one back, add it to
 `LIVE` in `src/i18n/routing.ts`; the switcher returns to the footer by itself.
 
 ## Content

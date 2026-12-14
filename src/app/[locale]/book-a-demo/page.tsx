@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 
-import { routing } from "@/i18n/routing";
+import { localePath, routing } from "@/i18n/routing";
 import { getContent } from "@/content";
 import { Nav } from "@/components/nav/Nav";
 import { DemoForm } from "@/components/demo/DemoForm";
@@ -23,15 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: `/${locale}${PATH}`,
+      canonical: localePath(locale, PATH),
       languages: Object.fromEntries([
-        ...routing.locales.map((l) => [l, `/${l}${PATH}`]),
-        ["x-default", `/${routing.defaultLocale}${PATH}`],
+        ...routing.locales.map((l) => [l, localePath(l, PATH)]),
+        ["x-default", localePath(routing.defaultLocale, PATH)],
       ]),
     },
     openGraph: {
       type: "website",
-      url: `/${locale}${PATH}`,
+      url: localePath(locale, PATH),
       siteName: "Promobile",
       title,
       description,

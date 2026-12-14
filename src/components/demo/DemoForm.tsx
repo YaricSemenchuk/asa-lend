@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { Content } from "@/content";
 import { Button } from "@/components/ui/Button";
+import { trackDemoFormStart, trackLead } from "@/lib/analytics";
 import { links } from "@/lib/links";
 import { Select } from "./Select";
 import { SentToast } from "./SentToast";
@@ -34,8 +35,13 @@ export function DemoForm({ copy, locale }: { copy: Content["demo"]; locale: stri
   const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
   const closeToast = useCallback(() => setSent(false), []);
+  const started = useRef(false);
 
   function set<F extends Field>(field: F, value: Values[F]) {
+    if (!started.current) {
+      started.current = true;
+      trackDemoFormStart();
+    }
     setValues((v) => ({ ...v, [field]: value }));
     setErrors((e) => ({ ...e, [field]: undefined }));
   }
@@ -75,6 +81,7 @@ export function DemoForm({ copy, locale }: { copy: Content["demo"]; locale: stri
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      trackLead();
       setValues(EMPTY);
       setSent(true);
     } catch {

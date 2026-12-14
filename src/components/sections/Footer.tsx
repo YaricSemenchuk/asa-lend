@@ -74,9 +74,9 @@ export function Footer({
             </a>
           </Column>
 
-          <Column title={copy.compare}>
+          <Column title={copy.compare} id="compare">
             {COMPETITORS.map((c) => (
-              <a key={c.slug} href={`${links.compare}/${c.slug}`}>
+              <a key={c.slug} href={links.versus(c.slug)}>
                 Promobile vs {c.name}
               </a>
             ))}
@@ -100,9 +100,17 @@ export function Footer({
   );
 }
 
-function Column({ title, children }: { title: string; children: ReactNode[] }) {
+function Column({
+  title,
+  id,
+  children,
+}: {
+  title: string;
+  id?: string;
+  children: ReactNode[];
+}) {
   return (
-    <div>
+    <div id={id}>
       <h3>{title}</h3>
       <ul className={s.links}>
         {children.flat().map((link, i) => (
