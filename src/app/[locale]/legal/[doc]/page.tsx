@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 import { getContent } from "@/content";
 import { legalDocs } from "@/content/legal";
 import { LegalArticle } from "@/components/legal/LegalArticle";
-import { pageMetadata } from "@/lib/metadata";
+import { notFoundMetadata, pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ locale: string; doc: string }> };
 
@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, doc: slug } = await params;
   const doc = legalDocs.find((d) => d.slug === slug);
-  if (!doc) return {};
+  if (!doc) return notFoundMetadata;
 
   return pageMetadata({
     locale,

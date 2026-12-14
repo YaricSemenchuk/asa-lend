@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getLocale } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
 import { getContent } from "@/content";
+import { notFoundMetadata } from "@/lib/metadata";
 import { Nav } from "@/components/nav/Nav";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Footer } from "@/components/sections/Footer";
@@ -11,15 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { WaitlistProvider } from "@/components/waitlist/WaitlistProvider";
 import s from "@/components/not-found/NotFound.module.css";
 
-// Fixed, with a title for every language: "/index.php" arrives as an unknown
-// language, and asking for the locale here would turn its 404 into a 500.
-export const metadata: Metadata = {
-  title: "404 — Promobile",
-  description: null,
-  robots: { index: false, follow: true },
-  // not the home page's, which the layout sets
-  alternates: {},
-};
+export const metadata = notFoundMetadata;
 
 export default async function NotFound() {
   const requested = await getLocale();

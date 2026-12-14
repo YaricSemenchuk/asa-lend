@@ -35,3 +35,15 @@ export function pageMetadata({
     twitter: { card: "summary_large_image", title, description },
   };
 }
+
+/**
+ * The 404 page. Fixed, with a title for every language: "/index.php" arrives as
+ * an unknown language, and asking for the locale there turns its 404 into a 500.
+ */
+export const notFoundMetadata: Metadata = {
+  title: "404 — Promobile",
+  description: null,
+  robots: { index: false, follow: true },
+  // not the home page's, which the layout sets
+  alternates: {},
+};
