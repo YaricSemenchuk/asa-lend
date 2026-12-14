@@ -1,0 +1,49 @@
+.backdrop {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop svg {
+  position: absolute;
+  inset: -48px;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  /* preflight caps an svg at its box, which would cut the drift margin */
+  max-width: none;
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/img/grain.png");
+  opacity: var(--grain, 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop svg {
+    will-change: transform;
+    animation: drift 48s ease-in-out infinite alternate;
+  }
+
+  .off svg {
+    animation-play-state: paused;
+  }
+}
+
+@media (max-width: 767px) {
+  .backdrop svg,
+  .backdrop::after {
+    display: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-28px, 20px, 0) scale(1.05);
+  }
+}

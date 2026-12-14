@@ -1,23 +1,11 @@
 "use client";
 
-import { m } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import s from "./Button.module.css";
 
-type Variant = "primary" | "ghost";
+type Variant = "primary" | "secondary";
 type Size = "md" | "sm";
-
-const base =
-  "inline-flex items-center justify-center gap-2 rounded-md border font-medium leading-5 no-underline whitespace-nowrap transition-colors duration-150 cursor-pointer";
-
-const variants: Record<Variant, string> = {
-  primary: "bg-brand border-brand text-white hover:bg-brand-hi hover:border-brand-hi",
-  ghost: "bg-transparent text-tx border-line hover:border-brand-hi hover:text-brand-hi",
-};
-
-const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-sm",
-  sm: "h-[34px] px-[14px] text-[13px] rounded-sm",
-};
 
 type Props = {
   children: ReactNode;
@@ -30,6 +18,8 @@ type Props = {
   disabled?: boolean;
 };
 
+const EASE = [0.2, 0.7, 0.2, 1] as const;
+
 export function Button({
   children,
   href,
@@ -40,12 +30,23 @@ export function Button({
   type = "button",
   disabled,
 }: Props) {
-  const cls = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
-  const tap = { scale: 0.98 };
+  const reduce = useReducedMotion();
+  const cls = `${s.btn} ${s[variant]} ${size === "sm" ? s.sm : ""} ${className}`;
+
+  // hover lifts by a pixel, the press sinks it back and shrinks a touch
+  // (still passed when empty, or the markup would differ from the server's)
+  const gestures =
+    reduce || disabled
+      ? { whileHover: {}, whileTap: {} }
+      : {
+          whileHover: { y: -1 },
+          whileTap: { y: 0, scale: 0.98, transition: { duration: 0.08 } },
+          transition: { duration: 0.2, ease: EASE },
+        };
 
   if (href) {
     return (
-      <m.a href={href} className={cls} whileTap={tap} onClick={onClick}>
+      <m.a href={href} className={cls} onClick={onClick} {...gestures}>
         {children}
       </m.a>
     );
@@ -55,9 +56,9 @@ export function Button({
     <m.button
       type={type}
       className={cls}
-      whileTap={tap}
       onClick={onClick}
       disabled={disabled}
+      {...gestures}
     >
       {children}
     </m.button>

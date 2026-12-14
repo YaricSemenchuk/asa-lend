@@ -2,20 +2,29 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { JetBrains_Mono, Rubik } from "next/font/google";
+import { JetBrains_Mono, Rubik, Sora } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { routing, type Locale } from "@/i18n/routing";
 import { getContent } from "@/content";
-import { themeBootScript } from "@/lib/theme";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import "../globals.css";
 
+const sora = Sora({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  variable: "--font-sora",
+  display: "swap",
+});
+
+// Only the Cyrillic locales read in Rubik (see landing.css), so it is not
+// worth a preload on the English page.
 const rubik = Rubik({
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-rubik",
   display: "swap",
+  preload: false,
 });
 
 const jetbrains = JetBrains_Mono({
@@ -23,6 +32,7 @@ const jetbrains = JetBrains_Mono({
   weight: ["400", "500", "600"],
   variable: "--font-jetbrains",
   display: "swap",
+  preload: false,
 });
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://promobile.app";
@@ -85,10 +95,14 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={HTML_LANG[locale]} className={`${rubik.variable} ${jetbrains.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      </head>
+    // The design is light only, so the theme is pinned. lib/theme.ts and
+    // ThemeSwitch still work: bring back themeBootScript and the switch once
+    // there are dark frames to build from.
+    <html
+      lang={HTML_LANG[locale]}
+      data-theme="light"
+      className={`${sora.variable} ${rubik.variable} ${jetbrains.variable}`}
+    >
       <body>
         {/* client components read the active locale from here */}
         <NextIntlClientProvider>

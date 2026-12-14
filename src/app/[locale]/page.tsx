@@ -6,12 +6,14 @@ import { routing } from "@/i18n/routing";
 import { getContent } from "@/content";
 import { Nav } from "@/components/nav/Nav";
 import { Hero } from "@/components/hero/Hero";
-import { Proof } from "@/components/sections/Proof";
-import { TrustedBy } from "@/components/sections/TrustedBy";
-import { OneDataset } from "@/components/sections/OneDataset";
-import { RankedEight } from "@/components/sections/RankedEight";
-import { InTheBox } from "@/components/sections/InTheBox";
-import { Pricing } from "@/components/sections/Pricing";
+import { Stack } from "@/components/sections/Stack";
+import { Funnel } from "@/components/sections/Funnel";
+import { Safe } from "@/components/sections/Safe";
+import { Steps } from "@/components/sections/Steps";
+import { Bento } from "@/components/sections/Bento";
+import { Mcp } from "@/components/sections/Mcp";
+import { Team } from "@/components/sections/Team";
+import { Press } from "@/components/sections/Press";
 import { Faq } from "@/components/sections/Faq";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Footer } from "@/components/sections/Footer";
@@ -53,18 +55,21 @@ export default async function LandingPage({
       <Nav nav={c.nav} />
 
       <main>
-        <Hero copy={c.hero} mock={c.mock} />
-        <Proof copy={c.proof} locale={locale} />
-        <TrustedBy copy={c.trusted} />
-        <OneDataset copy={c.dataset} />
-        <RankedEight copy={c.why} />
-        <InTheBox copy={c.box} />
-        <Pricing copy={c.pricing} locale={locale} />
+        <Hero copy={c.hero} />
+        <Stack copy={c.stack} />
+        <Funnel copy={c.funnel} />
+        <Safe copy={c.safe} />
+        <Steps copy={c.steps} />
+        <Bento copy={c.bento} />
+        <Mcp copy={c.mcp} />
+        <Team copy={c.team} />
+        <Press copy={c.press} />
         <Faq copy={c.faq} />
-        <ClosingCta copy={c.cta} />
       </main>
 
-      <Footer copy={c.footer} />
+      <Footer copy={c.footer} languageGroup={c.nav.languageGroup}>
+        <ClosingCta copy={c.cta} />
+      </Footer>
     </WaitlistProvider>
   );
 }

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/landing.css";
 
 /* `inline` so utilities compile to var(--surface) rather than a frozen copy —
    that is what lets a theme swap repaint without rebuilding the CSS. */
@@ -41,7 +42,7 @@
   --radius-2xl: var(--r-2xl);
   --radius-full: var(--r-full);
 
-  --font-sans: var(--font-rubik), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font);
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -57,39 +58,61 @@
 
   body {
     /* explicit, from a token: a transparent body borrows the host's ground */
-    background: var(--bg);
-    color: var(--tx);
-    font-family: var(--font-sans);
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font);
     font-size: 16px;
-    line-height: 1.55;
+    line-height: 24px;
     -webkit-font-smoothing: antialiased;
   }
 
   h1,
   h2,
   h3 {
-    text-wrap: balance;
-    letter-spacing: -0.025em;
     font-weight: 600;
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-hi);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid var(--blue-500);
+    outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--brand-tint);
-    color: var(--tx);
+    background: var(--blue-500-24);
   }
 }
 
 @layer components {
+  /* Content column: 1200 on the 1440 frame, 1040 on 1280, 16 gutters on mobile */
   .wrap {
-    max-width: 1180px;
+    width: min(1200px, 100% - 2 * var(--gutter));
     margin-inline: auto;
-    padding-inline: 24px;
+  }
+
+  /* Vertical rhythm every block shares: 120 / 80 */
+  .sec {
+    padding-block: var(--section-padding);
+  }
+
+  .h-hero {
+    font-size: var(--h1);
+    line-height: var(--h1-lh);
+    letter-spacing: -0.03em;
+  }
+  .h-section {
+    font-size: var(--h2);
+    line-height: var(--h2-lh);
+    letter-spacing: -0.02em;
+  }
+  .h-card {
+    font-size: var(--h3);
+    line-height: var(--h3-lh);
+    text-wrap: balance;
+  }
+  .text {
+    font-size: var(--body);
+    line-height: var(--body-lh);
+    max-width: 65ch;
   }
 
   .eyebrow {
@@ -116,10 +139,13 @@
     font-size: clamp(2.4rem, 5.6vw, 4.1rem);
     line-height: 1.03;
     letter-spacing: -0.035em;
+    text-wrap: balance;
   }
   .h2 {
     font-size: clamp(1.75rem, 3.2vw, 2.6rem);
     line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
   .lede {
     font-size: clamp(1.0625rem, 1.5vw, 1.25rem);

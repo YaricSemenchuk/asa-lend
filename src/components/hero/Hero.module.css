@@ -1,123 +1,149 @@
-/* The hero sits on a capture of the product, and the product only ships dark.
-   So this one surface pins the dark token set in both page themes — every
-   colour inside still comes from a token, just a fixed set of them. */
-
 .hero {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  min-height: min(840px, 94vh);
+  background: linear-gradient(180deg, var(--bg-page) 0%, var(--neutral-100) 80%);
+}
+
+.content {
+  padding-block: 120px 64px;
+  text-align: center;
+}
+
+.intro {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.title {
+  white-space: pre-line;
+}
+
+.sub {
+  margin-top: 16px;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.buttons {
   display: flex;
-  align-items: center;
-  padding: 96px 0 104px;
-
-  --bg: #0a0a0a;
-  --surface: #1a1b1f;
-  --surface-2: #202020;
-  --line: #393b42;
-  --line-soft: #202020;
-  --tx: #f5f6fc;
-  --tx-2: #e9eaf2;
-  --tx-3: #9698a3;
-  --tx-4: #7c7e8a;
-  --brand-tint: rgb(71 102 255 / 0.2);
-
-  background: var(--bg);
-  color: var(--tx);
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
 }
 
-@media (max-width: 720px) {
-  .hero {
-    padding: 56px 0 64px;
-    min-height: 0;
-  }
-}
+/* --- product walkthrough ------------------------------------------------ */
 
 .media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  /* The loop is a composited layer (animated transform); a plain
-     overflow:hidden does not clip it, clip-path does. */
-  clip-path: inset(0);
-  filter: saturate(0.88);
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 96px auto 0;
+  aspect-ratio: 1200 / 680;
 }
 
+.poster,
+.frame,
 .video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
-.scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.frame {
+  border: 0;
+  opacity: 0;
   pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      rgb(10 10 10 / 0.985) 0%,
-      rgb(10 10 10 / 0.95) 33%,
-      rgb(10 10 10 / 0.72) 62%,
-      rgb(10 10 10 / 0.5) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgb(10 10 10 / 1) 0%,
-      rgb(10 10 10 / 0.32) 40%,
-      rgb(10 10 10 / 0.66) 100%
-    );
+  color-scheme: light;
+  transition: opacity 0.3s ease;
 }
 
-@media (max-width: 900px) {
-  /* narrow screens have no room for the text to dodge the dashboard, so the
-     background drops to a texture */
-  .scrim {
-    background: linear-gradient(
-      0deg,
-      rgb(10 10 10 / 1) 6%,
-      rgb(10 10 10 / 0.95) 45%,
-      rgb(10 10 10 / 0.975) 100%
-    );
+.frame.ready {
+  opacity: 1;
+}
+
+.poster {
+  transition: opacity 0.3s ease;
+}
+
+.poster.covered {
+  opacity: 0;
+}
+
+.video {
+  object-fit: cover;
+  object-position: top;
+  border-radius: 24px;
+}
+
+/* too narrow for the two lines of the design, so they are evened out */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .title {
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 
-.content {
-  position: relative;
-  z-index: 2;
-  /* .hero is a flex container: without this the wrap shrink-wraps its content
-     and margin-inline:auto re-centres it off the page grid. */
-  width: 100%;
-  display: grid;
-  gap: 30px;
+@media (max-width: 1023px) {
+  .content {
+    padding-block: 40px;
+  }
+
+  .media {
+    margin-top: 56px;
+  }
 }
 
-.title {
-  max-width: 17ch;
+@media (max-width: 767px) {
+  .content {
+    padding-block: 40px 24px;
+    text-align: left;
+  }
+
+  .sub {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .media {
+    margin-top: 32px;
+  }
 }
 
-.caption {
-  position: absolute;
-  right: 20px;
-  bottom: 18px;
-  z-index: 2;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #7c7e8a;
-  border: 1px solid #393b42;
-  border-radius: 999px;
-  padding: 5px 11px;
-  background: rgb(10 10 10 / 0.7);
-}
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .content {
+    padding-block: 80px;
+  }
 
-@media (max-width: 900px) {
-  .caption {
-    display: none;
+  .intro {
+    max-width: 800px;
+  }
+
+  /* the narrower heading breaks on its own, one word later than at 1440 */
+  .title {
+    white-space: normal;
+    text-wrap: wrap;
+  }
+
+  .sub {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .buttons {
+    margin-top: 24px;
+    gap: 12px;
+  }
+
+  .media {
+    max-width: 1040px;
+    margin-top: 64px;
+    aspect-ratio: 1040 / 589;
   }
 }

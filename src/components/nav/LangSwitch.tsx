@@ -20,12 +20,15 @@ export function LangSwitch({ groupLabel }: { groupLabel: string }) {
     });
   }
 
+  // nothing to switch between while only one language is live
+  if (routing.locales.length < 2) return null;
+
   return (
     <div
       role="group"
       aria-label={groupLabel}
       aria-busy={pending}
-      className="flex rounded-sm border border-line overflow-hidden"
+      className="flex gap-4"
     >
       {routing.locales.map((l) => {
         const on = l === active;
@@ -37,11 +40,10 @@ export function LangSwitch({ groupLabel }: { groupLabel: string }) {
             aria-pressed={on}
             lang={l}
             className={
-              "font-mono text-[11px] font-medium tracking-[0.08em] px-[9px] py-1.5 " +
-              "cursor-pointer transition-colors duration-150 max-[520px]:px-[7px] " +
+              "cursor-pointer font-semibold transition-colors duration-300 " +
               (on
-                ? "bg-brand-tint text-brand-soft"
-                : "text-tx-4 hover:text-tx-2")
+                ? "text-[var(--text-primary)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-accent)]")
             }
           >
             {LABEL[l]}

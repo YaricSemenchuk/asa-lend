@@ -10,19 +10,14 @@ import { useWaitlist } from "@/components/waitlist/WaitlistProvider";
 import { DashboardLoop } from "./DashboardLoop";
 import s from "./Hero.module.css";
 
-type Props = {
-  copy: Content["hero"];
-  mock: Content["mock"];
-};
-
-export function Hero({ copy, mock }: Props) {
+export function Hero({ copy }: { copy: Content["hero"] }) {
   const locale = useLocale();
   const waitlist = useWaitlist();
   const reduce = useReducedMotion();
 
   /**
-   * One orchestrated entrance rather than seven separate delays: the parent
-   * owns the timing, every child just says "I'm an item".
+   * One orchestrated entrance rather than separate delays: the parent owns the
+   * timing, every child just says "I'm an item".
    */
   const parent = {
     hidden: {},
@@ -34,76 +29,60 @@ export function Hero({ copy, mock }: Props) {
     },
   };
 
-  const item = reduce
-    ? { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.01 } } }
-    : {
-        hidden: { opacity: 0, y: 14 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-      };
+  // reduced motion only shortens it: the start is rendered on the server, which
+  // does not know the preference, so it has to be the same for everyone
+  const item = {
+    hidden: { opacity: 0, y: 14 },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.01 : 0.5, ease: EASE } },
+  };
 
   return (
     <section className={s.hero} id="top">
-      <DashboardLoop copy={mock} />
-      <div className={s.scrim} aria-hidden="true" />
-      <span className={s.caption}>{copy.loopCaption}</span>
-
       <m.div
         className={`wrap ${s.content}`}
         variants={parent}
         initial="hidden"
         animate="show"
       >
-        <m.p variants={item} className="eyebrow">
-          {copy.eyebrow}
-        </m.p>
+        <div className={s.intro}>
+          {/* the headline is the one thing that changes with the language
+              switch, so it gets a real exit animation of its own */}
+          <AnimatePresence mode="wait" initial={false}>
+            <m.h1
+              key={locale}
+              className={`h-hero ${s.title}`}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: reduce ? 0.01 : 0.32, ease: EASE }}
+            >
+              {copy.title}
+            </m.h1>
+          </AnimatePresence>
 
-        {/* the headline is the one thing that changes with the language
-            switch, so it gets a real exit animation of its own */}
-        <AnimatePresence mode="wait" initial={false}>
-          <m.h1
-            key={locale}
-            className={`h1 ${s.title}`}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: reduce ? 0.01 : 0.32, ease: EASE }}
-          >
-            {copy.title}
-          </m.h1>
-        </AnimatePresence>
+          <AnimatePresence mode="wait" initial={false}>
+            <m.p
+              key={locale}
+              className={s.sub}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: reduce ? 0.01 : 0.32, delay: 0.04, ease: EASE }}
+            >
+              {copy.subtitle}
+            </m.p>
+          </AnimatePresence>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <m.p
-            key={locale}
-            className="lede"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: reduce ? 0.01 : 0.32, delay: 0.04, ease: EASE }}
-          >
-            {copy.subtitle}
-          </m.p>
-        </AnimatePresence>
+          <m.div variants={item} className={s.buttons}>
+            <Button href={links.bookDemo}>{copy.primary}</Button>
+            <Button variant="secondary" onClick={waitlist.open}>
+              {copy.secondary}
+            </Button>
+          </m.div>
+        </div>
 
-        <m.div variants={item} className="flex flex-wrap gap-3 items-center">
-          <Button href={links.bookDemo}>{copy.primary}</Button>
-          <Button variant="ghost" onClick={waitlist.open}>
-            {copy.secondary}
-          </Button>
-        </m.div>
-
-        <m.div
-          variants={item}
-          className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs tracking-[0.04em] text-tx-4"
-        >
-          {copy.facts.map((f, i) => (
-            <span key={f.strong} className="flex items-center gap-2">
-              {i > 0 && <span aria-hidden="true">·</span>}
-              <span>
-                <b className="text-tx-2 font-medium">{f.strong}</b> {f.rest}
-              </span>
-            </span>
-          ))}
+        <m.div variants={item}>
+          <DashboardLoop alt={copy.loopAlt} title={copy.loopCaption} />
         </m.div>
       </m.div>
     </section>

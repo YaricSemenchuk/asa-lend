@@ -3,20 +3,20 @@ import type { Content } from "./types";
 
 export const en: Content = {
   meta: {
-    title: "Promobile — paid installs and organic rank on one chart",
+    title: "Promobile — Apple Ads campaign management and automation platform",
     description:
-      "Apple Ads and ASO in one workspace. One plan with every feature and no spend gates — $149/mo + 2% of managed ad spend.",
-    ogAlt: "Promobile — Apple Ads and ASO in one workspace",
+      "Run Apple Ads past the install: one funnel from tap to revenue, rules you can test first, every feature on one plan. Free trial for 30 days or more.",
+    ogAlt: "Promobile — Apple Ads campaign management and automation platform",
   },
 
   nav: {
-    links: [
-      { href: "#dataset", label: "Data" },
-      { href: "#why", label: "Why us" },
-      { href: "#product", label: "Product" },
-      { href: "#pricing", label: "Pricing" },
-      { href: "#faq", label: "FAQ" },
-    ],
+    home: "Promobile, to the top",
+    mainLabel: "Main",
+    dockLabel: "Sections",
+    pricing: "Pricing",
+    blog: "Blog",
+    compare: "Compare",
+    logIn: "Log in",
     bookDemo: "Book a demo",
     languageGroup: "Language",
     themeToLight: "Switch to light theme",
@@ -24,19 +24,193 @@ export const en: Content = {
   },
 
   hero: {
-    eyebrow: "Apple Ads & ASO · one workspace",
-    title: "Paid installs and organic rank on one chart",
-    subtitle:
-      "One plan with every feature and no spend gates — $149/mo + 2% of managed ad spend",
+    title: "Apple Ads campaign management\nand automation platform",
+    subtitle: "Every feature included. No minimum fee. Free trial for 30 days or more.",
     primary: "Book a demo",
-    secondary: "Join the wait list",
-    facts: [
-      { strong: "No signup", rest: "for the live demo account" },
-      { strong: "Official", rest: "Apple Ads Campaign Management API" },
-      { strong: "Revoke access", rest: "in one click" },
-    ],
+    secondary: "Start for free",
+    loopAlt:
+      "Promobile Keywords table: a rule cut three CPT bids, each old bid struck through next to the new one.",
     loopCaption: "Live product dashboard",
   },
+
+  stack: { label: "Fits your stack", aria: "Integrations" },
+
+  funnel: {
+    title: "Go beyond installs & see the full funnel",
+    listLabel: "What Promobile adds on top of Apple Ads",
+    items: [
+      {
+        title: "From acquisition to in-app results",
+        body: "Apple Ads shows how your campaigns drive installs. Promobile combines your performance data with in-app events and revenue, giving you the full funnel in one place.",
+        alt: "Funnel from impressions to revenue: Apple Ads data up to installs, in-app events and revenue after.",
+      },
+      {
+        title: "Cohorts to day 370",
+        body: "ROAS per keyword in nine windows, refunds subtracted, past the point where the most tools in the category stop.",
+        alt: "Revenue cohorts table: ROAS by day after install for monthly cohorts, from day 1 to day 370.",
+      },
+      {
+        title: "Rules act on it",
+        body: "They check your data and make changes automatically, every 15 minutes or less often.",
+        alt: "An automation rule checks keywords every 15 minutes and lowers three bids by 8 percent.",
+      },
+    ],
+  },
+
+  safe: {
+    title: "Test every rule before it touches your budget",
+    items: [
+      {
+        title: "A 7-day preview",
+        body: "Dry Run uses historical data to show how your rule would behave over 7 days, without changing live bids.",
+        alt: "Dry run: replay of a rule on the last 7 days. 18 bids would change, CPA down 6.2%, Switch on button.",
+      },
+      {
+        title: "Limits",
+        body: "Set minimum and maximum bids and limit how many changes each rule can make per day.",
+        alt: "Limits: bid floor $0.80, bid ceiling $2.50 and a daily cap of $200.",
+      },
+      {
+        title: "Conflict check",
+        body: "See potential conflicts with existing automations before you enable a new rule.",
+        alt: "Conflict check: two rules change the same keywords, the conflict is flagged and Switch on is disabled.",
+      },
+      {
+        title: "A log of everything, a retry for every failure.",
+        body: "The reason from Apple attached to each rejected item and a re-run button beside it; human edits, queued operations and syncs sit in one timeline.",
+        alt: "Log and retry: every operation in one timeline, the reason from Apple on each rejected item and a re-run button beside it.",
+      },
+    ],
+  },
+
+  steps: {
+    title: "Live in minutes, nothing to migrate",
+    items: [
+      {
+        label: "Step 1",
+        title: "Connect Apple Ads",
+        body: "Authorize with your Apple ID; campaigns and bids stay where they are.",
+        alt: "Apple Account settings: a list of linked accounts, each marked Synced, with a Link account button.",
+      },
+      {
+        label: "Step 2",
+        title: "Plug in your data",
+        body: "Link App Store Connect, an MMP or a subscription service to start pulling in post-install events and payments.",
+        alt: "Integrations: mobile measurement partners and subscription analytics, most of them marked Connected.",
+      },
+      {
+        label: "Step 3",
+        title: "Build, automate and scale",
+        body: "Create campaigns, automate bids and budgets with event-based rules and ready-made templates, and expand across apps and regions.",
+        alt: "Automations: a list of rules with frequency, last run and on-off toggles, and rule templates below.",
+      },
+    ],
+  },
+
+  bento: {
+    title: "Everything else you'd expect",
+    items: [
+      {
+        title: "Every country in one launch",
+        body: "A separate campaign per market in a single pass, Standard, SKAG or SKAC layouts and Ramp-Up for apps without history.",
+        alt: "Launch setup: one shared campaign or a campaign per country, with five storefronts",
+      },
+      {
+        title: "Organic rank next to paid",
+        body: "Position by keyword from App Insights as a condition for bids, with current spend and status for any term right in the list.",
+        alt: "Keyword list with organic rank, search volume and auction share",
+      },
+      {
+        title: "Roles scoped per app",
+        body: "Three permission tiers, no view beyond a person's allotted apps, notifications in Slack, email or a webhook.",
+        alt: "Team list with a role, app access and status for each person",
+      },
+      {
+        title: "Custom Product Page experiments",
+        body: "Choose one at creation, or compare a few in Split and Rotation modes.",
+        alt: "Ad groups in a custom product page split test, with the winner marked",
+      },
+      {
+        title: "Bulk changes and scheduled reports",
+        body: "Apply changes across apps and regions at once and receive reports on your schedule.",
+        alt: "Active bulk tasks with live progress, and the event history below",
+      },
+    ],
+  },
+
+  mcp: {
+    title: "Manage Promobile from your AI chat",
+    lede: "Use an MCP-compatible assistant to update campaigns, bids and budgets without opening the platform. Changes are applied only after you confirm them.",
+    facts: ["Free to connect", "Runs on your own tokens", "Works with any AI assistant"],
+    worksWith: "Works with",
+    tabsLabel: "What you can do from the chat",
+    copy: "Copy connection prompt",
+    copied: "Copied",
+    scenarios: [
+      {
+        tab: "Bids",
+        text: "Raise or lower bids by keyword, country or app with one sentence. Your assistant proposes the change and you confirm it before anything is applied.",
+        prompt: "Raise bids 10% on my top 5 keywords in the US",
+        label: "Proposed change",
+        title: "5 keywords in the US",
+        detail: "Bid $1.20 → $1.32, +10% on the top 5 by spend",
+        confirm: "Confirm",
+        cancel: "Cancel",
+      },
+      {
+        tab: "Rules",
+        text: "Set rules in plain language, like pausing keywords that spend without installs. Your assistant drafts the rule and you confirm it before it starts working.",
+        prompt: "Pause any keyword that spent $50 with no installs",
+        label: "Proposed rule",
+        title: "Pause keywords with no installs",
+        detail: "Spend over $50 in 7 days, checked daily",
+        confirm: "Create rule",
+        cancel: "Cancel",
+      },
+      {
+        tab: "New campaigns",
+        text: "Describe the campaign you need, with country, budget and keywords. Your assistant prepares it and you confirm before anything goes live.",
+        prompt: "Launch my app in Germany with a $30 daily budget",
+        label: "Proposed campaign",
+        title: "Germany, $30 per day",
+        detail: "Same keywords as your US campaign, starts tomorrow",
+        confirm: "Launch",
+        cancel: "Cancel",
+      },
+      {
+        tab: "Reports",
+        text: "Ask how your campaigns performed and get a clear answer in the chat. This only reads data, nothing is changed.",
+        prompt: "How did my campaigns do last week?",
+        label: "Last 7 days",
+        title: "1,742 installs, +12%",
+        detail: "Spend $4,180, CPA $2.40, best campaign: US Brand",
+        confirm: "Open full report",
+        cancel: null,
+      },
+    ],
+  },
+
+  team: {
+    title: "Built by Apple Ads practitioners. Supported by experienced campaign managers",
+    lede: "We’ve managed Apple Ads campaigns on other platforms, so we know the questions that come up along the way. Our team provides the hands-on support we always wanted ourselves.",
+    pointsLabel: "Support on every plan",
+    points: [
+      "Shared Slack channel with your team",
+      "Guided setup and help with your first rule",
+      "Regular check-ins on your schedule",
+      "Release dates for planned features",
+    ],
+    dialogAlt:
+      "Sample conversation in a shared Slack channel: a customer asks why a rule paused keywords, the team explains and shows a dry run, then logs a feature request with a ship date.",
+    dialog: [
+      "The rule paused 12 keywords overnight. Was that expected?",
+      "Yes, the floor you set was $0.80 and they dipped under it. Last night is in the log; here is a dry run with a $0.60 floor.",
+      "Good. Could bulk bid changes work by tag?",
+      "Added to the roadmap. Ship date: Dec 4.",
+    ],
+  },
+
+  press: { label: "Distributed via", aria: "Press releases" },
 
   proof: {
     eyebrow: "The chart the headline is about",
@@ -258,38 +432,53 @@ export const en: Content = {
   },
 
   faq: {
-    eyebrow: "The questions you were going to ask anyway",
-    title: "FAQ",
+    title: "Questions and answers",
     items: [
       {
-        q: "Do you have a deal with Apple?",
-        a: "Access comes from you, not from Apple. The Apple Ads Campaign Management API is public and open to third-party platforms, so there is no private deal to have, for us or for anyone else in this category. You grant access from inside your own Apple Ads account, and you revoke it from the same screen in one click. Every tool you are comparing us with runs on the same API.",
+        q: "How does Promobile reach my Apple Ads account?",
+        a: "Through Apple sign-in, at the level you pick; revoke it any time from the API tab in your Apple Ads settings.",
       },
       {
-        q: "What happens to my campaigns if you go down?",
-        a: "They keep spending. Campaigns, budgets, keywords and negatives live in your Apple Ads account. Promobile is a control layer on top of it, not a host. If our service is unavailable, automations stop firing and Apple's console keeps working exactly as before. Nothing is deleted, nothing stops delivering. The same is true on the day you cancel.",
+        q: "Why Promobile instead of Apple Ads on its own?",
+        a: "Apple Ads alone stops at manual bids and same-day numbers; Promobile adds conditional logic, bulk changes and the money side.",
       },
       {
-        q: "What am I not getting at $149 + 2%?",
-        a: "Nothing is held back. Every feature is on every account: unlimited apps, keywords, automations and seats, at 2% of managed spend from the first dollar. The rate is lower because we own our ASO dataset instead of licensing somebody else's API. Other vendors pay for that access and pass the cost on to you. There is no higher tier to move you into.",
+        q: "What does the price cover?",
+        a: "$149 a month + 2% of Apple Ads spend, or $1,490 a year + the same 2%. No meter on apps, keywords, seats.",
       },
       {
-        q: "How do I know your numbers are right?",
-        a: "Check them against your own. Install Match % is built into the product: it reconciles our installs against your MMP, campaign by campaign, so you can see where the two disagree instead of taking our word for it. The demo account runs on live data and there is no signup. Check it before you talk to us.",
+        q: "What can campaigns be optimized toward?",
+        a: "Whatever your integration passes on, as a tCPA or tROAS goal.",
       },
       {
-        q: "What stops a robot from burning through my budget?",
-        a: "Four limits, and the first one runs before the rule is ever live. Dry-run any rule against your own last 7 days and you get the exact list of bids it would have changed on your own keywords. After that, floor and cap bids bound every change and a daily limit caps how many it can make. The conflict checker blocks two rules fighting over the same keyword. Every action lands in the Activity log, and you can roll it back by hand.",
+        q: "Do I need an MMP or subscription analytics?",
+        a: "No. Even then, campaigns and Apple Ads metrics are fully available; tROAS requires an income feed.",
+      },
+      {
+        q: "How fast can we move over from another tool?",
+        a: "Nothing to migrate, everything stays in Apple Ads. Access takes minutes, and your first IF/THEN bundle gets built with you on the onboarding call.",
+      },
+      {
+        q: "Can multiple Apple Ads logins and people share one workspace?",
+        a: "Yes, each one confined to their own apps, at no charge per user.",
+      },
+      {
+        q: "Can Promobile work with limited access to a client’s Apple Ads account?",
+        a: "Yes. Your Apple ID needs the Account Admin or Campaign Group Manager role to connect. If you have neither role, the client’s admin needs to authorize the connection.",
+      },
+      {
+        q: "What support comes with the plan?",
+        a: "A guided setup session, reviews on your cadence, and roadmap requests with a ship date.",
       },
     ],
   },
 
   cta: {
-    eyebrow: "Next step",
-    title: "Open the demo account first. Talk to us after.",
-    lede: "It runs on live data and there's no signup. If the numbers hold up against your own, book thirty minutes.",
+    title: "Spend less time\non bids, more on growth",
+    lede: "Free during the trial, then $149 a month plus 2% of ad spend. No minimums, no seat fees.",
+    pricing: "See pricing",
     primary: "Book a demo",
-    secondary: "Join the wait list",
+    secondary: "Start for free",
   },
 
   waitlist: {
@@ -306,10 +495,19 @@ export const en: Content = {
   },
 
   footer: {
-    rights: "© 2026 Promobile.app",
-    privacy: "Privacy Policy",
-    terms: "Terms of Use",
-    email: "hello@promobile.app",
+    tagline: "Apple Ads Campaign Management and Automation",
+    company: "Company",
+    pricing: "Pricing",
+    blog: "Blog",
+    careers: "Careers",
+    compare: "Compare",
+    legal: "Legal",
+    privacy: "Privacy policy",
+    terms: "Terms of Service",
+    refunds: "Refund policy",
+    cookies: "Cookies",
+    builtBy: "Built by MAS & Co LLC, Yerevan, Armenia",
+    rights: "Copyright © Promobile, 2026",
   },
 
   mock: {

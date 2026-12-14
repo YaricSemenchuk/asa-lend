@@ -1,0 +1,154 @@
+/* ============================================================================
+   Colour and type tokens of the landing, 1:1 with the Figma library
+   (Promobile DS: collections "Primitives" and "Color", Light values).
+
+   The landing design ships light only. tokens.css next door is the platform's
+   own two-theme set; it stays for the parts that still speak it and for
+   `npm run sync-tokens`.
+
+   Three layouts, the same three Figma frames:
+     1440 and wider   -> the base values below
+     1100 - 1366      -> "Home / Desktop 1280 v2"
+     up to 767        -> "Home / Mobile 390"
+   ========================================================================== */
+
+:root {
+  /* primitives */
+  --white-100: rgb(255 255 255);
+  --black-100: rgb(34 34 34);
+  --neutral-100: rgb(243 244 246);
+  --gray-100: rgb(248 249 251);
+  --black-06: rgb(34 34 34 / 6%);
+  --black-08: rgb(34 34 34 / 8%);
+  --black-12: rgb(34 34 34 / 12%);
+  --black-16: rgb(34 34 34 / 16%);
+  --black-24: rgb(34 34 34 / 24%);
+  --black-40: rgb(34 34 34 / 40%);
+  --black-64: rgb(34 34 34 / 64%);
+  --white-08: rgb(255 255 255 / 8%);
+  --white-12: rgb(255 255 255 / 12%);
+  --white-16: rgb(255 255 255 / 16%);
+  --white-64: rgb(255 255 255 / 64%);
+  --gray-200: rgb(241 243 248);
+  --gray-300: rgb(232 235 242);
+  --blue-100: rgb(240 242 255);
+  --blue-300: rgb(138 157 251);
+  --blue-500: rgb(66 98 255);
+  --blue-600: rgb(58 85 232);
+  --blue-500-8: rgb(66 98 255 / 8%);
+  --blue-500-16: rgb(66 98 255 / 16%);
+  --blue-500-24: rgb(66 98 255 / 24%);
+  --blue-500-32: rgb(66 98 255 / 32%);
+  --green-300: rgb(34 175 93);
+  --green-500: rgb(31 158 84);
+  --green-700: rgb(7 126 57);
+  --green-500-16: rgb(31 158 84 / 16%);
+  --orange-700: rgb(163 99 9);
+  --orange-500-16: rgb(242 153 26 / 16%);
+  --red-100: rgb(253 240 241);
+  --red-300: rgb(234 108 112);
+  --red-500: rgb(229 72 77);
+  --red-700: rgb(218 11 18);
+  --red-500-16: rgb(229 72 77 / 16%);
+  --yellow-300: rgb(255 204 0);
+  --shadow-navy: rgb(40 61 127);
+
+  /* roles */
+  --text-primary: var(--black-100);
+  --text-secondary: var(--black-64);
+  --text-tertiary: var(--black-40);
+  --text-accent: var(--blue-500);
+  --text-accent-disabled: var(--blue-500-32);
+  --text-on-dark-primary: var(--white-100);
+  --text-on-dark-secondary: var(--white-64);
+  --bg-page: var(--white-100);
+  --bg-inverse: var(--black-100);
+  --bg-surface: var(--gray-100);
+  --bg-surface-muted: var(--gray-200);
+  --bg-field: var(--gray-100);
+  --bg-overlay: var(--black-40);
+  --bg-glass: var(--white-08);
+  --accent-solid: var(--blue-500);
+  --accent-hover: var(--blue-600);
+  --accent-soft: var(--blue-500-8);
+  --border-subtle: var(--black-08);
+  --border-accent: var(--blue-500);
+  --border-error: var(--red-500);
+  --icon-tertiary: var(--black-40);
+  --icon-accent: var(--blue-500);
+  --icon-on-dark: var(--white-100);
+  --status-success-soft: var(--green-500-16);
+  --status-success-text: var(--green-700);
+  --status-warning-soft: var(--orange-500-16);
+  --status-warning-text: var(--orange-700);
+  --status-error-text: var(--red-700);
+  --button-primary-bg: var(--blue-500);
+  --button-primary-bg-hover: var(--blue-600);
+  --button-primary-bg-disabled: var(--blue-500-8);
+  --button-primary-text: var(--white-100);
+  --button-secondary-bg: var(--black-06);
+  --button-secondary-bg-hover: var(--black-12);
+  --button-secondary-text: var(--black-100);
+  --button-light-bg: var(--white-100);
+  --button-light-bg-hover: var(--gray-100);
+
+  /* type: size / line height pairs from the Figma text styles */
+  --font: var(--font-sora), var(--font-rubik), system-ui, sans-serif;
+  /* the product pictures stay in English, so they always keep the UI face */
+  --font-ui: var(--font-sora), system-ui, sans-serif;
+  --h1: 48px;
+  --h1-lh: 54px;
+  --h2: 36px;
+  --h2-lh: 42px;
+  --h3: 20px;
+  --h3-lh: 28px;
+  --body: 16px;
+  --body-lh: 24px;
+
+  /* layout */
+  --gutter: 24px;
+  --section-padding: 120px;
+  --header-h: 60px;
+}
+
+/* Sora has no Cyrillic. Mixing it with a fallback inside one sentence reads as
+   a glitch, so the Russian and Ukrainian pages set Rubik for everything. */
+:root:lang(ru),
+:root:lang(uk) {
+  --font: var(--font-rubik), system-ui, sans-serif;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --section-padding: 80px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+    --h1: 36px;
+    --h1-lh: 40px;
+    --h2: 28px;
+    --h2-lh: 34px;
+    --h3: 18px;
+    --h3-lh: 26px;
+    --header-h: 56px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  :root {
+    --gutter: 120px;
+    --h1: 36px;
+    --h1-lh: 42px;
+    --h2: 28px;
+    --h2-lh: 34px;
+    --h3: 16px;
+    --h3-lh: 24px;
+    --body: 14px;
+    --body-lh: 20px;
+    --section-padding: 80px;
+    --header-h: 56px;
+  }
+}

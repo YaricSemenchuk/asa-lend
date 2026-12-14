@@ -1,0 +1,142 @@
+.faq {
+  display: grid;
+  grid-template-columns: 486px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+.head {
+  position: sticky;
+  top: calc(var(--header-h) + 44px);
+}
+
+.item + .item {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding-block: 24px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.25s ease,
+    padding-bottom 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.question[aria-expanded="true"] {
+  padding-bottom: 16px;
+}
+
+.question:focus-visible {
+  border-radius: 4px;
+}
+
+.answer {
+  overflow: hidden;
+}
+
+.answer p {
+  padding-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: var(--body);
+  line-height: var(--body-lh);
+}
+
+/* a plus that turns into a cross */
+.sign {
+  flex: none;
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.sign span {
+  position: absolute;
+  left: 4px;
+  top: 11px;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+@media (max-width: 1239px) {
+  .faq {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .head {
+    position: static;
+  }
+
+  .question {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+@media (max-width: 767px) {
+  .faq {
+    gap: 40px;
+    padding-bottom: 24px;
+  }
+
+  .item:first-child {
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr) 520px;
+    padding-bottom: 80px;
+  }
+
+  .head {
+    top: calc(var(--header-h) + 16px);
+  }
+
+  .question {
+    gap: 12px;
+    padding-block: 20px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .answer p {
+    padding-bottom: 20px;
+  }
+
+  .sign {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sign span {
+    left: 2px;
+    top: 7px;
+    width: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question {
+    transition: none;
+  }
+}

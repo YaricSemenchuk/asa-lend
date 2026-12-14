@@ -1,64 +1,80 @@
 "use client";
 
-import { m, useMotionValueEvent, useScroll } from "motion/react";
-import { useState } from "react";
+import { useMotionValueEvent, useScroll } from "motion/react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
-import { LangSwitch } from "./LangSwitch";
-import { ThemeSwitch } from "./ThemeSwitch";
+import { usePathname } from "@/i18n/navigation";
 import type { Content } from "@/content";
 import { links } from "@/lib/links";
+import s from "./Nav.module.css";
 
 export function Nav({ nav }: { nav: Content["nav"] }) {
   const { scrollY } = useScroll();
-  const [lifted, setLifted] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const [onDark, setOnDark] = useState(false);
+  const pathname = usePathname();
 
-  useMotionValueEvent(scrollY, "change", (y) => setLifted(y > 8));
+  // Any block marked data-header="dark" flips the header while it is under it.
+  const check = useCallback(() => {
+    const h = header.current?.offsetHeight ?? 0;
+    const bands = document.querySelectorAll<HTMLElement>('[data-header="dark"]');
+    setOnDark(
+      Array.from(bands).some((band) => {
+        const r = band.getBoundingClientRect();
+        return r.top < h && r.bottom > h / 2;
+      }),
+    );
+  }, []);
+
+  useMotionValueEvent(scrollY, "change", check);
+
+  useEffect(() => {
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [check]);
 
   return (
-    <header
-      className={
-        "sticky top-0 z-50 border-b transition-colors duration-200 " +
-        (lifted
-          ? "border-line-soft bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-[12px] backdrop-saturate-150"
-          : "border-transparent bg-transparent")
-      }
-    >
-      <div className="wrap flex items-center gap-7 h-16 max-[520px]:gap-2.5">
-        <a
-          href="#top"
-          className="flex items-center gap-2.5 no-underline font-semibold tracking-[-0.02em] text-tx"
-        >
-          <Logo className="w-[22px] h-[22px] shrink-0" />
-          <span className="max-[430px]:hidden">promobile</span>
-        </a>
+    <>
+      <header ref={header} className={`${s.header} ${onDark ? s.onDark : ""}`}>
+        <div className="wrap">
+          <a href="#top" className={s.logo} aria-label={nav.home}>
+            <Logo />
+          </a>
 
-        <nav className="flex gap-6 ml-3 max-[880px]:hidden">
-          {nav.links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm text-tx-3 no-underline transition-colors duration-150 hover:text-tx"
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
+          <nav className={s.mid} aria-label={nav.mainLabel}>
+            <a href={links.pricing}>{nav.pricing}</a>
+            <a href={links.blog}>{nav.blog}</a>
+            <a href={links.compare}>{nav.compare}</a>
+          </nav>
 
-        <div className="ml-auto flex items-center gap-3.5 max-[520px]:gap-2">
-          <LangSwitch groupLabel={nav.languageGroup} />
-          <ThemeSwitch toLight={nav.themeToLight} toDark={nav.themeToDark} />
-          <m.span initial={false}>
-            <Button
-              href={links.bookDemo}
-              size="sm"
-              className="max-[520px]:px-2.5 max-[520px]:text-xs"
-            >
+          <div className={s.end}>
+            <Button href={links.logIn} variant="secondary" size="sm" className={s.logIn}>
+              {nav.logIn}
+            </Button>
+            <Button href={links.bookDemo} size="sm">
               {nav.bookDemo}
             </Button>
-          </m.span>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <nav className={s.dock} aria-label={nav.dockLabel}>
+        {[
+          { href: links.blog, label: nav.blog },
+          { href: links.pricing, label: nav.pricing },
+          { href: links.compare, label: nav.compare },
+        ].map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            aria-current={pathname.startsWith(l.href) ? "page" : undefined}
+          >
+            {l.label}
+          </a>
+        ))}
+      </nav>
+    </>
   );
 }

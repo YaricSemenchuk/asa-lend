@@ -1,0 +1,207 @@
+/* A pinned stage: the track is taller than the screen, and how far it has
+   scrolled picks one of the four parts. */
+
+.safe {
+  --stage-top: var(--header-h);
+  --stage-h: max(560px, calc(100vh - var(--stage-top)));
+  --edge: max(24px, calc((100% - 1200px) / 2));
+  --heading-top: clamp(24px, 9svh, 88px);
+  --half: 576px;
+}
+
+.track {
+  height: calc(var(--stage-h) + 150vh);
+}
+
+.stage {
+  position: sticky;
+  top: var(--stage-top);
+  height: var(--stage-h);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, var(--half));
+  grid-template-rows: 84px 500px;
+  column-gap: 48px;
+  align-content: center;
+  padding: 48px var(--edge);
+  background: var(--bg-page);
+}
+
+.stage > .backdrop {
+  z-index: 0;
+  inset: auto 0 0;
+  height: max(100%, 824px);
+}
+
+.heading {
+  position: absolute;
+  z-index: 1;
+  top: var(--heading-top);
+  left: var(--edge);
+  width: var(--half);
+}
+
+/* every part sits in the same two cells, only the active one is visible */
+.part {
+  display: contents;
+}
+
+.copy,
+.pic {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.25s ease,
+    transform 0.6s cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.copy {
+  grid-area: 2 / 1;
+  max-width: 552px;
+}
+
+.pic {
+  grid-area: 1 / 2 / -1 / auto;
+}
+
+.part[data-pos="after"] :is(.copy, .pic) {
+  transform: translateY(40px);
+}
+
+.part[data-pos="before"] :is(.copy, .pic) {
+  transform: translateY(-40px);
+}
+
+.part[data-pos="on"] .copy {
+  pointer-events: auto;
+  opacity: 1;
+  transition:
+    opacity 0.45s ease 0.22s,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
+}
+
+.part[data-pos="on"] .pic {
+  opacity: 1;
+  transition:
+    opacity 0.5s ease 0.3s,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
+}
+
+.title {
+  font-size: var(--h3);
+  font-weight: 600;
+  line-height: var(--h3-lh);
+}
+
+.lead {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: var(--body);
+  line-height: var(--body-lh);
+}
+
+/* the exports carry a margin for the window shadow, which fades to nothing */
+.pic img {
+  width: 120.83%;
+  max-width: none;
+  height: auto;
+  margin: -10.4167%;
+  --fade: transparent, #000 9%, #000 91%, transparent;
+  -webkit-mask-image: linear-gradient(90deg, var(--fade)), linear-gradient(180deg, var(--fade));
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, var(--fade)), linear-gradient(180deg, var(--fade));
+  mask-composite: intersect;
+}
+
+@media (max-width: 1023px) {
+  .stage {
+    padding-block: 64px;
+  }
+}
+
+@media (max-width: 767px) {
+  .safe {
+    --stage-h: max(560px, calc(100svh - var(--stage-top)));
+    padding-top: 64px;
+  }
+
+  /* lvh keeps the stage from jumping when the address bar folds away */
+  @supports (height: 100lvh) {
+    .safe {
+      --stage-h: max(560px, calc(100lvh - var(--stage-top)));
+    }
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    padding: 16px 16px 96px;
+  }
+
+  .stage > .backdrop {
+    height: 100%;
+    background: url("/img/safe-bg-mobile.webp") 50% 100% / 100% 100% no-repeat;
+  }
+
+  .heading {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+
+  .copy {
+    grid-area: 2 / 1;
+    align-self: start;
+    max-width: none;
+    margin-top: 24px;
+  }
+
+  .pic {
+    grid-area: 3 / 1;
+    align-self: start;
+    margin-top: -16px;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .part .copy,
+  .part .pic {
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .safe {
+    --edge: max(24px, calc((100% - 1040px) / 2));
+    --heading-top: max(32px, calc((var(--stage-h) - 507px) / 2));
+    --half: 500px;
+  }
+
+  .stage {
+    grid-template-rows: 100px minmax(0, 407px);
+    column-gap: 40px;
+  }
+
+  .stage > .backdrop {
+    height: 100%;
+  }
+
+  .copy {
+    max-width: 476px;
+  }
+
+  .pic {
+    justify-self: end;
+    width: auto;
+    max-width: 500px;
+    height: 100%;
+    aspect-ratio: 500 / 507;
+  }
+}

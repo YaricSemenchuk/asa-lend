@@ -1,0 +1,380 @@
+/* `.on` is set by the card while it is hovered, focused or tapped, see
+   Bento.module.css. Every second state in this file hangs off it. */
+
+.canvas {
+  --dur: 1s;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  height: 340px;
+  transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--k, 1));
+  transform-origin: 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  line-height: 1;
+}
+
+.canvas > * {
+  position: absolute;
+}
+
+/* the picture dissolves into the card at the bottom */
+.canvas::after {
+  content: "";
+  position: absolute;
+  inset: 304px 0 0;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--bg-surface) 92%, transparent)
+  );
+}
+
+/* --- window ------------------------------------------------------------- */
+
+.window {
+  display: flex;
+  gap: calc(5.2px * var(--z));
+  padding: calc(8.7px * var(--z)) calc(11px * var(--z));
+  border: 1px solid var(--gray-300);
+  border-radius: calc(16px * var(--z));
+  background: linear-gradient(var(--bg-page), var(--bg-page)) top / 100%
+    calc(26px * var(--z)) no-repeat var(--bg-surface);
+  box-shadow: 0 10px 36px -8px var(--accent-soft);
+}
+
+.window i {
+  width: calc(7.8px * var(--z));
+  height: calc(7.8px * var(--z));
+  border-radius: 50%;
+  background: var(--red-300);
+}
+
+.window i:nth-child(2) {
+  background: var(--yellow-300);
+}
+
+.window i:nth-child(3) {
+  background: var(--green-300);
+}
+
+/* --- text --------------------------------------------------------------- */
+
+.text {
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.count {
+  --n: var(--from);
+  counter-reset: n var(--n);
+  transition: --n var(--dur) var(--ease);
+}
+
+.count::after {
+  content: var(--pre, "") counter(n) var(--suf, "");
+}
+
+.swap {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.swap > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  transition: opacity calc(var(--dur) * 0.5) ease-in-out;
+}
+
+.swap > span + span {
+  opacity: 0;
+}
+
+/* --- controls ----------------------------------------------------------- */
+
+.tag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(22px * var(--z));
+  border-radius: calc(7.75px * var(--z));
+  overflow: hidden;
+  font-size: calc(10.85px * var(--z));
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transform: translateY(-50%);
+  transition:
+    width var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.tag[data-tone="muted"] {
+  background: var(--black-08);
+  color: var(--text-secondary);
+}
+
+.tag[data-tone="success"] {
+  background: var(--status-success-soft);
+  color: var(--status-success-text);
+}
+
+.tag[data-tone="warning"] {
+  background: var(--status-warning-soft);
+  color: var(--status-warning-text);
+}
+
+.pop {
+  opacity: 0.8;
+  transform: translateY(-50%) scale(0.94);
+}
+
+.bar {
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--gray-300);
+  transform: translateY(-50%);
+}
+
+.bar i {
+  display: block;
+  width: var(--from);
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent-solid);
+  transition: width var(--dur) var(--ease);
+}
+
+.select {
+  height: 32px;
+  border: 1px solid var(--gray-300);
+  border-radius: 8px;
+  background: var(--bg-page);
+  font-size: 11px;
+  transform: translateY(-50%);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.select .swap {
+  position: absolute;
+  inset: 0 30px 0 12px;
+  width: auto;
+}
+
+.select .swap > span {
+  justify-content: flex-start;
+}
+
+.select::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%237b8190' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  transform: translateY(-50%);
+}
+
+.avatar[data-tone="accent"] {
+  background: var(--accent-soft);
+  color: var(--text-accent);
+}
+
+.avatar[data-tone="success"] {
+  background: var(--status-success-soft);
+  color: var(--status-success-text);
+}
+
+.avatar[data-tone="warning"] {
+  background: var(--status-warning-soft);
+  color: var(--status-warning-text);
+}
+
+.avatar[data-tone="neutral"] {
+  background: var(--bg-surface-muted);
+  color: var(--text-secondary);
+}
+
+.option {
+  left: 64px;
+  width: 348px;
+  border: 1.575px solid var(--gray-300);
+  border-radius: 16.8px;
+  background: var(--bg-page);
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.option i {
+  position: absolute;
+  left: 17.5px;
+  top: 19.5px;
+  width: 16.8px;
+  height: 16.8px;
+  border: 1.575px solid var(--black-24);
+  border-radius: 50%;
+  background: var(--bg-page);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.option i::after {
+  content: "";
+  position: absolute;
+  inset: 3.4px;
+  border-radius: 50%;
+  background: var(--accent-solid);
+  transform: scale(0);
+  transition: transform var(--dur) var(--ease);
+}
+
+.option.picked {
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+}
+
+.option.picked i {
+  border-color: var(--border-accent);
+}
+
+.option.picked i::after {
+  transform: scale(1);
+}
+
+.cancel {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 22px;
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  background: var(--bg-page);
+  font-size: 10px;
+  transform: translateY(-50%);
+}
+
+.in,
+.out {
+  transition: opacity var(--dur) var(--ease);
+}
+
+.in {
+  opacity: 0;
+}
+
+/* --- second state ------------------------------------------------------- */
+
+.on * {
+  transition-delay: var(--d, 0s);
+}
+
+.on .count {
+  --n: var(--to);
+}
+
+.on .bar i {
+  width: var(--to);
+}
+
+.on .swap > span:first-child:not(:only-child) {
+  opacity: 0;
+}
+
+.on .swap > span + span {
+  opacity: 1;
+}
+
+.on .tag[style*="--next-w"] {
+  width: var(--next-w) !important;
+}
+
+.on .tag[data-then="success"] {
+  background: var(--status-success-soft);
+  color: var(--status-success-text);
+}
+
+.on .pop {
+  opacity: 1;
+  transform: translateY(-50%);
+}
+
+.on .changes {
+  border-color: var(--border-accent);
+}
+
+.on .in {
+  opacity: 1;
+}
+
+.on .out {
+  opacity: 0;
+}
+
+.on .option {
+  border-color: var(--border-accent);
+  background: var(--accent-soft);
+}
+
+.on .option i {
+  border-color: var(--border-accent);
+}
+
+.on .option i::after {
+  transform: scale(1);
+}
+
+.on .option.picked {
+  border-color: var(--gray-300);
+  background: var(--bg-page);
+}
+
+.on .option.picked i {
+  border-color: var(--black-24);
+}
+
+.on .option.picked i::after {
+  transform: scale(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas *,
+  .canvas *::after {
+    transition: none;
+  }
+}

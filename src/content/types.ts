@@ -2,11 +2,20 @@ export type Tone = "brand" | "purple" | "ok" | "sky" | "warn";
 export type Dir = "up" | "down";
 export type RowTone = "on" | "pause" | "rule";
 
+/** A block of copy with a picture next to it; `alt` describes the picture. */
+export type Pictured = { title: string; body: string; alt: string };
+
 export type Content = {
   meta: { title: string; description: string; ogAlt: string };
 
   nav: {
-    links: { href: string; label: string }[];
+    home: string;
+    mainLabel: string;
+    dockLabel: string;
+    pricing: string;
+    blog: string;
+    compare: string;
+    logIn: string;
     bookDemo: string;
     languageGroup: string;
     themeToLight: string;
@@ -14,13 +23,54 @@ export type Content = {
   };
 
   hero: {
-    eyebrow: string;
+    /** `\n` is the line break of the desktop layout. */
     title: string;
     subtitle: string;
     primary: string;
     secondary: string;
-    facts: { strong: string; rest: string }[];
+    loopAlt: string;
     loopCaption: string;
+  };
+
+  /** Two logo strips: integrations under the hero, press lower down. */
+  stack: { label: string; aria: string };
+  press: { label: string; aria: string };
+
+  funnel: { title: string; listLabel: string; items: Pictured[] };
+  safe: { title: string; items: Pictured[] };
+  steps: { title: string; items: (Pictured & { label: string })[] };
+  bento: { title: string; items: Pictured[] };
+
+  mcp: {
+    title: string;
+    lede: string;
+    facts: string[];
+    worksWith: string;
+    tabsLabel: string;
+    copy: string;
+    copied: string;
+    scenarios: {
+      tab: string;
+      text: string;
+      /** Typed into the chat, then answered with the card below. */
+      prompt: string;
+      label: string;
+      title: string;
+      detail: string;
+      confirm: string;
+      /** `null` when there is nothing to confirm, so one button is enough. */
+      cancel: string | null;
+    }[];
+  };
+
+  team: {
+    title: string;
+    lede: string;
+    pointsLabel: string;
+    points: string[];
+    dialogAlt: string;
+    /** Client, team, client, team. */
+    dialog: string[];
   };
 
   proof: {
@@ -86,15 +136,15 @@ export type Content = {
   };
 
   faq: {
-    eyebrow: string;
     title: string;
     items: { q: string; a: string }[];
   };
 
   cta: {
-    eyebrow: string;
+    /** `\n` is the line break of the phone layout. */
     title: string;
     lede: string;
+    pricing: string;
     primary: string;
     secondary: string;
   };
@@ -112,7 +162,21 @@ export type Content = {
     close: string;
   };
 
-  footer: { rights: string; privacy: string; terms: string; email: string };
+  footer: {
+    tagline: string;
+    company: string;
+    pricing: string;
+    blog: string;
+    careers: string;
+    compare: string;
+    legal: string;
+    privacy: string;
+    terms: string;
+    refunds: string;
+    cookies: string;
+    builtBy: string;
+    rights: string;
+  };
 
   /** Copy for the rebuilt dashboard that stands in for the video loop. */
   mock: {

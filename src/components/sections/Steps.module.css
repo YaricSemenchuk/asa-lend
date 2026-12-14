@@ -1,0 +1,215 @@
+/* Three cards on a pinned stage: each next one rises over the previous. */
+
+.steps {
+  container-type: inline-size;
+}
+
+.track {
+  --card-h: min(480px, 40cqw);
+}
+
+/* how long the stage stays pinned */
+.track::after {
+  content: "";
+  display: block;
+  height: 140vh;
+}
+
+.stage {
+  position: sticky;
+  top: calc(var(--header-h) + clamp(24px, 9svh, 88px));
+}
+
+.stack {
+  position: relative;
+  height: var(--card-h);
+  margin-top: 32px;
+}
+
+.card {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--card-h);
+  display: grid;
+  grid-template-columns: min(600px, 50%) 1fr;
+  overflow: hidden;
+  border-radius: 40px;
+  corner-shape: superellipse(1.3);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 1px var(--black-06);
+  transform-origin: 50% 0;
+  will-change: transform;
+  transition: box-shadow 0.3s ease;
+}
+
+/* the hairline only separates cards that are sliding over each other */
+.card[data-current="true"] {
+  box-shadow: inset 0 0 0 1px transparent;
+}
+
+/* before the script runs only the first card is on the stage */
+.card + .card {
+  transform: translateY(100vh);
+}
+
+/* the covered card washes toward the page */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg-page);
+  opacity: var(--covered, 0);
+  pointer-events: none;
+}
+
+.pic {
+  position: relative;
+  overflow: hidden;
+}
+
+/* the rings are placed in percent of the whole picture, clipped or not */
+.shot {
+  position: relative;
+  aspect-ratio: 5 / 4;
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 min(80px, 6.67cqw) 0 min(56px, 4.67cqw);
+}
+
+.label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.copy h3 {
+  margin-top: 8px;
+}
+
+.copy p {
+  margin-top: 12px;
+  color: var(--text-secondary);
+}
+
+/* a ring runs out of the controls the step is about */
+.ring {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card[data-current="true"] .ring {
+    animation: ring 1.2s ease-out calc(0.5s + var(--d, 0s)) 1;
+  }
+}
+
+@keyframes ring {
+  0% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue-500) 50%, transparent);
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (max-width: 767px) {
+  .stage {
+    top: calc(var(--header-h) + 20px);
+  }
+
+  /* all three share one cell, so the longest text sets the height */
+  .stack {
+    display: grid;
+    height: auto;
+    margin: 40px -16px 0;
+  }
+
+  .card {
+    position: relative;
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(280px, 1fr);
+    height: auto;
+    box-shadow: none;
+  }
+
+  .copy {
+    order: 1;
+    justify-content: flex-start;
+    padding: 24px;
+  }
+
+  .copy p {
+    margin-top: 8px;
+  }
+
+  .label {
+    color: var(--text-tertiary);
+  }
+
+  .pic {
+    order: 2;
+  }
+
+  .shot {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+
+  /* fades where the card ends, or where the picture does if that is sooner */
+  .pic::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 max(0px, calc(100% - 80vw));
+    height: 29px;
+    background: linear-gradient(to top, var(--bg-surface), transparent);
+    pointer-events: none;
+  }
+}
+
+/* a tablet is taller than the card is, so the stage stops halfway down */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .stage {
+    top: max(var(--header-h) + 24px, (100svh + var(--header-h) - 40cqw - 80px) / 2);
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .track {
+    --card-h: 400px;
+  }
+
+  .stage {
+    top: calc(var(--header-h) + 40px);
+  }
+
+  .stack {
+    margin-top: 32px;
+  }
+
+  .card {
+    grid-template-columns: min(520px, 50%) 1fr;
+    border-radius: 34px;
+  }
+
+  .copy {
+    padding: 0 64px 0 56px;
+  }
+
+  .label {
+    font-size: 12px;
+    line-height: 18px;
+  }
+}

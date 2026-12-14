@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Promobile product walkthrough</title>
+<!-- The hero picture: a cursor walks through Rules, Keywords, Activity and
+     Statistics on a 25 s loop. Loaded by DashboardLoop.tsx, which pauses it
+     through window.heroAnim while the hero is off screen. -->
+<style>
+@font-face{font-family:'Sora';font-weight:100 800;font-style:normal;font-display:swap;src:url(/fonts/sora-latin.woff2) format('woff2')}
+</style>
+<style>
+:root {
+  /* Figma variables (Primitives, Color) — same tokens as the site */
+  --base-white: rgb(255 255 255);
+  --base-ink: rgb(34 34 34);
+  --ink-05: rgb(34 34 34 / 0.05);
+  --ink-06: rgb(34 34 34 / 0.06);
+  --ink-08: rgb(34 34 34 / 0.08);
+  --ink-10: rgb(34 34 34 / 0.1);
+  --ink-16: rgb(34 34 34 / 0.16);
+  --ink-30: rgb(34 34 34 / 0.3);
+  --ink-40: rgb(34 34 34 / 0.4);
+  --ink-50: rgb(34 34 34 / 0.5);
+  --ink-64: rgb(34 34 34 / 0.64);
+  --white-03: rgb(255 255 255 / 0.03);
+  --white-12: rgb(255 255 255 / 0.12);
+  --white-20: rgb(255 255 255 / 0.2);
+  --white-60: rgb(255 255 255 / 0.6);
+  --white-64: rgb(255 255 255 / 0.64);
+  --blue-50: rgb(238 241 255);
+  --blue-75: rgb(232 236 255);
+  --blue-100: rgb(213 220 255);
+  --blue-500: rgb(66 98 255);
+  --blue-600: rgb(58 85 232);
+  --blue-700: rgb(47 71 214);
+  --blue-500-10: rgb(66 98 255 / 0.1);
+  --blue-500-07: rgb(66 98 255 / 0.07);
+  --sky-300: rgb(127 188 255);
+  --tint: rgb(239 245 251);
+  --neutral-50: rgb(248 249 251);
+  --neutral-100: rgb(243 244 246);
+  --neutral-150: rgb(238 240 244);
+  --neutral-200: rgb(232 234 240);
+  --neutral-300: rgb(217 220 228);
+  --neutral-400: rgb(196 200 210);
+  --neutral-500: rgb(150 152 163);
+  --neutral-600: rgb(115 115 115);
+  --neutral-650: rgb(107 114 128);
+  --neutral-700: rgb(91 98 112);
+  --neutral-800: rgb(57 59 66);
+  --green-50: rgb(233 247 239);
+  --green-100: rgb(228 243 234);
+  --green-200: rgb(197 232 211);
+  --green-500: rgb(31 158 84);
+  --green-700: rgb(21 128 61);
+  --amber-50: rgb(255 246 229);
+  --amber-200: rgb(246 221 168);
+  --amber-300: rgb(255 213 114);
+  --amber-500: rgb(242 153 26);
+  --amber-600: rgb(204 128 0);
+  --amber-700: rgb(183 121 31);
+  --amber-800: rgb(173 97 0);
+  --violet-50: rgb(241 235 254);
+  --violet-500: rgb(140 92 245);
+  --violet-700: rgb(107 61 209);
+  --pink-500: rgb(233 72 143);
+  --red-50: rgb(253 236 236);
+  --red-200: rgb(245 198 198);
+  --red-500: rgb(229 72 77);
+  --red-700: rgb(180 35 24);
+  --blue-200: rgb(169 184 255);
+  --blue-300: rgb(138 157 251);
+  --shadow-navy: rgb(40 61 127);
+  --os-close: rgb(238 106 95);
+  --os-close-border: rgb(206 83 71);
+  --os-minimize: rgb(245 189 79);
+  --os-minimize-border: rgb(214 162 67);
+  --os-fullscreen: rgb(97 196 84);
+  --os-fullscreen-border: rgb(88 169 66);
+  --text-primary: var(--base-ink);
+  --text-secondary: var(--ink-64);
+  --text-tertiary: var(--ink-40);
+  --text-inactive: var(--ink-50);
+  --text-on-dark: var(--base-white);
+  --text-on-dark-muted: var(--white-64);
+  --text-accent: var(--blue-500);
+  --text-accent-strong: var(--blue-600);
+  --text-success: var(--green-700);
+  --text-warning: var(--amber-700);
+  --text-warning-strong: var(--amber-800);
+  --text-ui-strong: var(--neutral-800);
+  --text-ui-secondary: var(--neutral-700);
+  --text-ui-muted: var(--neutral-650);
+  --text-ui-subtle: var(--neutral-500);
+  --text-error: var(--red-500);
+  --bg-page: var(--base-white);
+  --bg-tint: var(--tint);
+  --bg-inverse: var(--base-ink);
+  --bg-surface: var(--neutral-100);
+  --bg-surface-subtle: var(--neutral-50);
+  --bg-surface-muted: var(--neutral-150);
+  --bg-accent: var(--blue-500);
+  --bg-accent-hover: var(--blue-700);
+  --bg-accent-subtle: var(--blue-50);
+  --bg-accent-tint-10: var(--blue-500-10);
+  --bg-accent-tint-07: var(--blue-500-07);
+  --bg-success: var(--green-50);
+  --bg-success-toast: var(--green-100);
+  --bg-warning: var(--amber-50);
+  --bg-warning-strong: var(--amber-300);
+  --bg-ink-05: var(--ink-05);
+  --bg-ink-06: var(--ink-06);
+  --bg-ink-10: var(--ink-10);
+  --bg-ink-16: var(--ink-16);
+  --bg-on-dark-glass: var(--white-03);
+  --bg-on-dark-12: var(--white-12);
+  --bg-on-dark-20: var(--white-20);
+  --bg-glass: var(--white-60);
+  --bg-progress-secondary: var(--sky-300);
+  --bg-os-close: var(--os-close);
+  --bg-os-minimize: var(--os-minimize);
+  --bg-os-fullscreen: var(--os-fullscreen);
+  --border-subtle: var(--ink-10);
+  --border-default: var(--ink-16);
+  --border-strong: var(--ink-30);
+  --border-ink-05: var(--ink-05);
+  --border-ink-08: var(--ink-08);
+  --border-ink-10: var(--ink-10);
+  --border-ink-16: var(--ink-16);
+  --border-ink-30: var(--ink-30);
+  --border-on-dark: var(--white-64);
+  --border-accent: var(--blue-500);
+  --border-accent-subtle: var(--blue-100);
+  --border-success: var(--green-200);
+  --border-warning: var(--amber-200);
+  --border-error: var(--red-500);
+  --border-os-close: var(--os-close-border);
+  --border-os-minimize: var(--os-minimize-border);
+  --border-os-fullscreen: var(--os-fullscreen-border);
+  --icon-primary: var(--base-ink);
+  --icon-strong: var(--neutral-800);
+  --icon-secondary: var(--neutral-650);
+  --icon-muted: var(--neutral-500);
+  --icon-disabled: var(--ink-40);
+  --icon-accent: var(--blue-500);
+  --icon-on-dark: var(--base-white);
+  --white-55: rgb(255 255 255 / 55%);
+  --blue-500-12: rgb(66 98 255 / 12%);
+  --blue-500-06: rgb(66 98 255 / 6%);
+  --ink-32: rgb(34 34 34 / 32%);
+  --ink-12: rgb(34 34 34 / 12%);
+  --ink-07: rgb(34 34 34 / 7%);
+  --green-500-12: rgb(31 158 84 / 12%);
+  --amber-500-12: rgb(242 153 26 / 12%);
+  --ink-04: rgb(34 34 34 / 4%);
+  --white-10: rgb(255 255 255 / 10%);
+  --white-80: rgb(255 255 255 / 80%);
+  --blue-500-08: rgb(66 98 255 / 8%);
+  --blue-500-17: rgb(66 98 255 / 17%);
+  --blue-500-23: rgb(66 98 255 / 23%);
+  --blue-500-28: rgb(66 98 255 / 28%);
+  --blue-500-22: rgb(66 98 255 / 22%);
+  --blue-500-18: rgb(66 98 255 / 18%);
+  --blue-500-15: rgb(66 98 255 / 15%);
+  --blue-500-09: rgb(66 98 255 / 9%);
+  --blue-500-14: rgb(66 98 255 / 14%);
+  --blue-500-21: rgb(66 98 255 / 21%);
+  --blue-500-34: rgb(66 98 255 / 34%);
+  --blue-500-25: rgb(66 98 255 / 25%);
+  --white-14: rgb(255 255 255 / 14%);
+  --ink-25: rgb(34 34 34 / 25%);
+  --ink-70: rgb(34 34 34 / 70%);
+  --ink-72: rgb(34 34 34 / 72%);
+  --ink-88: rgb(34 34 34 / 88%);
+  --white-86: rgb(255 255 255 / 86%);
+  --white-00: rgb(255 255 255 / 0%);
+  --white-50: rgb(255 255 255 / 50%);
+  --violet-500-12: rgb(140 92 245 / 12%);
+  --blue-500-16: rgb(66 98 255 / 16%);
+  --blue-500-20: rgb(66 98 255 / 20%);
+  --blue-500-24: rgb(66 98 255 / 24%);
+  --blue-500-11: rgb(66 98 255 / 11%);
+  --blue-500-26: rgb(66 98 255 / 26%);
+  --blue-500-85: rgb(66 98 255 / 85%);
+  --blue-500-35: rgb(66 98 255 / 35%);
+}
+
+/* VOICE: product-true, calm; IDEA: the real platform during a morning check;
+   PICTURE: one 1200x680 window with the real sidebar, 4 screens, a pink cursor, close-up zooms;
+   COLOUR and TYPE: site tokens (ink var(--bg-inverse), accent var(--bg-accent)), Sora; LAYOUT: window, caption, controls */
+:root{--ink:var(--bg-inverse);--ink64:var(--ink-64);--acc:var(--bg-accent);--row-tint:var(--blue-500-06);--hover:var(--bg-accent-tint-10);--line:var(--bg-ink-10);--pink:var(--pink-500)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:transparent;overflow:hidden}
+body{font-family:'Sora',system-ui,sans-serif;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.holder{position:relative}
+.wrap{position:absolute;left:0;top:0;width:1200px;height:680px;transform-origin:top left}
+.win{position:absolute;left:0;top:0;width:1200px;height:680px;border-radius:24px;overflow:hidden;
+  background:linear-gradient(color-mix(in srgb, var(--bg-surface-subtle) 92%, transparent) 0%,color-mix(in srgb, var(--bg-surface-subtle) 92%, transparent) 78%,color-mix(in srgb, var(--bg-surface-subtle) 0%, transparent) 100%)}
+.cam{position:absolute;inset:0;will-change:transform}
+.side{position:absolute;left:12px;top:12px;width:64px;height:656px;border-radius:20px;background:var(--bg-page)}
+.logo{position:absolute;left:33px;top:31px;width:21px;height:26px}
+.ni{position:absolute;left:34px;width:20px;height:20px}
+.ni svg{display:block}
+.ni path{stroke:var(--icon-secondary);transition:stroke .3s}
+.ni.on path{stroke:var(--acc)}
+.sep{position:absolute;left:28px;width:32px;height:1px;background:var(--line)}
+.abg{position:absolute;left:28px;width:32px;height:32px;border-radius:10px;background:var(--bg-accent-tint-10);transition:top .45s cubic-bezier(.4,0,.2,1)}
+.abar{position:absolute;left:12px;width:3px;height:20px;border-radius:2px;background:var(--acc);transition:top .45s cubic-bezier(.4,0,.2,1)}
+.card{position:absolute;left:88px;top:12px;width:1100px;height:656px;border-radius:20px;background:var(--bg-page)}
+.scr{position:absolute;inset:0;padding:24px;display:flex;flex-direction:column;gap:16px;opacity:0}
+.h2{font-size:20px;font-weight:600}
+.h3{font-size:16px;font-weight:600}
+.muted{color:var(--ink64)}
+.row{display:grid;align-items:center;padding-left:8px;border-radius:10px;font-size:13px;line-height:17px;white-space:nowrap;position:relative;z-index:1;transition:background .45s ease-out}
+.tbl{position:relative}
+.pill{position:absolute;left:0;right:0;top:0;height:48px;border-radius:10px;background:var(--hover);opacity:0;pointer-events:none;z-index:0;transition:transform .24s cubic-bezier(.4,0,.2,1),height .24s cubic-bezier(.4,0,.2,1),opacity .1s}
+.pill.jump{transition:opacity .1s}
+.row.head{height:40px;font-size:12px;color:var(--ink64)}
+.row.new{background:var(--row-tint)}
+.grp{height:32px;padding-left:8px;display:flex;align-items:center;font-size:12px;color:var(--ink64)}
+.btn2{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px 0 12px;border-radius:12px;background:var(--bg-inverse);color:var(--text-on-dark);font:600 14px/20px 'Sora',sans-serif}
+.btn2 svg{width:16px;height:16px;flex:none}
+.sw{width:32px;height:18px;border-radius:9px;background:var(--ink-12);position:relative;transition:background .25s}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--bg-page);transition:left .25s cubic-bezier(.4,0,.2,1)}
+.sw.on{background:var(--acc)} .sw.on::after{left:16px} .sw.acc{background:var(--acc)}
+.acc{color:var(--acc);font-weight:600}
+.bid{display:inline-flex;gap:6px;align-items:center}
+.bid .o{position:relative}
+.bid .o i{position:absolute;left:0;top:50%;height:1px;background:currentColor;width:0}
+.bid .n{color:var(--acc);font-weight:600;opacity:0;display:inline-block}
+.tpl{display:flex;gap:12px}
+.fill{flex:1;display:flex;flex-direction:column}
+.pin{margin-top:auto}
+.tpl div{flex:1;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:12px;line-height:16px;color:var(--ink64)}
+.tpl b{font-size:14px;font-weight:600;color:var(--ink);margin-right:8px}
+.tpl p{margin-top:4px}
+.ttabs{display:flex;gap:24px;font-size:14px;color:var(--ink64)}
+.ttabs span{padding-bottom:6px;border-bottom:2px solid transparent}
+.ttabs .on{color:var(--acc);font-weight:600;border-color:var(--acc)}
+.total{background:var(--ink-04);font-weight:600}
+.trk{width:300px;height:6px;border-radius:3px;background:var(--border-ink-08);overflow:hidden}
+.trk i{display:block;height:6px;border-radius:3px;background:var(--ink-32)}
+.trk i.a{background:var(--acc)}
+.trk i.b{background:var(--bg-progress-secondary)}
+.ev{overflow:hidden}
+.kpis{display:flex;gap:12px}
+.kpi{flex:1;border:1px solid var(--line);border-radius:16px;padding:16px;font-size:12px;color:var(--ink64)}
+.kpi b{display:block;font-size:24px;line-height:32px;font-weight:600;color:var(--ink);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.chart{flex:1;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.chart svg{flex:1;width:100%}
+.tip{position:absolute;right:28px;top:96px;padding:8px 10px;border-radius:10px;background:var(--bg-page);box-shadow:0 8px 24px color-mix(in srgb, var(--bg-inverse) 14%, transparent);font-size:12px;line-height:16px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.tip b{display:block;font-size:14px}
+.cur{position:absolute;left:0;top:0;z-index:20;pointer-events:none;will-change:transform}
+.cur svg{display:block;width:22px;height:30px;overflow:visible;filter:drop-shadow(0 1px 2px var(--ink-25))}
+.cur path{fill:var(--pink);stroke:var(--icon-on-dark);stroke-width:1;stroke-linejoin:round}
+.ring{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:2px solid var(--pink);opacity:0;z-index:19;pointer-events:none}
+[hidden]{display:none!important}
+</style>
+
+<div class="holder" id="holder"><div class="wrap" id="wrap">
+  <div class="win" id="win"><div class="cam" id="cam">
+    <div class="side"></div>
+    <svg class="logo" viewBox="0 0 26 32" fill="none"><path d="M12.8531 27.5308C17.3915 27.5308 21.0706 23.9838 21.0706 19.6083C21.0706 15.2328 17.3915 11.6857 12.8531 11.6857C8.31468 11.6857 4.63556 15.2328 4.63556 19.6083C4.63556 23.9838 8.31468 27.5308 12.8531 27.5308ZM12.8531 32C19.9517 32 25.7062 26.452 25.7062 19.6083C25.7062 12.7645 19.9517 7.21655 12.8531 7.21655C5.75453 7.21655 0 12.7645 0 19.6083C0 26.452 5.75453 32 12.8531 32Z" fill-rule="evenodd" clip-rule="evenodd" style="fill:var(--icon-accent)"/><path d="M16.0679 2.90019C16.0679 4.50192 14.7491 5.8004 13.1224 5.8004C11.4956 5.8004 10.1769 4.50192 10.1769 2.90019C10.1769 1.29846 11.4956 0 13.1224 0C14.7491 0 16.0679 1.29846 16.0679 2.90019Z" style="fill:var(--icon-accent)"/><path d="M16.0679 19.6082C16.0679 21.2099 14.7491 22.5084 13.1224 22.5084C11.4956 22.5084 10.1769 21.2099 10.1769 19.6082C10.1769 18.0065 11.4956 16.708 13.1224 16.708C14.7491 16.708 16.0679 18.0065 16.0679 19.6082Z" style="fill:var(--icon-accent)"/></svg>
+    <div class="abg" id="abg"></div><div class="abar" id="abar"></div>
+    <div id="nav"></div>
+    <div class="card" id="card">
+      <section class="scr" id="s0"></section>
+      <section class="scr" id="s1"></section>
+      <section class="scr" id="s2"></section>
+      <section class="scr" id="s3"></section>
+    </div>
+  </div></div>
+  <div class="ring" id="ring"></div>
+  <div class="cur" id="cur"><svg viewBox="0 0 13 18"><path d="M5.65 12.37H5.46L5.31 12.5L0.5 16.88V0.5L11.97 12.37H5.65Z"/></svg></div>
+</div></div>
+
+
+<script>
+{
+/* ---------- data (edit here) ---------- */
+const NAV_ACTIVE = [4,2,7,6]; // sidebar item per screen
+const RULES = [
+  ['Cut bids when CPA is too high','All campaigns','CPA (3d) > $24 → bid −8%','15 min','1 day ago','0',0],
+  ['Raise bids on winners','US campaigns','CPA (7d) < $12 → bid +10%','Daily','2 hours ago','5',1],
+  ['Pause expensive keywords','All campaigns','Spend > $60, no installs (7d) → pause','Hourly','1 hour ago','1',1],
+  ['Harvest search terms','US_habits_Discovery','Installs ≥ 3 (14d) → add as Exact','Daily','1 day ago','4',1],
+  ['Organic #1, pause paid','US_habits_Exact','Organic rank = 1 → pause keyword','Hourly','1 hour ago','0',1],
+  ['Budget guard','All campaigns','Spend > $400 (1d) → budget −20%','Hourly','–','0',0],
+  ['Weekend bid boost','DE campaigns','Sat and Sun → bid +5%','Daily','3 days ago','2',0]];
+const TEMPLATES = [['Bids','7 templates','Raise and cut bids on what performs'],['Keywords','8 templates','Pause, negate and harvest keywords'],['Budget','1 template','Give budget to what converts cheaply'],['Alerts','3 templates','Get told when CPA spikes']];
+const KW = [ // keyword, match, campaign, CPA, bid, new bid ('' = unchanged), spend, installs
+  ['habit tracker','Exact','US_habits_Exact','$19.80','$1.45','','$412.30','88'],
+  ['daily planner','Exact','US_habits_Exact','$26.40','$2.10','$1.93','$318.90','31'],
+  ['mood journal','Exact','US_habits_Exact','$27.15','$1.85','$1.70','$205.10','21'],
+  ['routine app','Exact','US_habits_Exact','$18.40','$1.10','','$148.40','26'],
+  ['goal tracker','Exact','US_habits_Exact','$25.60','$1.30','$1.20','$96.20','12'],
+  ['focus timer','Broad','US_habits_Broad','$16.70','$0.95','','$188.70','36'],
+  ['streak app','Broad','US_habits_Broad','$21.30','$1.30','','$74.30','11'],
+  ['to do list','Broad','US_habits_Broad','$22.90','$1.60','','$142.60','19'],
+  ['habit app','Broad','US_habits_Broad','$20.10','$1.25','','$121.80','17']];
+const EVENTS = [ // group label rows are strings
+  'Today',
+  ['09:02 AM','Rule','cut-bids-rule','CPT Bid changed for 3 keywords in US_habits_Exact'],
+  ['08:45 AM','Sync','apple-ads-sync','Imported 2 campaigns and 14 keywords from Apple'],
+  ['08:30 AM','Agent','anna@studio.io','Raised daily budget of US_habits_Exact to $300'],
+  ['06:00 AM','Rule','harvest-rule','Added 2 search terms as Exact keywords'],
+  ['03:15 AM','Rule','cut-bids-rule','No changes, all keywords within limits'],
+  'Yesterday',
+  ['11:40 PM','Apple','Apple Ads console','Created campaign US_habits_Broad']];
+const KPIS = [['Spend',96420,'$',0],['Installs',4620,'',0],['CPA',20.87,'$',2],['Taps',21380,'',0]];
+const CHART = Array.from({length:30},(_,i)=>Math.round(154+28*Math.sin(i*.7)+14*Math.cos(i*1.9)+(i>20?(i-20)*2:0)));
+
+/* ---------- timeline in seconds (edit here) ---------- */
+const DUR = 25;
+const SWITCH = [6.1, 12.35, 18.6, 24.85];        // screen changes (after the sidebar click)
+const START = [0, 6.1, 12.35, 18.6];             // screen start times (for reference)
+const FADE = .45;                                // screen crossfade
+const CLICKS = [3.3, 6.0, 12.25, 18.5, 24.75];   // ring + press
+const RULE_ON = 3.35, COUNT = [3.5, 4.4];
+const BIDS_AT = {1:7.9, 2:8.95, 4:10.2};          // keyword row -> time its bid changes
+const TOTAL_AT = 10.6;
+const EVENT_IN = [12.9, 13.5], TASK = [12.8, 14.4], SYNC = [12.8, 18];
+const KPI_IN = [18.8, 19.8], LINE_IN = [19.0, 21.2], TIP = [22.0, 23.4];
+// zooms: [in start, in end, out start, out end, scale, element the camera moves to]
+const ZOOMS = []; // e.g. [1.9,3.0,4.5,5.4,1.4,'r0sw'] = zoom in 1.9–3.0 s, out 4.5–5.4 s, x1.4 towards #r0sw
+// cursor path: [time, element id] or [time, [x,y]] in wrap px; the cursor curves slightly between points
+const PATH = [
+  [0,'nav4'],[0.7,'nav4'],[2.2,'r0name'],[2.4,'r0name'],[3.2,'r0sw'],[4.9,'r0sw'],[5.9,'nav2'],[6.3,'nav2'],
+  [7.7,'k1bid'],[8.1,'k1bid'],[8.8,'k2bid'],[9.4,'k2bid'],[10.1,'k4bid'],[10.8,'k4bid'],[12.1,'nav7'],[12.5,'nav7'],
+  [13.9,'t0bar'],[14.9,'t0bar'],[15.9,'e1text'],[16.9,'e1text'],[18.35,'nav6'],[18.7,'nav6'],
+  [20.1,'kpi1'],[20.6,'kpi1'],[21.7,'cdot'],[23.4,'cdot'],[24.6,'nav4'],[25,'nav4']];
+
+/* ---------- build ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICONS = [
+ '<path d="M3 9L10 3L17 9V17H3V9Z"/>',
+ '<path d="M4.2 3H7.3C8 3 8.5 3.5 8.5 4.2V7.3C8.5 8 8 8.5 7.3 8.5H4.2C3.5 8.5 3 8 3 7.3V4.2C3 3.5 3.5 3 4.2 3Z"/><path d="M12.7 3H15.8C16.5 3 17 3.5 17 4.2V7.3C17 8 16.5 8.5 15.8 8.5H12.7C12 8.5 11.5 8 11.5 7.3V4.2C11.5 3.5 12 3 12.7 3Z"/><path d="M4.2 11.5H7.3C8 11.5 8.5 12 8.5 12.7V15.8C8.5 16.5 8 17 7.3 17H4.2C3.5 17 3 16.5 3 15.8V12.7C3 12 3.5 11.5 4.2 11.5Z"/><path d="M14.2 11.5V17M11.5 14.2H17"/>',
+ '<path d="M5.5 3H14.5C15.6 3 16.5 3.9 16.5 5V15C16.5 16.1 15.6 17 14.5 17H5.5C4.4 17 3.5 16.1 3.5 15V5C3.5 3.9 4.4 3 5.5 3Z"/><path d="M7 7.5H13M7 10.5H13M7 13.5H11"/>',
+ '<path d="M17 10C17 13.9 13.9 17 10 17C6.1 17 3 13.9 3 10C3 6.1 6.1 3 10 3C13.9 3 17 6.1 17 10Z"/><path d="M8.4 7V13L13.4 10L8.4 7Z"/>',
+ '<path d="M6.9 4.5H13.1C14.4 4.5 15.5 5.6 15.5 6.9V13.1C15.5 14.4 14.4 15.5 13.1 15.5H6.9C5.6 15.5 4.5 14.4 4.5 13.1V6.9C4.5 5.6 5.6 4.5 6.9 4.5Z"/><path d="M9 8H11C11.6 8 12 8.4 12 9V11C12 11.6 11.6 12 11 12H9C8.4 12 8 11.6 8 11V9C8 8.4 8.4 8 9 8Z"/><path d="M8 2.5V4.5M12 2.5V4.5M8 15.5V17.5M12 15.5V17.5M2.5 8H4.5M2.5 12H4.5M15.5 8H17.5M15.5 12H17.5"/>',
+ '<path d="M17 10C17 13.9 13.9 17 10 17C6.1 17 3 13.9 3 10C3 6.1 6.1 3 10 3C13.9 3 17 6.1 17 10Z"/><path d="M10 3V10H17"/>',
+ '<path d="M5 16V11M10 16V7M15 16V4"/>',
+ '<path d="M2.5 10H6.5L8.5 5L11.5 15L13.5 10H17.5"/>'];
+const NAVY = [74,114,171,211,251,308,348,405];
+$('nav').innerHTML = ICONS.map((p,i)=>`<div class="ni" id="nav${i}" style="top:${NAVY[i]}px"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`).join('')
+  + [152,289,386].map(y=>`<div class="sep" style="top:${y}px"></div>`).join('');
+
+const RC = 'grid-template-columns:262px 170px 298px 110px 110px 62px 32px';
+$('s0').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div class="h2">Automations</div><div class="btn2"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>New rule</div></div>
+<div class="tbl"><div class="row head" style="${RC}"><span>Rule</span><span>Scope</span><span>Rule description</span><span>Freq</span><span>Last run</span><span>Changes</span><span></span></div>
+${RULES.map((r,i)=>`<div class="row" id="r${i}" style="${RC};height:48px"><span id="r${i}name">${esc(r[0])}</span><span>${esc(r[1])}</span><span class="muted">${esc(r[2])}</span><span>${esc(r[3])}</span><span id="r${i}last">${esc(r[4])}</span><span id="r${i}ch">${esc(r[5])}</span><span><div class="sw${r[6]?' on':''}" id="r${i}sw"></div></span></div>`).join('')}</div>
+<div class="h3 pin">Rule templates</div>
+<div class="tpl">${TEMPLATES.map(t=>`<div><b>${esc(t[0])}</b>${esc(t[1])}<p>${esc(t[2])}</p></div>`).join('')}</div>`;
+
+const KC = 'grid-template-columns:222px 90px 210px 110px 180px 110px 122px';
+$('s1').innerHTML = `<div class="ttabs"><span>Campaigns</span><span>Ad Groups</span><span class="on">Keywords</span><span>Search Terms</span></div>
+<div class="muted" style="font-size:14px">Rule “Cut bids when CPA is too high”: if CPA rises above $24, decrease bid by 8%</div>
+<div class="fill tbl"><div class="row head" style="${KC}"><span>Keyword</span><span>Match</span><span>Campaign</span><span>CPA</span><span>CPT Bid</span><span>Spend</span><span>Installs</span></div>
+${KW.map((k,i)=>`<div class="row" id="k${i}" style="${KC};height:48px"><span>${esc(k[0])}</span><span>${esc(k[1])}</span><span>${esc(k[2])}</span><span>${esc(k[3])}</span><span id="k${i}bid"><span class="bid"><span class="o" id="k${i}o">${esc(k[4])}<i id="k${i}s"></i></span><span class="n" id="k${i}n">${esc(k[5])}</span></span></span><span>${esc(k[6])}</span><span>${esc(k[7])}</span></div>`).join('')}
+<div class="row total pin" style="${KC};height:48px"><span>Total 48 keywords</span><span></span><span></span><span></span><span id="ktot" style="grid-column:span 3"></span></div></div>`;
+
+const TC = 'grid-template-columns:524px 340px 92px 80px', EC = 'grid-template-columns:92px 80px 170px 622px 80px';
+let ei = 0;
+$('s2').innerHTML = `<div class="h3">Active tasks</div>
+<div class="tbl"><div class="row" id="t0" style="${TC};height:48px"><span>Bid change for 3 keywords in US_habits_Exact</span><span id="t0bar"><div class="trk"><i class="a" id="b0"></i></div></span><span id="t0n">2/3</span><span id="t0s" class="muted">Running</span></div>
+<div class="row" style="${TC};height:48px"><span>Syncing Apple Ads reports</span><span><div class="trk"><i class="b" id="b1"></i></div></span><span>3/5</span><span class="muted">Running</span></div>
+<div class="row" style="${TC};height:48px"><span>Import search terms for Daily Habits</span><span><div class="trk"></div></span><span></span><span class="muted">Queued</span></div></div>
+<div class="h3">Event history</div>
+<div class="tbl"><div class="row head" style="${EC}"><span>Time</span><span>Type</span><span>By</span><span>Event</span><span>Result</span></div>
+${EVENTS.map(e=>{ if(typeof e==='string') return `<div class="grp">${esc(e)}</div>`; ei++;
+  return `<div class="ev" id="e${ei}"><div class="row" id="e${ei}row" style="${EC};height:48px"><span class="${ei===1?'acc':'muted'}">${esc(e[0])}</span><span class="muted">${esc(e[1])}</span><span>${esc(e[2])}</span><span id="e${ei}text">${esc(e[3])}</span><span class="muted">Ok</span></div></div>`; }).join('')}</div>`;
+
+$('s3').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="ttabs"><span class="on">Chart</span><span>Pivot</span><span>Cohorts</span><span>Heatmap</span></div><div class="muted" style="font-size:13px">Daily Habits, last 30 days</div></div>
+<div class="kpis">${KPIS.map((k,i)=>`<div class="kpi" id="kpi${i}">${esc(k[0])}<b id="kv${i}"></b>for the past 30 days</div>`).join('')}</div>
+<div class="chart"><div style="display:flex;justify-content:space-between"><span class="h3">Installs dynamics</span><span class="muted" style="font-size:13px">Installs</span></div><svg id="plot" viewBox="0 0 1010 330" preserveAspectRatio="none"></svg><div class="tip" id="tip"><b>203 installs</b><span class="muted">Dec 8</span></div></div>`;
+
+document.querySelectorAll('.tbl').forEach(tb=>tb.insertAdjacentHTML('afterbegin','<div class="pill"></div>'));
+const PW=1010, PH=330, top=12, bot=PH-28, left=40, right=PW-8, X=i=>left+(right-left)*i/(CHART.length-1), Y=v=>bot-(bot-top)*v/250;
+const d = CHART.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+$('plot').innerHTML = [0,100,200].map(g=>`<line x1="${left}" x2="${right}" y1="${Y(g)}" y2="${Y(g)}" style="stroke:var(--icon-primary)" stroke-opacity=".08"/><text x="0" y="${Y(g)+4}" font-size="11" style="fill:var(--text-secondary)">${g}</text>`).join('')
+  + ['Nov 9','Nov 15','Nov 21','Nov 27','Dec 3','Dec 8'].map((l,i)=>`<text x="${X(Math.round(i*29/5))-(i==5?40:i?18:0)}" y="${bot+20}" font-size="11" style="fill:var(--text-secondary)">${l}</text>`).join('')
+  + `<path id="area" d="${d} L${X(29)} ${bot} L${left} ${bot} Z" style="fill:var(--icon-accent)" fill-opacity=".06"/><path id="line" d="${d}" style="stroke:var(--icon-accent)" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle id="cdot" cx="${X(29)}" cy="${Y(CHART[29])}" r="5" style="fill:var(--icon-on-dark)" style="stroke:var(--icon-accent)" stroke-width="2.5"/>`;
+const line=$('line'), LEN=line.getTotalLength(); line.style.strokeDasharray=LEN;
+
+/* ---------- render(T) ---------- */
+const wrap=$('wrap'), holder=$('holder'), win=$('win'), cam=$('cam'), cur=$('cur'), ring=$('ring');
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), ease=u=>{u=cl(u,0,1);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}, lerp=(a,b,u)=>a+(b-a)*u;
+const soft=u=>{u=cl(u,0,1);return u*u*(3-2*u)}; // gentler ease for the camera
+const ramp=(T,a,b)=>ease((T-a)/(b-a));
+let K=1, camS=1, camO={x:600,y:340};
+function fit(){ K=window.innerWidth/1200; wrap.style.transform=`scale(${K})`; holder.style.width=1200*K+'px'; holder.style.height=680*K+'px'; }
+window.addEventListener('resize',fit); fit();
+function pt(id){ const w=wrap.getBoundingClientRect(), r=$(id).getBoundingClientRect(); return {x:(r.left-w.left+r.width/2)/K, y:(r.top-w.top+r.height/2)/K}; }
+function camPt(id){ // element centre in unzoomed window coordinates
+  const w=win.getBoundingClientRect(), r=$(id).getBoundingClientRect(), sx=(r.left-w.left+r.width/2)/K, sy=(r.top-w.top+r.height/2)/K;
+  return {x:camO.x+(sx-camO.x)/camS, y:camO.y+(sy-camO.y)/camS}; }
+const sceneOf=T=>T<SWITCH[0]?0:T<SWITCH[1]?1:T<SWITCH[2]?2:T<SWITCH[3]?3:0;
+const fmt=(v,p,dec)=>p+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+
+function render(T){
+  const sc=sceneOf(T);
+  const swIn = sc===0 ? (T>=SWITCH[3]?SWITCH[3]:-1) : SWITCH[sc-1], fo = swIn<0?1:ramp(T,swIn,swIn+FADE), prev=(sc+3)%4;
+  for(let i=0;i<4;i++) $('s'+i).style.opacity = i===sc?fo : (i===prev&&swIn>=0?1-fo:0);
+  const ny=NAVY[NAV_ACTIVE[sc]]; $('abg').style.top=(ny-6)+'px'; $('abar').style.top=ny+'px';
+  document.querySelectorAll('.ni').forEach((n,i)=>n.classList.toggle('on',i===NAV_ACTIVE[sc]));
+  // camera: zoom towards the element the cursor works on
+  let s=1, o=camO;
+  for(const z of ZOOMS){ if(T>=z[0]&&T<=z[3]){ const u=T<z[1]?soft((T-z[0])/(z[1]-z[0])):T<z[2]?1:1-soft((T-z[2])/(z[3]-z[2])); o=camPt(z[5]); s=lerp(1,z[4],u); } }
+  camS=s; camO=o; cam.style.transformOrigin=`${o.x}px ${o.y}px`; cam.style.transform=`scale(${s})`;
+  // Rules: the switch turns on, Changes counts
+  const on=T>=RULE_ON&&T<SWITCH[3];
+  $('r0sw').className='sw'+(on?' on acc':'');
+  $('r0last').innerHTML = on?'<span class="acc">just now</span>':esc(RULES[0][4]);
+  $('r0ch').innerHTML = on?`<span class="acc">${Math.round(lerp(0,3,ramp(T,COUNT[0],COUNT[1])))}</span>`:'0';
+  // Keywords: bids change as the cursor passes
+  for(const i in BIDS_AT){ const at=BIDS_AT[i], live=T<SWITCH[3]&&T>=at, u1=live?soft((T-at)/.45):0, u2=live?soft((T-at-.2)/.55):0;
+    $('k'+i+'s').style.width=u1*100+'%'; $('k'+i+'o').style.color=`color-mix(in srgb, var(--base-ink) ${(1-.36*u1)*100}%, transparent)`;
+    const n=$('k'+i+'n'); n.style.opacity=u2; n.style.transform=`translateY(${(1-u2)*5}px)`; }
+  $('ktot').textContent = T>=TOTAL_AT&&T<SWITCH[3]?'3 bids changed just now':'';
+  // Activity: event slides in, task completes
+  const eh=sc===2?ramp(T,EVENT_IN[0],EVENT_IN[1]):(sc===3?1:0); $('e1').style.height=48*eh+'px'; $('e1').style.opacity=eh;
+  $('e1row').classList.toggle('new', sc===2 && T>=EVENT_IN[0] && T<EVENT_IN[1]+1.6);
+  const p0=sc===2?lerp(.66,1,ramp(T,TASK[0],TASK[1])):sc===3?1:.66; $('b0').style.width=p0*100+'%';
+  $('t0n').textContent = p0>=1?'3/3':'2/3'; $('t0s').className = p0>=1?'acc':'muted'; $('t0s').textContent = p0>=1?'Done':'Running';
+  $('b1').style.width = (sc===2?lerp(45,60,ramp(T,SYNC[0],SYNC[1])):sc===3?60:45)+'%';
+  // Statistics: numbers settle, chart draws
+  const ku=sc===3?ramp(T,KPI_IN[0],KPI_IN[1]):0; KPIS.forEach((k,i)=>{ $('kv'+i).textContent=fmt(k[1]*lerp(.9,1,ku),k[2],k[3]); });
+  const lu=sc===3?ramp(T,LINE_IN[0],LINE_IN[1]):0; line.style.strokeDashoffset=LEN*(1-lu); $('area').style.opacity=lu; $('cdot').style.opacity=lu>=1?1:0;
+  $('tip').style.opacity=(T>=TIP[0]&&T<TIP[1])?1:0;
+  // cursor: eased move with a slight curve
+  let i=0; while(i<PATH.length-2&&T>=PATH[i+1][0]) i++;
+  const [t0,a]=PATH[i], [t1,b]=PATH[i+1]; const P=x=>Array.isArray(x)?{x:x[0],y:x[1]}:pt(x); const pa=P(a), pb=P(b), u=ease((T-t0)/(t1-t0||1));
+  const dx=pb.x-pa.x, dy=pb.y-pa.y, bend=Math.sin(Math.PI*u)*.08;
+  const cx=lerp(pa.x,pb.x,u)-dy*bend, cy=lerp(pa.y,pb.y,u)+dx*bend;
+  let press=0, rg=0; for(const c of CLICKS){ if(T>=c-.08&&T<c+.12) press=1; if(T>=c&&T<c+.5) rg=(T-c)/.5; }
+  cur.style.transform=`translate(${cx-1}px,${cy-1}px) scale(${press?.88:1})`;
+  ring.style.opacity=rg?(1-rg)*.6:0; ring.style.transform=`translate(${cx}px,${cy}px) scale(${.4+rg})`;
+  // hover: the row under the cursor is blue, the blue fades out after it leaves
+  const w=wrap.getBoundingClientRect(), hx=w.left+cx*K, hy=w.top+cy*K;
+  document.querySelectorAll('.tbl').forEach(tb=>{
+    const pill=tb.querySelector('.pill'); let hit=null;
+    if(tb.closest('.scr').id==='s'+sc) tb.querySelectorAll('.row:not(.head):not(.total)').forEach(r=>{ const q=r.getBoundingClientRect(); if(q.height>8&&hx>=q.left&&hx<=q.right&&hy>=q.top&&hy<=q.bottom) hit=r; });
+    if(hit){ const tq=tb.getBoundingClientRect(), q=hit.getBoundingClientRect(); const wasOff=pill.style.opacity!=='1';
+      pill.classList.toggle('jump',wasOff); pill.style.transform=`translateY(${(q.top-tq.top)/K}px)`; pill.style.height=q.height/K+'px'; pill.style.opacity=1; }
+    else pill.style.opacity=0; });
+}
+
+/* ---------- playback ---------- */
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let T=reduce?11:0, last=null, raf=0, ready=false, wanted=true;
+function frame(ts){ if(last!==null){ T+=(ts-last)/1000; if(T>=DUR) T%=DUR; render(T); } last=ts; raf=requestAnimationFrame(frame); }
+function play(){ wanted=true; if(!ready||reduce||raf) return; last=null; raf=requestAnimationFrame(frame); }
+function pause(){ wanted=false; cancelAnimationFrame(raf); raf=0; }
+window.heroAnim={play,pause};
+document.fonts.ready.then(()=>{ ready=true; render(T); if(wanted) play(); });
+}
+</script>
+</body>
+</html>

@@ -19,8 +19,10 @@ export default function Template({ children }: { children: ReactNode }) {
 
   return (
     <m.div
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
-      animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+      // the same start either way: the server cannot know the preference, and a
+      // shift it has already written into the page must be animated back to 0
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduce ? 0.01 : 0.24, ease: EASE }}
     >
       {children}
