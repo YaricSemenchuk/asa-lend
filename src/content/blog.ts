@@ -16,6 +16,13 @@ export const blog = {
   published: "Published",
   breadcrumbLabel: "Breadcrumb",
   contents: "On this page",
+  /** The closing call as the blog frames word it; other pages follow the terms. */
+  cta: {
+    lede: "Free during the trial, then $149 a month plus 2% of ad spend. No minimums, no seat fees.",
+    secondary: "Start for free",
+  },
+  /** The footer's link to /legal/terms, also in the words of the frames. */
+  terms: "Terms of Service",
 };
 
 /**
@@ -31,6 +38,8 @@ export const edits: Record<
     card?: { title: string; excerpt: string };
     /** The day on the page, YYYY-MM-DD. */
     date?: string;
+    /** Dots instead of the numbers the CMS gives its lists. */
+    bullets?: boolean;
   }
 > = {
   "apple-ads-automation": {
@@ -46,6 +55,7 @@ export const edits: Record<
         "A short overview of how rules, bids and revenue tracking work together, so campaigns keep running while you focus on the product.",
     },
     date: "2026-12-04",
+    bullets: true,
   },
 };
 

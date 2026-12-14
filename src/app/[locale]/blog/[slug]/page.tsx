@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
-import { blog } from "@/content/blog";
+import { blog, edits } from "@/content/blog";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { Contents } from "@/components/blog/Contents";
 import { Cover } from "@/components/blog/Cover";
@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: Props) {
   const post = await getPost(slug);
   if (!post) notFound();
 
-  const parts = layOut(post.blocks);
+  const parts = layOut(post.blocks, edits[slug]);
   const list = contents(parts);
   const chips = topics(post);
   const facts = [

@@ -50,12 +50,22 @@
 
 /* --- text ---------------------------------------------------------------- */
 
+/* The web cut of Sora has no arrows. Its fallback is stretched to the width of
+   Sora and takes them along, so "Ad impression → tap → …" broke in two at 1280;
+   here they come from the same Arial at its own size. */
+@font-face {
+  font-family: "Arrows";
+  src: local("Arial"), local("ArialMT");
+  unicode-range: U+2190-2193;
+}
+
 .body {
   display: grid;
   grid-column: 2;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-content: start;
+  font-family: "Arrows", var(--font);
   font-size: 18px;
   line-height: 28px;
   overflow-wrap: break-word;
@@ -210,12 +220,9 @@ blockquote.note {
     padding-top: 32px;
   }
 
-  ul.list li::before {
-    top: 9px;
-  }
-
   .note {
-    padding: 20px 24px;
+    padding: 20px;
+    border-radius: 16px;
   }
 }
 
@@ -253,9 +260,5 @@ blockquote.note {
   .body {
     font-size: 16px;
     line-height: 24px;
-  }
-
-  ul.list li::before {
-    top: 9px;
   }
 }

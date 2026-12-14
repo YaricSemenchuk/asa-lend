@@ -192,10 +192,15 @@ every item opens with a bold label is not bulleted: two such items are paragraph
 more are a grey card.
 
 `src/content/blog.ts` holds what the design has and the CMS does not, all optional:
-for a post, by slug (`edits`), the drawn covers, the words on its card and the day,
-and short names for the headings in "On this page" (`shortHeadings`). They win over
-the CMS: to change the day of such a post, change it there. Without them a post
-shows its CMS cover, title, day and full headings.
+for a post, by slug (`edits`), the drawn covers, the words on its card, the day and
+dots in place of the numbers of its lists, and short names for the headings in "On
+this page" (`shortHeadings`). They win over the CMS: to change the day of such a
+post, change it there. Without them a post shows its CMS cover, title, day, numbers
+and full headings.
+
+The closing call and the "Terms of Service" link of the footer are worded here as in
+the blog frames (`cta`, `terms`). Every other page takes them from `en.ts`, where they
+follow the terms: a trial there is on request.
 
 ## 404
 

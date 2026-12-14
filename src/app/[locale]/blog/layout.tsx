@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
 import { getContent } from "@/content";
+import { blog } from "@/content/blog";
 import { Nav } from "@/components/nav/Nav";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Footer } from "@/components/sections/Footer";
@@ -28,8 +29,12 @@ export default async function BlogLayout({
       <Nav nav={c.nav} />
       {/* the posts are in English whatever the language of the page */}
       <main lang="en">{children}</main>
-      <Footer copy={c.footer} languageGroup={c.nav.languageGroup} home="/">
-        <ClosingCta copy={c.cta} />
+      <Footer
+        copy={{ ...c.footer, terms: blog.terms }}
+        languageGroup={c.nav.languageGroup}
+        home="/"
+      >
+        <ClosingCta copy={{ ...c.cta, ...blog.cta }} />
       </Footer>
     </WaitlistProvider>
   );

@@ -23,9 +23,10 @@ const LABEL = /^\*\*([^*]+)\*\*/;
  * The CMS blocks as the article lays them out. Lists where every item opens with
  * a bold label are not bullets in the design: one or two of them read as
  * paragraphs, more make a grey card, titled by an all-bold line before it. The
- * labels themselves are plain there, so the asterisks go.
+ * labels themselves are plain there, so the asterisks go. A numbered list stays a
+ * list; `bullets` trades its numbers for dots.
  */
-export function layOut(blocks: Block[] = []): Part[] {
+export function layOut(blocks: Block[] = [], { bullets = false } = {}): Part[] {
   const parts: Part[] = [];
   const ids = new Map<string, number>();
 
@@ -61,7 +62,7 @@ export function layOut(blocks: Block[] = []): Part[] {
         if (!source.length) break;
         const items = source.map((item) => item.replace(LABEL, "$1"));
         if (block.ordered || !source.every((item) => LABEL.test(item))) {
-          parts.push({ kind: "list", ordered: !!block.ordered, items });
+          parts.push({ kind: "list", ordered: !!block.ordered && !bullets, items });
         } else if (items.length < 3) {
           parts.push(...items.map((text) => ({ kind: "text" as const, text })));
         } else {
