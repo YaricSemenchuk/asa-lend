@@ -177,6 +177,12 @@ and short names for the headings in "On this page" (`shortHeadings`). They win o
 the CMS: to change the day of such a post, change it there. Without them a post
 shows its CMS cover, title, day and full headings.
 
+## 404
+
+`app/[locale]/not-found.tsx`. Next shows it only for addresses some route has
+claimed, so `[...rest]` claims the ones nobody has. On www the server sends every
+address it does not know here, so this is the 404 of the whole site.
+
 ## Legal
 
 `/legal/terms`, `/privacy`, `/refunds`, `/cookies`, `/dpa` and `/sla`, from the

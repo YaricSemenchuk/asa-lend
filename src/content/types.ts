@@ -162,6 +162,9 @@ export type Content = {
     close: string;
   };
 
+  /** The 404 page. */
+  notFound: { title: string; lede: string; back: string };
+
   demo: {
     meta: { title: string; description: string };
     title: string;

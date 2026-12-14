@@ -481,6 +481,12 @@ export const en: Content = {
     secondary: "Request a trial",
   },
 
+  notFound: {
+    title: "This page does not exist",
+    lede: "The link may be broken, or the page has moved. Let us take you back to something that works.",
+    back: "Back to main",
+  },
+
   waitlist: {
     title: "Join the wait list",
     lede: "We open accounts in batches. Leave an email and we'll tell you when yours is up.",
