@@ -227,7 +227,7 @@ const asapty: ComparePage = {
           ["SKAG (one keyword per ad group)", true, true, true],
           ["Keyword discovery campaigns", true, true, true],
           ["Automatic campaign split by country", true, np, np],
-          ["Custom Product Page testing", "Coming soon", np, true],
+          ["Custom Product Page testing", true, np, true],
           ["Bulk actions", true, true, true],
         ],
       },
