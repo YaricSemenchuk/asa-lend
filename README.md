@@ -1,8 +1,8 @@
 # Promobile landing
 
 Marketing site for [promobile.app](https://promobile.app) — Apple Ads and ASO
-in one workspace. One page, built from the "New Landing" Figma file, English
-only for now.
+in one workspace. The landing and the "Book a demo" page, built from the "New
+Landing" Figma file, English only for now.
 
 ```bash
 npm install
@@ -109,6 +109,7 @@ the strings a client component actually needs cross the server boundary.
 | AI chat | on screen | types a prompt, answers, moves to the next tab; click or arrow keys take over |
 | Team chat | on screen | messages arrive one by one, and start over on the way back |
 | FAQ | hover or click | height auto; the plus turns into a cross |
+| Book a demo | submit | a toast rises from the bottom and leaves after 6 s; hover or focus holds it |
 
 With reduced motion nothing plays by itself and transitions are instant. The
 server does not know the preference, so a component must render the same first
@@ -117,6 +118,19 @@ server's offset stays on the page.
 
 `useTallest` reserves the height of the longest item in the lists that play by
 themselves, so the page below them does not jump.
+
+## Book a demo
+
+`/book-a-demo`, from the "Log In & Book a demo" page of the Figma file. Every
+"Book a demo" button leads there; `NEXT_PUBLIC_DEMO_URL` overrides it with an
+outside booking page. 768–1023 has no frame and takes the phone's order in a
+560px column.
+
+`POST /api/demo` validates, rate-limits and delivers the same way the wait list
+does (`lib/inbox.ts`), to `DEMO_TO` or, without it, `WAITLIST_TO`.
+
+"Monthly Apple Ads spend" starts on "Not running yet", shown muted until
+somebody picks a value. It is sent as is and never flagged as missing.
 
 ## Wait list
 
@@ -136,8 +150,8 @@ charts, and their copy.
 
 ## Still open
 
-- `NEXT_PUBLIC_DEMO_URL` — the Cal.com / Calendly page behind "Book a demo".
-  Until it is set the button scrolls to the closing call.
+- `RESEND_API_KEY` and `DEMO_TO` — until both are set a demo request only reaches
+  the server log, while the visitor is told it is in.
 - `NEXT_PUBLIC_MCP_URL` — what "Copy connection prompt" copies. The design marks
   the address as a placeholder.
 - `/pricing`, `/blog`, `/compare/*`, `/privacy`, `/terms`, `/refunds` and

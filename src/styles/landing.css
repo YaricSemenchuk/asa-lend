@@ -39,6 +39,8 @@
   --blue-500-16: rgb(66 98 255 / 16%);
   --blue-500-24: rgb(66 98 255 / 24%);
   --blue-500-32: rgb(66 98 255 / 32%);
+  --blue-200: rgb(213 220 255);
+  --green-100: rgb(237 247 241);
   --green-300: rgb(34 175 93);
   --green-500: rgb(31 158 84);
   --green-700: rgb(7 126 57);
@@ -51,6 +53,8 @@
   --red-700: rgb(218 11 18);
   --red-500-16: rgb(229 72 77 / 16%);
   --yellow-300: rgb(255 204 0);
+  --indigo-100: rgb(242 241 252);
+  --indigo-500: rgb(88 86 214);
   --shadow-navy: rgb(40 61 127);
 
   /* roles */
@@ -66,6 +70,8 @@
   --bg-surface: var(--gray-100);
   --bg-surface-muted: var(--gray-200);
   --bg-field: var(--gray-100);
+  --bg-raised: var(--white-100);
+  --bg-pressed: var(--gray-300);
   --bg-overlay: var(--black-40);
   --bg-glass: var(--white-08);
   --accent-solid: var(--blue-500);
@@ -73,6 +79,7 @@
   --accent-soft: var(--blue-500-8);
   --border-subtle: var(--black-08);
   --border-accent: var(--blue-500);
+  --border-accent-subtle: var(--blue-200);
   --border-error: var(--red-500);
   --icon-tertiary: var(--black-40);
   --icon-accent: var(--blue-500);

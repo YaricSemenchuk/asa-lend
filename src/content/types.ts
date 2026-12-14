@@ -162,6 +162,32 @@ export type Content = {
     close: string;
   };
 
+  demo: {
+    meta: { title: string; description: string };
+    title: string;
+    lede: string;
+    /** Describes the picture next to the form. */
+    previewAlt: string;
+    name: { label: string; placeholder: string };
+    email: { label: string; placeholder: string };
+    company: { label: string; placeholder: string };
+    role: { label: string; placeholder: string; options: string[] };
+    category: { label: string; placeholder: string; options: string[] };
+    /** Starts on its first option, so it has no placeholder. */
+    spend: { label: string; options: string[] };
+    /** Runs into the link to the policy. */
+    consent: string;
+    privacy: string;
+    submit: string;
+    submitting: string;
+    errorRequired: string;
+    errorEmail: string;
+    errorGeneric: string;
+    sentTitle: string;
+    sentBody: string;
+    close: string;
+  };
+
   footer: {
     tagline: string;
     company: string;

@@ -494,6 +494,65 @@ export const en: Content = {
     close: "Close",
   },
 
+  demo: {
+    meta: {
+      title: "Book a demo — Promobile",
+      description:
+        "See how Promobile helps you automate Apple Ads campaigns, connect spend to results and scale what works.",
+    },
+    title: "Book a demo",
+    lede: "See how Promobile helps you automate campaigns, connect spend to results and scale what works.",
+    previewAlt:
+      "A new automation rule in Promobile: if CPA rises above $24, decrease the bid by 8%, between a floor of $0.80 and a ceiling of $2.50.",
+    name: { label: "Full name", placeholder: "John Doe" },
+    email: { label: "Work email", placeholder: "johndoe@email.com" },
+    company: { label: "Company name", placeholder: "johndoe's pepperridge" },
+    role: {
+      label: "Job Title",
+      placeholder: "Select Role",
+      options: [
+        "UA manager / Head of UA",
+        "Performance manager",
+        "Marketing manager",
+        "Founder / Co-founder",
+        "ASA manager",
+        "Other",
+      ],
+    },
+    category: {
+      label: "App Category",
+      placeholder: "Select category",
+      options: [
+        "Business",
+        "Education",
+        "Entertainment",
+        "Finance",
+        "Games",
+        "Health & Fitness",
+        "Photo & Video",
+        "Productivity",
+        "Social Networking",
+        "Sports",
+        "Utilities",
+        "Other",
+      ],
+    },
+    spend: {
+      label: "Monthly Apple Ads spend",
+      options: ["Not running yet", "< $5k", "$5–25k", "$25–100k", "$100k+"],
+    },
+    consent: "I agree to the",
+    privacy: "Privacy Policy",
+    submit: "Book a demo",
+    submitting: "Sending…",
+    errorRequired: "Required",
+    errorEmail: "Enter a valid email",
+    errorGeneric: "Something broke on our side. Try again in a minute.",
+    sentTitle: "Thank you! Your demo request is in",
+    sentBody: "We’ll reach out within 1 business day to pick a time that works for you.",
+    close: "Close",
+  },
+
   footer: {
     tagline: "Apple Ads Campaign Management and Automation",
     company: "Company",

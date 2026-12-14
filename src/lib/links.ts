@@ -1,10 +1,10 @@
 /**
  * Every outbound destination in one place. Swap these once the real
- * booking page and wait-list backend are decided; nothing else changes.
+ * wait-list backend is decided; nothing else changes.
  */
 export const links = {
-  /** Cal.com / Calendly booking page. */
-  bookDemo: process.env.NEXT_PUBLIC_DEMO_URL ?? "#demo",
+  /** Our own form. Set the variable to send people to Cal.com or Calendly. */
+  bookDemo: process.env.NEXT_PUBLIC_DEMO_URL || "/book-a-demo",
   /** Live demo account — the FAQ leans on this, so it wants a real URL. */
   demoAccount: process.env.NEXT_PUBLIC_DEMO_ACCOUNT_URL ?? "#demo",
   /** Sign-in page of the platform. Override it to point a preview at staging. */

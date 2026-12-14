@@ -9,7 +9,14 @@ import type { Content } from "@/content";
 import { links } from "@/lib/links";
 import s from "./Nav.module.css";
 
-export function Nav({ nav }: { nav: Content["nav"] }) {
+export function Nav({
+  nav,
+  dock = true,
+}: {
+  nav: Content["nav"];
+  /** The floating phone menu; a page with one job to do goes without it. */
+  dock?: boolean;
+}) {
   const { scrollY } = useScroll();
   const header = useRef<HTMLElement>(null);
   const [onDark, setOnDark] = useState(false);
@@ -39,7 +46,7 @@ export function Nav({ nav }: { nav: Content["nav"] }) {
     <>
       <header ref={header} className={`${s.header} ${onDark ? s.onDark : ""}`}>
         <div className="wrap">
-          <a href="#top" className={s.logo} aria-label={nav.home}>
+          <a href={pathname === "/" ? "#top" : "/"} className={s.logo} aria-label={nav.home}>
             <Logo />
           </a>
 
@@ -60,21 +67,23 @@ export function Nav({ nav }: { nav: Content["nav"] }) {
         </div>
       </header>
 
-      <nav className={s.dock} aria-label={nav.dockLabel}>
-        {[
-          { href: links.blog, label: nav.blog },
-          { href: links.pricing, label: nav.pricing },
-          { href: links.compare, label: nav.compare },
-        ].map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            aria-current={pathname.startsWith(l.href) ? "page" : undefined}
-          >
-            {l.label}
-          </a>
-        ))}
-      </nav>
+      {dock && (
+        <nav className={s.dock} aria-label={nav.dockLabel}>
+          {[
+            { href: links.blog, label: nav.blog },
+            { href: links.pricing, label: nav.pricing },
+            { href: links.compare, label: nav.compare },
+          ].map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              aria-current={pathname.startsWith(l.href) ? "page" : undefined}
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </>
   );
 }
