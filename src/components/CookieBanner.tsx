@@ -3,35 +3,41 @@
 import { useEffect } from "react";
 import * as CookieConsent from "vanilla-cookieconsent";
 import type { Content } from "@/content";
-import { loadAnalytics, loadSnitcher } from "@/lib/tags";
+import { loadAnalytics } from "@/lib/tags";
 import "vanilla-cookieconsent/dist/cookieconsent.css";
 import "@/styles/cookies.css";
+
+/** Google Analytics; the Hotjar ones are of earlier visits and of the platform. */
+const ANALYTICS_COOKIES = /^(_ga|_gid|_hj)/;
 
 /** Runs on the first choice and on every load with a stored one. */
 function loadAccepted() {
   if (CookieConsent.acceptedCategory("analytics")) loadAnalytics();
-  if (CookieConsent.acceptedCategory("marketing")) loadSnitcher();
 }
 
-/** What a refused category leaves behind in the browser's storage. */
-function clearStorage() {
-  const refused = [
-    ...(CookieConsent.acceptedCategory("analytics") ? [] : ["_hj"]),
-    ...(CookieConsent.acceptedCategory("marketing") ? [] : ["radar_"]),
-  ];
+function clearLeftovers() {
+  // Google Analytics writes its cookie once more while the page reloads after a
+  // withdrawal, so a refusal clears it on the next load as well
+  if (CookieConsent.validConsent() && !CookieConsent.acceptedCategory("analytics")) {
+    CookieConsent.eraseCookies(ANALYTICS_COOKIES);
+  }
+
+  // Snitcher and Hotjar: the site went without them on 2026-12-14
+  CookieConsent.eraseCookies(/^radar_/);
   for (const storage of [localStorage, sessionStorage]) {
     for (const key of Object.keys(storage)) {
-      if (refused.some((prefix) => key.startsWith(prefix))) storage.removeItem(key);
+      if (/^(radar_|_hj)/.test(key)) storage.removeItem(key);
     }
   }
 }
 
 /**
- * The cookie banner of AppInstalls: the same library, layout, texts and
- * categories. "Marketing" holds Snitcher here, as the site has no ad tags. The
- * rest of what differs follows the Cookie Policy: the choice lasts 12 months,
- * Global Privacy Control counts as "Reject all", and a withdrawn category is
- * cleared with a reload, so its tags stop at once.
+ * The cookie banner of AppInstalls: the same library, layout and texts. There is
+ * no "Marketing" category, as the site has no such tags. When one comes, add the
+ * category together with `revision: 1`, so that everybody is asked again. The rest
+ * of what differs follows the Cookie Policy: the choice lasts 12 months, Global
+ * Privacy Control counts as "Reject all", and a withdrawn category is cleared with
+ * a reload, so its tags stop at once.
  */
 export function CookieBanner({ copy, locale }: { copy: Content["cookies"]; locale: string }) {
   useEffect(() => {
@@ -49,23 +55,17 @@ export function CookieBanner({ copy, locale }: { copy: Content["cookies"]; local
 
       categories: {
         necessary: { enabled: true, readOnly: true },
-        // Google Analytics, Hotjar and our own mark of the first article read
+        // pm_origin_article is our own mark of the first article read
         analytics: {
           autoClear: {
-            cookies: [{ name: /^(_ga|_gid|_hj)/ }, { name: "pm_origin_article" }],
+            cookies: [{ name: ANALYTICS_COOKIES }, { name: "pm_origin_article" }],
             reloadPage: true,
           },
         },
-        // Snitcher
-        marketing: { autoClear: { cookies: [{ name: /^radar_/ }], reloadPage: true } },
       },
 
-      onFirstConsent: clearStorage,
       onConsent: loadAccepted,
-      onChange: () => {
-        clearStorage();
-        loadAccepted();
-      },
+      onChange: loadAccepted,
 
       language: {
         default: locale,
@@ -84,7 +84,7 @@ export function CookieBanner({ copy, locale }: { copy: Content["cookies"]; local
               acceptNecessaryBtn: copy.rejectAll,
               savePreferencesBtn: copy.save,
               closeIconLabel: copy.close,
-              sections: (["necessary", "analytics", "marketing"] as const).map((category) => ({
+              sections: (["necessary", "analytics"] as const).map((category) => ({
                 ...copy[category],
                 linkedCategory: category,
               })),
@@ -94,6 +94,7 @@ export function CookieBanner({ copy, locale }: { copy: Content["cookies"]; local
       },
     }).then(() => {
       if (refusedByBrowser && !CookieConsent.validConsent()) CookieConsent.acceptCategory([]);
+      clearLeftovers();
     });
   }, [copy, locale]);
 

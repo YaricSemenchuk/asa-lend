@@ -83,10 +83,11 @@ the bare Railway address.
 
 The tags load on `promobile.app` only and wait for the cookie banner
 (`components/CookieBanner.tsx`, the one of AppInstalls on `vanilla-cookieconsent`):
-Google Tag Manager with GA4 and Hotjar for "Analytics", Snitcher for "Marketing".
-They are in `lib/tags.ts`, the events in `lib/analytics.ts`; no event is recorded
-without the consent either. The choice is kept in `cc_cookie` for 12 months, as the
-Cookie Policy says, and "Cookie settings" in the footer changes it.
+Google Tag Manager with GA4 for "Analytics". The container also holds Hotjar for
+the platform; `lib/tags.ts` blocks it here. The events are in `lib/analytics.ts`; no
+event is recorded without the consent either. The choice is kept in `cc_cookie`
+for 12 months, as the Cookie Policy says, and "Cookie settings" in the footer
+changes it.
 
 ## Log in
 

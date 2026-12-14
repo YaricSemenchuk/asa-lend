@@ -584,10 +584,6 @@ export const en: Content = {
       title: "Analytics",
       description: "Help us understand how visitors use the site so we can improve it.",
     },
-    marketing: {
-      title: "Marketing",
-      description: "Show us which companies visit the site.",
-    },
   },
 
   footer: {

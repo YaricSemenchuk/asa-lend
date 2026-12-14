@@ -212,7 +212,6 @@ export type Content = {
     close: string;
     necessary: { title: string; description: string };
     analytics: { title: string; description: string };
-    marketing: { title: string; description: string };
   };
 
   footer: {
