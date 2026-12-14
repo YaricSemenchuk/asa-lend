@@ -16,14 +16,16 @@ export const links = {
   // address is absolute so that they open from a preview or localhost too.
   pricing: `${SITE}/pricing`,
   blog: `${SITE}/blog`,
-  privacy: `${SITE}/legal/privacy`,
-  terms: `${SITE}/legal/terms`,
-  refunds: `${SITE}/legal/refunds`,
-  cookies: `${SITE}/legal/cookies`,
   /** One comparison, by the competitor's slug. */
   versus: (slug: string) => `${SITE}/vs/${slug}`,
   /** There is no index of the comparisons: the footer lists them. */
   compare: "/#compare",
+
+  // pages of this app; the rest of the documents are listed on the page itself
+  privacy: "/legal/privacy",
+  terms: "/legal/terms",
+  refunds: "/legal/refunds",
+  cookies: "/legal/cookies",
 
   email: "mailto:hello@promobile.app",
   careers: "https://www.linkedin.com/company/promobile-app/jobs/",

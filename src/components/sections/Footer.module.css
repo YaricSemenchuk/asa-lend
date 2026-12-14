@@ -192,7 +192,11 @@
 @media (max-width: 767px) {
   .footer {
     padding-top: 56px;
-    /* clears the floating dock */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* clears the floating dock */
+  .withDock {
     padding-bottom: calc(90px + env(safe-area-inset-bottom));
   }
 

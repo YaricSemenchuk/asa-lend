@@ -147,6 +147,23 @@ does (`lib/inbox.ts`), to `DEMO_TO` or, without it, `WAITLIST_TO`.
 "Monthly Apple Ads spend" starts on "Not running yet", shown muted until
 somebody picks a value. It is sent as is and never flagged as missing.
 
+## Legal
+
+`/legal/terms`, `/privacy`, `/refunds`, `/cookies`, `/dpa` and `/sla`, from the
+"Legal" page of the Figma file; `/legal` leads to the first of them. The list
+and the header around the text live in `app/[locale]/legal/layout.tsx`, so
+switching documents swaps only the article. Up to 1023 the list is a strip of
+tabs, as on the phone.
+
+The documents are in `src/content/legal/`, one file each, in English for every
+language: the texts themselves say that the English version prevails. The only
+markup is `[label](href)`. To add a document, add its file to `index.ts`; the
+list, the route and the sitemap follow. Change `updated` together with the text.
+
+`www` still serves the old site's `/legal/*` until every one of these addresses
+is in `LANDING_PAGES`, see "Where it runs". Add them together: the list on the
+page leads from one to another.
+
 ## Wait list
 
 `POST /api/waitlist` validates, rate-limits per instance, and sends through
@@ -169,8 +186,6 @@ charts, and their copy.
   the server log, while the visitor is told it is in.
 - `NEXT_PUBLIC_MCP_URL` — what "Copy connection prompt" copies. The design marks
   the address as a placeholder.
-- `/pricing`, `/blog`, `/compare/*`, `/privacy`, `/terms`, `/refunds` and
-  `/cookies` are linked but not written.
 - There is no favicon.
 - Whether the wait list stays first-party or moves to Tally / Typeform.
 - Analytics. Nothing is wired yet; the CTAs are the events worth having.

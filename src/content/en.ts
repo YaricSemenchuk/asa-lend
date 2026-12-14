@@ -553,6 +553,13 @@ export const en: Content = {
     close: "Close",
   },
 
+  legal: {
+    title: "Legal",
+    lede: "The terms and policies that apply when you use Promobile.",
+    listLabel: "Legal documents",
+    updated: "Last updated",
+  },
+
   footer: {
     tagline: "Apple Ads Campaign Management and Automation",
     company: "Company",
@@ -562,7 +569,7 @@ export const en: Content = {
     compare: "Compare",
     legal: "Legal",
     privacy: "Privacy policy",
-    terms: "Terms of Service",
+    terms: "Terms of Use",
     refunds: "Refund policy",
     cookies: "Cookies",
     builtBy: "Built by MAS & Co LLC, Yerevan, Armenia",

@@ -35,21 +35,27 @@ const external = { target: "_blank", rel: "noopener" } as const;
 export function Footer({
   copy,
   languageGroup,
+  home = "#top",
+  dock = true,
   children,
 }: {
   copy: Content["footer"];
   languageGroup: string;
+  /** Where the logo leads: up the landing, or back to it from another page. */
+  home?: string;
+  /** Leaves room for the floating phone menu; the same switch as in Nav. */
+  dock?: boolean;
   /** The closing call, which sits on the same background. */
   children: ReactNode;
 }) {
   return (
-    <footer className={s.footer}>
+    <footer className={`${s.footer} ${dock ? s.withDock : ""}`}>
       <div className="wrap">
         {children}
 
         <div className={s.columns}>
           <div className={s.brand}>
-            <a href="#top" className={s.logo} aria-label="Promobile">
+            <a href={home} className={s.logo} aria-label="Promobile">
               <Logo />
             </a>
             <p className={s.tagline}>{copy.tagline}</p>

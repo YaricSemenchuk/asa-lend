@@ -559,6 +559,13 @@ export const uk: Content = {
     close: "Закрити",
   },
 
+  legal: {
+    title: "Правова інформація",
+    lede: "Умови та політики, що діють, коли ви користуєтеся Promobile.",
+    listLabel: "Документи",
+    updated: "Оновлено",
+  },
+
   footer: {
     tagline: "Керування та автоматизація кампаній Apple Ads",
     company: "Компанія",

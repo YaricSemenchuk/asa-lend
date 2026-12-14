@@ -188,6 +188,15 @@ export type Content = {
     close: string;
   };
 
+  /** The page around the documents; the documents are in content/legal. */
+  legal: {
+    title: string;
+    lede: string;
+    listLabel: string;
+    /** Runs into the date. */
+    updated: string;
+  };
+
   footer: {
     tagline: string;
     company: string;

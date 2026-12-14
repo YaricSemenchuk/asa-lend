@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
+import { legalDocs } from "@/content/legal";
 import { localePath, routing } from "@/i18n/routing";
 import { SITE } from "@/lib/site";
 
+const PATHS = ["", "/book-a-demo", ...legalDocs.map(({ slug }) => `/legal/${slug}`)];
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/book-a-demo"].flatMap((path) =>
+  return PATHS.flatMap((path) =>
     routing.locales.map((locale) => ({
       url: `${SITE}${localePath(locale, path)}`,
       changeFrequency: path ? ("monthly" as const) : ("weekly" as const),
