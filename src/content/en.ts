@@ -27,7 +27,7 @@ export const en: Content = {
     title: "Apple Ads campaign management\nand automation platform",
     subtitle: "Every core feature included. No minimum ad spend.",
     primary: "Book a demo",
-    secondary: "Request a trial",
+    secondary: "Start for free",
     loopAlt:
       "Promobile Keywords table: a rule cut three CPT bids, each old bid struck through next to the new one.",
     loopCaption: "Live product dashboard",
@@ -478,7 +478,7 @@ export const en: Content = {
     lede: "$149 a month plus 2% of Apple Ads spend within the access you grant while connected on a paid plan. No minimum ad spend. No seat fees.",
     pricing: "See pricing",
     primary: "Book a demo",
-    secondary: "Request a trial",
+    secondary: "Start for free",
   },
 
   notFound: {
