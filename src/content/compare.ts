@@ -185,7 +185,7 @@ export const compare = {
       },
       {
         q: "How many people can use Promobile?",
-        a: "Unlimited seats, with three roles per app.",
+        a: "Unlimited seats, with four roles per app.",
       },
       {
         q: "Do I get a dedicated manager?",
@@ -299,7 +299,7 @@ const asapty: ComparePage = {
         title: "Team and access",
         rows: [
           ["Seats", "Unlimited", np, np],
-          ["Roles per app", "3", np, np],
+          ["Roles per app", "4", np, np],
         ],
       },
       {
@@ -442,7 +442,7 @@ const splitmetrics: ComparePage = {
         title: "Team and access",
         rows: [
           ["Seats", "Unlimited", "1", "Custom"],
-          ["Roles per app", "3", np, np],
+          ["Roles per app", "4", np, np],
         ],
       },
       {
@@ -589,7 +589,7 @@ const apptweak: ComparePage = {
         title: "Team and access",
         rows: [
           ["Seats", "Unlimited", "3", "Custom"],
-          ["Roles per app", "3", np, np],
+          ["Roles per app", "4", np, np],
         ],
       },
       {
@@ -741,7 +741,7 @@ const mobileaction: ComparePage = {
         title: "Team and access",
         rows: [
           ["Seats", "Unlimited", "1", "Custom"],
-          ["Roles per app", "3", np, np],
+          ["Roles per app", "4", np, np],
         ],
       },
       {
