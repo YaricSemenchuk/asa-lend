@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Content } from "@/content";
+import { CookieSettings } from "@/components/CookieBanner";
 import { LangSwitch } from "@/components/nav/LangSwitch";
 import { Logo } from "@/components/ui/Logo";
 import { links } from "@/lib/links";
@@ -93,6 +94,7 @@ export function Footer({
             <a href={links.terms}>{copy.terms}</a>
             <a href={links.refunds}>{copy.refunds}</a>
             <a href={links.cookies}>{copy.cookies}</a>
+            <CookieSettings>{copy.cookieSettings}</CookieSettings>
           </Column>
         </div>
 

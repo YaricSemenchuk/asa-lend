@@ -81,8 +81,12 @@ There `/api/demo` and `/api/waitlist` are answered by the server too: requests g
 to the team's Telegram chat and Slack channel. The routes in this app only serve
 the bare Railway address.
 
-`components/Tags.tsx` loads Google Tag Manager and Snitcher on `promobile.app`
-only; the events are in `lib/analytics.ts`.
+The tags load on `promobile.app` only and wait for the cookie banner
+(`components/CookieBanner.tsx`, the one of AppInstalls on `vanilla-cookieconsent`):
+Google Tag Manager with GA4 and Hotjar for "Analytics", Snitcher for "Marketing".
+They are in `lib/tags.ts`, the events in `lib/analytics.ts`; no event is recorded
+without the consent either. The choice is kept in `cc_cookie` for 12 months, as the
+Cookie Policy says, and "Cookie settings" in the footer changes it.
 
 ## Log in
 

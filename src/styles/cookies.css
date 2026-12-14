@@ -1,0 +1,14 @@
+/* The cookie banner: the shape is the one of AppInstalls, the face and the colours
+   are the landing's. `html:root` outweighs the library's own `:root`, whichever
+   stylesheet comes first. */
+html:root {
+  --cc-font-family: var(--font);
+  --cc-primary-color: var(--text-primary);
+  --cc-secondary-color: var(--text-secondary);
+  --cc-btn-primary-bg: var(--button-primary-bg);
+  --cc-btn-primary-border-color: var(--button-primary-bg);
+  --cc-btn-primary-hover-bg: var(--button-primary-bg-hover);
+  --cc-btn-primary-hover-border-color: var(--button-primary-bg-hover);
+  --cc-modal-border-radius: 14px;
+  --cc-btn-border-radius: 8px;
+}

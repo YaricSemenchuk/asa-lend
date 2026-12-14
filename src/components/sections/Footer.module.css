@@ -144,9 +144,14 @@
   line-height: 20px;
 }
 
-.links a {
+.links a,
+.links button {
   text-decoration: none;
   transition: color 0.3s ease;
+}
+
+.links button {
+  cursor: pointer;
 }
 
 .legal {
@@ -163,7 +168,8 @@
 }
 
 @media (hover: hover) {
-  .links a:hover {
+  .links a:hover,
+  .links button:hover {
     color: var(--text-accent);
   }
 

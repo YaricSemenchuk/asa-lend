@@ -200,6 +200,21 @@ export type Content = {
     updated: string;
   };
 
+  /** The cookie banner and its preferences, worded as in AppInstalls. */
+  cookies: {
+    title: string;
+    description: string;
+    acceptAll: string;
+    rejectAll: string;
+    manage: string;
+    preferences: string;
+    save: string;
+    close: string;
+    necessary: { title: string; description: string };
+    analytics: { title: string; description: string };
+    marketing: { title: string; description: string };
+  };
+
   footer: {
     tagline: string;
     company: string;
@@ -212,6 +227,7 @@ export type Content = {
     terms: string;
     refunds: string;
     cookies: string;
+    cookieSettings: string;
     builtBy: string;
     rights: string;
   };

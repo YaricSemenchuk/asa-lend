@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { localePath, routing, type Locale } from "@/i18n/routing";
 import { getContent } from "@/content";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { Tags } from "@/components/Tags";
+import { CookieBanner } from "@/components/CookieBanner";
 import { SITE } from "@/lib/site";
 import "../globals.css";
 
@@ -109,7 +109,8 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
-        <Tags />
+        {/* the tags load from here, once their category is accepted */}
+        <CookieBanner copy={getContent(locale).cookies} locale={locale} />
       </body>
     </html>
   );

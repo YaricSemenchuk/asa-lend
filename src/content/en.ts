@@ -566,6 +566,30 @@ export const en: Content = {
     updated: "Last updated",
   },
 
+  cookies: {
+    title: "We use cookies",
+    description:
+      "We use cookies to analyze traffic and improve your experience. You can accept all cookies or manage your preferences.",
+    acceptAll: "Accept all",
+    rejectAll: "Reject all",
+    manage: "Manage preferences",
+    preferences: "Cookie preferences",
+    save: "Save preferences",
+    close: "Close",
+    necessary: {
+      title: "Strictly necessary",
+      description: "Required for the website to function. Always on.",
+    },
+    analytics: {
+      title: "Analytics",
+      description: "Help us understand how visitors use the site so we can improve it.",
+    },
+    marketing: {
+      title: "Marketing",
+      description: "Show us which companies visit the site.",
+    },
+  },
+
   footer: {
     tagline: "Apple Ads Campaign Management and Automation",
     company: "Company",
@@ -578,6 +602,7 @@ export const en: Content = {
     terms: "Terms of Use",
     refunds: "Refund policy",
     cookies: "Cookies",
+    cookieSettings: "Cookie settings",
     builtBy: "Built by MAS & Co LLC, Yerevan, Armenia",
     rights: "Copyright © Promobile, 2026",
   },

@@ -2,7 +2,11 @@
  * Events for Google Tag Manager, the same ones the rest of www.promobile.app
  * sends. Event and parameter names follow the analyst's spec word for word, so
  * do not rename them without changing the tags in the container.
+ *
+ * Without consent to analytics nothing is recorded, not even for later: the
+ * container would send whatever had piled up before the choice.
  */
+import { acceptedCategory } from "vanilla-cookieconsent";
 
 declare global {
   interface Window {
@@ -20,6 +24,7 @@ const FORM_ID = "demo_request";
  * keeps the last value of a key between pushes.
  */
 function push(event: Record<string, string>) {
+  if (!acceptedCategory("analytics")) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(event);
 }
@@ -40,7 +45,7 @@ function currentArticle() {
 
 /** The first article wins; the platform on its own subdomain reads the cookie too. */
 function rememberArticle(article: string) {
-  if (!article || originArticle()) return;
+  if (!article || originArticle() || !acceptedCategory("analytics")) return;
   const { hostname, protocol } = window.location;
   const shared = /(^|\.)promobile\.app$/.test(hostname);
   document.cookie = [

@@ -572,6 +572,30 @@ export const ru: Content = {
     updated: "Обновлено",
   },
 
+  cookies: {
+    title: "Мы используем cookies",
+    description:
+      "Cookies помогают нам анализировать трафик и делать сервис удобнее. Можно принять все или выбрать категории.",
+    acceptAll: "Принять все",
+    rejectAll: "Отклонить все",
+    manage: "Настроить",
+    preferences: "Настройки cookies",
+    save: "Сохранить настройки",
+    close: "Закрыть",
+    necessary: {
+      title: "Необходимые",
+      description: "Нужны для работы сайта. Всегда включены.",
+    },
+    analytics: {
+      title: "Аналитика",
+      description: "Помогают понять, как посетители пользуются сайтом, чтобы улучшать его.",
+    },
+    marketing: {
+      title: "Маркетинг",
+      description: "Показывают нам, какие компании заходят на сайт.",
+    },
+  },
+
   footer: {
     tagline: "Управление и автоматизация кампаний Apple Ads",
     company: "Компания",
@@ -584,6 +608,7 @@ export const ru: Content = {
     terms: "Условия использования",
     refunds: "Политика возвратов",
     cookies: "Cookies",
+    cookieSettings: "Настройки cookies",
     builtBy: "Разработка: MAS & Co LLC, Ереван, Армения",
     rights: "Copyright © Promobile, 2026",
   },
