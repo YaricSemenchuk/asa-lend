@@ -1,0 +1,214 @@
+/* Drawn on a 576 x 480 plate, 390 x 224 on the phone, and scaled with it.
+   --u is one pixel of Figma, --k the scale of a piece on its plate, --px both. */
+
+.plate {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 576 / 480;
+  border-radius: 40px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: inherit;
+}
+
+.plate > * {
+  --u: calc(100cqw / 576);
+  --k: 1;
+  --px: calc(var(--k) * var(--u));
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  rotate: var(--r, 0deg);
+}
+
+.glow {
+  --x: 161;
+  --y: 305.1;
+  --r: 5.74deg;
+  width: calc(454.461 * var(--px));
+  max-width: none;
+  height: calc(243.461 * var(--px));
+}
+
+.line {
+  --x: 166.25;
+  --y: 144.25;
+  width: calc(237.5 * var(--px));
+  height: calc(185.5 * var(--px));
+}
+
+.head {
+  --x: 384.15;
+  --y: 309.75;
+  width: calc(19.6 * var(--px));
+  height: calc(20 * var(--px));
+}
+
+.card,
+.chip {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.card {
+  height: calc(76 * var(--px));
+  border-radius: calc(24 * var(--px));
+}
+
+.card img {
+  max-width: none;
+}
+
+.from {
+  --x: 49.25;
+  --y: 60.1;
+  --r: -2deg;
+  padding-inline: calc(25 * var(--px));
+  background: var(--bg-page);
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    0 calc(12 * var(--px)) calc(32 * var(--px)) var(--black-08);
+}
+
+.to {
+  --x: 266.6;
+  --y: 344.5;
+  --r: 2deg;
+  justify-content: center;
+  gap: calc(14 * var(--px));
+  width: calc(260 * var(--px));
+  background: var(--accent-solid);
+  box-shadow: 0 calc(16 * var(--px)) calc(36 * var(--px)) var(--blue-500-32);
+  color: var(--text-on-dark-primary);
+  font-size: calc(28 * var(--px));
+}
+
+.to img {
+  width: calc(26 * var(--px));
+  height: calc(32 * var(--px));
+}
+
+.chip {
+  gap: calc(8 * var(--px));
+  height: calc(44 * var(--px));
+  padding-inline: calc(13 * var(--px)) calc(19 * var(--px));
+  border-radius: calc(16 * var(--px));
+  background: var(--bg-page);
+  box-shadow:
+    inset 0 0 0 1px var(--border-subtle),
+    0 calc(8 * var(--px)) calc(20 * var(--px)) var(--black-08);
+  color: var(--text-primary);
+  font-size: calc(16 * var(--px));
+}
+
+.chip img {
+  width: calc(22 * var(--px));
+  height: calc(22 * var(--px));
+}
+
+.campaigns {
+  --x: 353;
+  --y: 133;
+  --r: -3deg;
+}
+
+.keywords {
+  --x: 390.7;
+  --y: 226.9;
+  --r: 3deg;
+}
+
+.bids {
+  --x: 33.4;
+  --y: 227.4;
+  --r: 4deg;
+}
+
+.rules {
+  --x: 96.4;
+  --y: 315.7;
+  --r: -4deg;
+}
+
+@media (max-width: 767px) {
+  .plate {
+    aspect-ratio: 390 / 224;
+    margin-inline: calc(-1 * var(--gutter));
+  }
+
+  .plate::after {
+    content: none;
+  }
+
+  .plate > * {
+    --u: calc(100cqw / 390);
+    --k: 0.467;
+  }
+
+  .plate > .chip {
+    --k: 0.7;
+  }
+
+  .glow {
+    --x: 136.2;
+    --y: 142.4;
+  }
+
+  .line {
+    --x: 138.6;
+    --y: 67.3;
+  }
+
+  .head {
+    --x: 240.3;
+    --y: 144.6;
+  }
+
+  .plate > .from {
+    --k: 0.522;
+    --x: 84;
+    --y: 28.1;
+  }
+
+  .to {
+    --x: 185.4;
+    --y: 160.8;
+  }
+
+  .campaigns {
+    --x: 241.7;
+    --y: 35.7;
+  }
+
+  .keywords {
+    --x: 268.1;
+    --y: 101.4;
+  }
+
+  .bids {
+    --x: 17.9;
+    --y: 101.7;
+  }
+
+  .rules {
+    --x: 62.1;
+    --y: 163.5;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .plate {
+    border-radius: 34px;
+  }
+}

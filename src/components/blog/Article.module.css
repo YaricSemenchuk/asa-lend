@@ -1,37 +1,6 @@
 /* An article. Figma: page "Blog", frames Desktop 1440 / Desktop 1280 /
    Mobile 390. */
 
-.crumbs {
-  display: flex;
-  gap: 8px;
-  padding-block: 24px;
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.crumbs li {
-  display: flex;
-  flex: none;
-  gap: 8px;
-}
-
-.crumbs li:last-child {
-  flex: 0 1 auto;
-  min-width: 0;
-}
-
-.crumbs li:last-child span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.crumbs a {
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
 .intro {
   display: grid;
   justify-items: start;
@@ -190,10 +159,6 @@ blockquote.note {
 }
 
 @media (hover: hover) {
-  .crumbs a:hover {
-    color: var(--text-primary);
-  }
-
   .body a:not([class]):hover {
     color: var(--accent-hover);
   }
@@ -219,10 +184,6 @@ blockquote.note {
 }
 
 @media (max-width: 767px) {
-  .crumbs {
-    padding-block: 16px 8px;
-  }
-
   .intro {
     gap: 20px;
     padding-bottom: 40px;
@@ -259,15 +220,9 @@ blockquote.note {
 }
 
 @media (min-width: 1100px) and (max-width: 1366px) {
-  .crumbs,
   .facts dt {
     font-size: 12px;
     line-height: 18px;
-  }
-
-  .crumbs {
-    align-items: center;
-    height: 68px;
   }
 
   .facts {

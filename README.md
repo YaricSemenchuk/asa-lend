@@ -1,8 +1,9 @@
 # Promobile landing
 
 Marketing site for [promobile.app](https://promobile.app) — Apple Ads and ASO
-in one workspace. The landing, pricing, the blog, the legal pages and "Book a
-demo", built from the "New Landing" Figma file, English only for now.
+in one workspace. The landing, pricing, the comparisons, the blog, the legal
+pages and "Book a demo", built from the "New Landing" Figma file, English only
+for now.
 
 ```bash
 npm install
@@ -71,10 +72,10 @@ It is shown at 1200×680.
 ## Where it runs
 
 `www.promobile.app` is the Express server of the `promobile-asa-land` repository.
-It takes `/`, `/pricing`, `/blog/*`, `/book-a-demo`, `/legal/*` and the assets from
-this app, deployed on Railway as `asa-lend` on every push to `main`, and serves the
-comparison pages itself. A new page here has to be added to `LANDING_PAGES` in that
-server before it opens on `www`.
+It takes `/`, `/pricing`, `/vs/*`, `/blog/*`, `/book-a-demo`, `/legal/*` and the
+assets from this app, deployed on Railway as `asa-lend` on every push to `main`. A
+new page here has to be added to `LANDING_PAGES` in that server before it opens on
+`www`.
 
 There `/api/demo` and `/api/waitlist` are answered by the server too: requests go
 to the team's Telegram chat and Slack channel. The routes in this app only serve
@@ -118,7 +119,7 @@ the strings a client component actually needs cross the server boundary.
 | Headline language swap | locale change | real `AnimatePresence` exit, local to the component where it works properly |
 | Buttons | hover, press | lift 1px; sink and shrink to 98% |
 | Integrations strip | always | CSS marquee, pauses on hover |
-| Funnel | on screen | a bar fills for 4 s and opens the next point; hover holds it |
+| Funnel, "What Promobile does for your team" | on screen | a bar fills for 4 s and opens the next point; hover holds it |
 | Safe, Steps | scroll | pinned stages driven by `useScrollProgress` |
 | Bento | hover | a blue field comes up behind the window |
 | AI chat | on screen | types a prompt, answers, moves to the next tab; click or arrow keys take over |
@@ -159,6 +160,25 @@ chat titles the request by it. Its frames are on the page "Log In & Book a demo"
 
 `icons/pricing.svg` is a sprite of the Figma icons. `img/plan-bg*.webp` is the sky
 of "Safe", baked for the Enterprise card.
+
+## Compare
+
+`/vs` and `/vs/<slug>`, from the "Compare" page of the Figma file. The copy is in
+`src/content/compare.ts`, in English for every language: `compare` is what the
+pages share, `comparePages` is one entry per competitor. To add one, add its entry
+and its logo in `compare/art/MigrateArt.tsx`; the list, the route and the sitemap
+follow, the footer has a list of its own.
+
+The figures of a competitor are the ones it publishes, "Not published" is what it
+does not. `CHECKED` is the day they were last read: move it together with them. What
+the tables say about us repeats `/pricing` and the terms.
+
+The phone has room for one plan of the competitor; the switch over the table is a
+pair of radio buttons and `:has()`, no script. The pictures are drawn in CSS at the
+size of the Figma frame and scaled with their plate by container units.
+
+"Migrate now" at the top leads down to the steps; under the steps it opens the
+wait-list form, as accounts are opened on request.
 
 ## Blog
 

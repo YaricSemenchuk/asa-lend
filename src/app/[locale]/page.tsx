@@ -8,6 +8,7 @@ import { Nav } from "@/components/nav/Nav";
 import { Hero } from "@/components/hero/Hero";
 import { Stack } from "@/components/sections/Stack";
 import { Funnel } from "@/components/sections/Funnel";
+import { FunnelScenes } from "@/components/sections/art/FunnelScenes";
 import { Safe } from "@/components/sections/Safe";
 import { Steps } from "@/components/sections/Steps";
 import { Bento } from "@/components/sections/Bento";
@@ -55,7 +56,7 @@ export default async function LandingPage({
       <main>
         <Hero copy={c.hero} />
         <Stack copy={c.stack} />
-        <Funnel copy={c.funnel} />
+        <Funnel copy={c.funnel} Scenes={FunnelScenes} />
         <Safe copy={c.safe} />
         <Steps copy={c.steps} />
         <Bento copy={c.bento} />

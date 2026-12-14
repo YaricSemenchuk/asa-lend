@@ -1,21 +1,18 @@
 "use client";
 
 import type { pricing } from "@/content/pricing";
+import { Banner } from "@/components/ui/Banner";
 import { Button } from "@/components/ui/Button";
 import { useSales } from "./SalesProvider";
-import s from "./Pricing.module.css";
 
 export function SalesBanner({ copy }: { copy: typeof pricing.banner }) {
   const talk = useSales();
 
   return (
-    <section className={s.banner} aria-labelledby="sales-banner-title">
-      <h2 className="h-section" id="sales-banner-title">
-        {copy.title}
-      </h2>
+    <Banner title={copy.title}>
       <Button variant="light" onClick={talk}>
         {copy.cta}
       </Button>
-    </section>
+    </Banner>
   );
 }

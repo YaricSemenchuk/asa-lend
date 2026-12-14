@@ -1,0 +1,185 @@
+/* Four plans side by side; a list of them per row on the phone. */
+
+.intro {
+  max-width: 760px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.intro p,
+.intro a {
+  margin-top: 16px;
+}
+
+.intro a {
+  display: inline-block;
+  color: var(--text-accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .intro a:hover {
+    color: var(--accent-hover);
+  }
+}
+
+/* the lines stick out by 16 on both sides, the text stays in the column */
+.table,
+.table thead,
+.table tbody {
+  display: block;
+}
+
+.table {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.table tr {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  margin-inline: -16px;
+  padding-inline: 16px;
+}
+
+.table thead tr {
+  align-items: start;
+}
+
+.table tbody tr {
+  min-height: 72px;
+}
+
+.table tbody tr:not(:last-child) {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.table :is(th, td) {
+  padding: 12px 10px;
+}
+
+.table thead th {
+  padding-block: 16px 24px;
+  font-size: var(--h3);
+  line-height: var(--h3-lh);
+}
+
+.table thead th:nth-child(n + 4) {
+  color: var(--text-secondary);
+}
+
+.table tbody th {
+  padding-left: 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+.table .plan {
+  display: none;
+}
+
+.unknown {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.note {
+  margin-top: 48px;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .table {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .table thead th {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .intro {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .intro p,
+  .intro a {
+    margin-top: 12px;
+  }
+
+  .intro p {
+    color: var(--text-secondary);
+  }
+
+  .table {
+    margin: 40px calc(-1 * var(--gutter)) 0;
+    border-top: 1px solid var(--border-subtle);
+    text-align: left;
+  }
+
+  /* every value names its plan instead */
+  .table thead {
+    display: none;
+  }
+
+  .table tbody tr {
+    display: block;
+    margin: 0;
+    padding: 24px var(--gutter);
+  }
+
+  .table tbody :is(th, td) {
+    display: block;
+    padding: 0;
+  }
+
+  .table tbody td {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .table .plan {
+    display: block;
+  }
+
+  .table td:nth-child(n + 4) .plan {
+    color: var(--text-secondary);
+  }
+
+  .unknown {
+    color: inherit;
+    opacity: 1;
+  }
+
+  .note {
+    margin-top: 40px;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .intro {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .table {
+    margin-top: 40px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .note {
+    margin-top: 40px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+}

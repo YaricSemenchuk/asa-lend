@@ -1,0 +1,53 @@
+/* Figma: "Banner / Blue CTA", Desktop 1440 / Desktop 1280 / Mobile 390. */
+
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: min(1200px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 48px;
+  border-radius: 40px;
+  background: var(--accent-solid);
+  color: var(--white-100);
+  text-align: center;
+}
+
+.banner p {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 28px;
+  opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+  .banner {
+    width: 100%;
+    padding: 32px 24px;
+  }
+
+  .banner h2 {
+    white-space: pre-line;
+  }
+
+  .banner p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .banner :is(a, button) {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1366px) {
+  .banner {
+    padding: 32px;
+  }
+
+  .banner p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+}

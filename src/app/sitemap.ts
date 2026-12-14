@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { comparePages } from "@/content/compare";
 import { legalDocs } from "@/content/legal";
 import { localePath, routing } from "@/i18n/routing";
 import { getPosts } from "@/lib/posts";
@@ -8,11 +9,12 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: { path: string; lastModified?: string }[] = [
-    ...["", "/pricing", "/blog", "/book-a-demo"].map((path) => ({ path })),
+    ...["", "/pricing", "/vs", "/blog", "/book-a-demo"].map((path) => ({ path })),
     ...(await getPosts()).map((post) => ({
       path: `/blog/${post.slug}`,
       lastModified: post._updatedAt ?? post.date,
     })),
+    ...comparePages.map(({ slug }) => ({ path: `/vs/${slug}` })),
     ...legalDocs.map(({ slug }) => ({ path: `/legal/${slug}` })),
   ];
 

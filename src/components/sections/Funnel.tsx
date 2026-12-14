@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import type { ComponentType } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import type { Content } from "@/content";
 import { useFinePointer } from "@/lib/useFinePointer";
 import { useTallest } from "@/lib/useTallest";
-import { FunnelScenes } from "./art/FunnelScenes";
 import s from "./Funnel.module.css";
 
 /** How long a point stays open before the next one takes over. */
@@ -17,12 +17,26 @@ const LOCK = 650;
 /** Matches the opacity fade of a bar that is no longer active. */
 const BAR_FADE = 320;
 
+/** The pictures of the points, stacked and cross-faded. */
+export type ScenesProps = {
+  active: number;
+  /** False while the block is off screen: the scenes wait for the visitor. */
+  live: boolean;
+  labels: string[];
+};
+
 /**
- * Three points and their pictures. A bar on the open point fills over four
+ * A list of points and their pictures. A bar on the open point fills over four
  * seconds, then the next one opens. Hovering opens a point and holds it, click
  * and focus open it too, and nothing moves by itself with reduced motion.
  */
-export function Funnel({ copy }: { copy: Content["funnel"] }) {
+export function Funnel({
+  copy,
+  Scenes,
+}: {
+  copy: Content["funnel"];
+  Scenes: ComponentType<ScenesProps>;
+}) {
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
 
@@ -161,7 +175,7 @@ export function Funnel({ copy }: { copy: Content["funnel"] }) {
         </ol>
       </div>
 
-      <FunnelScenes active={active} live={visible} labels={copy.items.map((i) => i.alt)} />
+      <Scenes active={active} live={visible} labels={copy.items.map((i) => i.alt)} />
     </section>
   );
 }

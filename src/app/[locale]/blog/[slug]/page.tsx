@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { blog } from "@/content/blog";
-import { Link } from "@/i18n/navigation";
 import { ArticleBody } from "@/components/blog/ArticleBody";
 import { Contents } from "@/components/blog/Contents";
 import { Cover } from "@/components/blog/Cover";
+import { Crumbs } from "@/components/ui/Crumbs";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { contents, layOut } from "@/lib/article";
 import { pageMetadata } from "@/lib/metadata";
@@ -100,17 +100,11 @@ export default async function ArticlePage({ params }: Props) {
       />
 
       <div className="wrap">
-        <nav aria-label={blog.breadcrumbLabel}>
-          <ol className={s.crumbs}>
-            <li>
-              <Link href="/blog">{blog.title}</Link>
-              <img src="/icons/crumb.svg" alt="" width={12} height={20} />
-            </li>
-            <li>
-              <span aria-current="page">{post.title}</span>
-            </li>
-          </ol>
-        </nav>
+        <Crumbs
+          label={blog.breadcrumbLabel}
+          parent={{ href: "/blog", title: blog.title }}
+          current={post.title}
+        />
 
         <header className={s.intro}>
           {chips.length > 0 && (

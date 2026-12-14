@@ -4,21 +4,13 @@ import { useEffect, useRef } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { Num } from "@/components/motion/Num";
 import { vars } from "@/lib/vars";
+import type { ScenesProps } from "../Funnel";
 import s from "./FunnelScenes.module.css";
 
 const STAGE_WIDTH = 576;
 
 /** The three product pictures of the funnel block, stacked and cross-faded. */
-export function FunnelScenes({
-  active,
-  live,
-  labels,
-}: {
-  active: number;
-  /** False while the block is off screen: the scenes wait for the visitor. */
-  live: boolean;
-  labels: string[];
-}) {
+export function FunnelScenes({ active, live, labels }: ScenesProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
