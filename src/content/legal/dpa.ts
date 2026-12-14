@@ -4,7 +4,7 @@ export const dpa: LegalDoc = {
   slug: "dpa",
   title: "Data Processing Addendum",
   lede: "How we process personal data on your behalf.",
-  updated: "December 10, 2026",
+  updated: "December 14, 2026",
   sections: [
     {
       title: "1. Parties and scope",
@@ -48,7 +48,7 @@ export const dpa: LegalDoc = {
     {
       title: "6. Personal data breaches",
       body: [
-        "6.1 promobile notifies the Customer without undue delay after becoming aware of a personal data breach affecting Customer Personal Data. Where Apple Ads data or credentials are affected, notification is within 24 hours after awareness. The notification includes available details about the nature and extent of the breach, likely consequences, mitigation and a contact. Information may be provided in phases as it becomes available.",
+        "6.1 promobile notifies the Customer without undue delay after becoming aware of a personal data breach affecting Customer Personal Data. The notification includes available details about the nature and extent of the breach, likely consequences, mitigation and a contact. Information may be provided in phases as it becomes available.",
         "6.2 promobile takes reasonable steps to contain, investigate and remedy the incident and assists the Customer with any required notifications. The Customer handles notices to individuals and authorities for processing it controls, subject to each party's independent legal duties.",
       ],
     },
@@ -82,7 +82,7 @@ export const dpa: LegalDoc = {
         "Categories. Integration-provider IDs, permitted device or attribution identifiers, transaction IDs, app and bundle IDs, event types and timestamps, geography, revenue and refund amounts, campaign associations, report recipient details and technical data necessary for the configured features. Aggregate Apple Ads metrics are covered by this DPA only to the extent they include personal data. Special-category data is outside the intended scope.",
         "Frequency and operations. Continuous or periodic syncs and event feeds during connection, plus occasional transfers in response to customer instructions. Operations include collection, recording, matching, reporting, storage, transmission, access, backup, export and deletion.",
         "Duration. Service term, followed by return or deletion under section 8. Authorized retention for reactivation is limited to 12 months. Legal retention and isolated backups are governed by section 8.",
-        "Locations. The primary hosting region stated in the Privacy Policy is Stockholm, Sweden. The Privacy Policy identifies access from Armenia, Georgia, Argentina and the EU. Sub-processor locations are identified in the applicable register and completed transfer annexes.",
+        "Locations. The primary hosting region stated in the Privacy Policy is Stockholm, Sweden. Authorized personnel may access data from Armenia and other countries inside and outside the EEA, as described in the Privacy Policy. Sub-processor locations are identified in the applicable register and completed transfer annexes.",
         "Contacts. The Workspace Owner or designated privacy contact for the Customer. [privacy@promobile.app](mailto:privacy@promobile.app) for promobile.",
       ],
     },

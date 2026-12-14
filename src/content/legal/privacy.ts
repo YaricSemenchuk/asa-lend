@@ -4,12 +4,12 @@ export const privacy: LegalDoc = {
   slug: "privacy",
   title: "Privacy Policy",
   lede: "What data we collect, why we collect it and how you can control it.",
-  updated: "December 10, 2026",
+  updated: "December 14, 2026",
   sections: [
     {
       title: "1. Who we are and what this Policy covers",
       body: [
-        `1.1 promobile is built by MAS & Co LLC, Yerevan, Republic of Armenia ("we", "us"). promobile is an Apple Search Ads automation tool: a management and automation layer on top of your own Apple Ads account, working through Apple's official API. promobile is not affiliated with or endorsed by Apple Inc.`,
+        `1.1 promobile is built by MAS & Co LLC, Yerevan, Republic of Armenia ("we", "us"). promobile is an Apple Ads automation tool: a management and automation layer on top of your own Apple Ads account, working through Apple's official API. promobile is not affiliated with or endorsed by Apple Inc.`,
         '1.2 This Policy covers the website promobile.app (the "Website"), the promobile platform (the "Service", as defined in our [Terms](/legal/terms)) and our communications with you. Cookies are covered by our Cookie Policy ([promobile.app/legal/cookies](/legal/cookies)). The Service is for business use only.',
         '1.3 We act as controller for data about website visitors, account holders, Workspace members, billing contacts and your use of the Website and Service ("Account and Usage Data"). We process personal data in Apple Ads Data and Integration Data ("Customer Data") on your behalf and on your documented instructions. If you are a controller, we act as your processor. If you act on behalf of another controller, we act as your sub-processor. The standard DPA at [promobile.app/legal/dpa](/legal/dpa) applies regardless of plan and takes precedence on processing personal data on your behalf.',
       ],
@@ -28,7 +28,7 @@ export const privacy: LegalDoc = {
         "2.9 Notification endpoints. Email recipient lists, Slack incoming-webhook URLs and custom webhook URLs you enter, plus the secret we generate for each webhook.",
         "2.10 Data we receive from others. If a Workspace Owner or Admin invites you, adds your email as a report recipient or names you as billing contact, we receive your name and email from that Workspace. The first email we send you links to this Policy. If you don't want to hear from us, tell us or the person who added you and we'll stop.",
         "2.11 What we don't collect. Your Apple ID password, full card numbers, government IDs or special categories of personal data (health, biometrics and the like).",
-        "2.12 Business contacts we reach out to. We may contact people whose role suggests promobile could be relevant to their business. For this we collect name, work email, job title, company and company website from public business sources: company websites, professional networks and B2B contact data providers. We record where each contact came from and tell you on request. We send outreach from separate domains, such as promobile1.com, as well as promobile.app.",
+        "2.12 Business contacts we reach out to. We may contact people whose role suggests promobile could be relevant to their business. For this we collect name, work email, job title, company and company website from public business sources: company websites, professional networks and B2B contact data providers. We record where each contact came from and tell you on request.",
       ],
     },
     {
@@ -105,7 +105,7 @@ export const privacy: LegalDoc = {
               "Processor, EU/United States",
             ],
             [
-              "Snov.io",
+              "Our email outreach provider",
               "Sending outreach emails and tracking replies (name, work email, company, email content and engagement)",
               "Processor. See section 6 for international transfer safeguards",
             ],
@@ -121,7 +121,7 @@ export const privacy: LegalDoc = {
     {
       title: "6. International transfers",
       body: [
-        "6.1 We're based in Armenia; our team works remotely from Armenia, Georgia, Argentina and the EU. Data is stored with Amazon Web Services in Stockholm, Sweden, and may be accessed by our team from those countries.",
+        "6.1 We're based in Armenia; our team works remotely from Armenia and other countries inside and outside the EEA. Data is stored with Amazon Web Services in Stockholm, Sweden, and may be accessed by our team from those countries.",
         "6.2 Where a transfer requires safeguards, we use a mechanism available for that transfer under applicable law. That may be an adequacy decision, applicable standard contractual clauses, the UK International Data Transfer Addendum or another approved safeguard. The DPA governs transfers of personal data we process on your behalf. You can contact [privacy@promobile.app](mailto:privacy@promobile.app) for information about the safeguards for a particular transfer and request a copy of the applicable terms, subject to lawful redactions.",
         "6.3 Under Armenian law, transfers abroad are permitted to countries with adequate protection, with your consent, or where they follow from documented processing purposes, as ours do; where required, we seek permission from the Personal Data Protection Agency.",
       ],
@@ -181,7 +181,7 @@ export const privacy: LegalDoc = {
       title: "8. Security",
       body: [
         "8.1 We use TLS in transit; encryption at rest for tokens, keys and secrets; role-based access scoped by role and app; least-privilege access for staff and contractors bound by confidentiality; separated development and production environments; and an Activity log of every change.",
-        "8.2 If we become aware of a personal data breach affecting your data, we notify you without undue delay — within 24 hours where Apple Ads data or credentials are involved, so you can meet your own obligations to Apple. As controller we notify the supervisory authority within 72 hours where required, and follow Armenian rules on announcing leaks and reporting them to the Police and the Personal Data Protection Agency.",
+        "8.2 If we become aware of a personal data breach affecting your data, we notify you without undue delay, so you can meet your own obligations, including to Apple. As controller we notify the supervisory authority within 72 hours where required, and follow Armenian rules on announcing leaks and reporting them to the Police and the Personal Data Protection Agency.",
         "8.3 Your part: keep your password and any API credentials you generate confidential, and revoke our access when you no longer want it — in Apple Ads under Account Settings → API → Revoke Access, and in promobile under Settings → Apple accounts. Revocation invalidates our access immediately.",
       ],
     },
@@ -198,7 +198,7 @@ export const privacy: LegalDoc = {
     {
       title: "10. Region-specific notices",
       body: [
-        "10.1 EEA, UK and Switzerland. The GDPR, UK GDPR and Swiss FADP apply to users there. We haven't yet appointed a representative under Article 27; until we do, contact [privacy@promobile.app](mailto:privacy@promobile.app). You may complain to the supervisory authority where you live or work, to the UK Information Commissioner's Office ([ico.org.uk](https://ico.org.uk)) or to the Swiss Federal Data Protection and Information Commissioner.",
+        "10.1 EEA, UK and Switzerland. The GDPR, UK GDPR and Swiss FADP apply to users there. For privacy matters, contact [privacy@promobile.app](mailto:privacy@promobile.app). You may complain to the supervisory authority where you live or work, to the UK Information Commissioner's Office ([ico.org.uk](https://ico.org.uk)) or to the Swiss Federal Data Protection and Information Commissioner.",
         "10.2 Armenia. Processing is governed by the Law on Personal Data Protection. The authorized body is the Personal Data Protection Agency of the Ministry of Justice of the Republic of Armenia ([pdpa.am](https://pdpa.am)). We process no biometric or special-category data, so no registration with the Agency is required. Your rights include access, rectification, blocking, erasure and withdrawal of consent, and you may complain to the Agency.",
         "10.3 United States, including California. We're a business-to-business service below the thresholds of the California Consumer Privacy Act and similar state laws. In the past 12 months we've collected the categories in section 2 (identifiers, commercial information, internet activity, professional information and, for integration events processed for customers, device identifiers), used them for the purposes in section 3 and kept them for the periods in section 7. We don't sell or share personal information. You may request access, correction, deletion or a copy of your data, appeal a refusal and authorize an agent to act for you; write to [privacy@promobile.app](mailto:privacy@promobile.app) and we verify the request as in section 9.",
         "10.4 Other jurisdictions. If your local law grants rights not described here, contact us and we'll honor them to the extent the law applies.",

@@ -4,7 +4,7 @@ export const refunds: LegalDoc = {
   slug: "refunds",
   title: "Refund Policy",
   lede: "When and how you can get your money back.",
-  updated: "December 10, 2026",
+  updated: "December 14, 2026",
   sections: [
     {
       title: "1. Scope",
@@ -18,14 +18,14 @@ export const refunds: LegalDoc = {
     {
       title: "2. How billing works",
       body: [
-        "Standard Plan monthly: $149/mo + 2% of Spend. Standard Plan annual: $1,490/yr + the same 2% of Spend, charged monthly. Your Billing Date is the anniversary of activation. Each monthly Billing Date charges the Base Fee for the month ahead plus the Usage Fee for the period just ended (annual plan: Usage Fee only). Enterprise billing follows the Enterprise Order. We prorate Base Fees where this Policy, the Terms or the Enterprise Order provides for it.",
+        "Standard Plan monthly: $149/mo + 2% of Spend. Standard Plan annual: $1,490/yr + the same 2% of Spend, charged monthly. Your monthly Billing Date is the day of the month on which the paid subscription was activated (Terms 8.4). Each monthly Billing Date charges the Base Fee for the month ahead plus the Usage Fee for the period just ended (annual plan: Usage Fee only). Enterprise billing follows the Enterprise Order. We prorate Base Fees where this Policy, the Terms or the Enterprise Order provides for it.",
       ],
     },
     {
       title: "3. Monthly subscription",
       body: [
         "3.1 A charged Standard Plan monthly Base Fee is refundable only as provided in sections 7, 8 and 12.1, the Terms or applicable law.",
-        "3.2 The Owner can cancel any time in Subscription settings. Access continues to the end of the paid month; the final charge is the Usage Fee for that last period only.",
+        "3.2 The Owner or an Admin can cancel any time in Subscription settings. Access continues to the end of the paid month; the final charge is the Usage Fee for that last period only.",
       ],
     },
     {
@@ -79,7 +79,7 @@ export const refunds: LegalDoc = {
     {
       title: "10. How to request a refund",
       body: [
-        "10.1 Email [hello@promobile.app](mailto:hello@promobile.app) from the Workspace Owner's email with the Workspace name and invoice number. We reply within 3 business days.",
+        "10.1 Email [hello@promobile.app](mailto:hello@promobile.app) from the email of the Workspace Owner or an Admin, with the Workspace name and invoice number. We reply within 3 business days.",
         "10.2 The specific request windows in sections 4, 5, 7 and 8 apply. Refunds under 8.3, 8.4 and 12.1 are available regardless of how long ago the original payment was made. For SLA credits, use the deadline in the SLA. Mandatory legal rights remain available.",
         "10.3 Approved refunds are issued to the original payment method where possible, or by the alternative method in 1.3. Section 8.6 governs qualifying termination refunds. Other approved refunds typically take 5–10 business days after approval, depending on your bank and payment method. We refund the applicable amount charged. Exchange-rate differences aren't compensated.",
       ],

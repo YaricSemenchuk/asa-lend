@@ -4,7 +4,7 @@ export const sla: LegalDoc = {
   slug: "sla",
   title: "Enterprise Uptime SLA",
   lede: "The availability we agree with Enterprise customers and the credits behind it.",
-  updated: "December 10, 2026",
+  updated: "December 14, 2026",
   sections: [
     {
       title: "1. Coverage and commitment",
