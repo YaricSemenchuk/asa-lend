@@ -71,9 +71,9 @@ It is shown at 1200×680.
 ## Where it runs
 
 `www.promobile.app` is the Express server of the `promobile-asa-land` repository.
-It takes `/`, `/book-a-demo` and the assets from this app, deployed on Railway as
-`asa-lend` on every push to `main`, and serves the pricing, blog, comparison and
-legal pages itself. A new page here has to be added to `LANDING_PAGES` in that
+It takes `/`, `/book-a-demo`, `/legal/*` and the assets from this app, deployed on
+Railway as `asa-lend` on every push to `main`, and serves the pricing, blog and
+comparison pages itself. A new page here has to be added to `LANDING_PAGES` in that
 server before it opens on `www`.
 
 There `/api/demo` and `/api/waitlist` are answered by the server too: requests go
@@ -159,10 +159,6 @@ The documents are in `src/content/legal/`, one file each, in English for every
 language: the texts themselves say that the English version prevails. The only
 markup is `[label](href)`. To add a document, add its file to `index.ts`; the
 list, the route and the sitemap follow. Change `updated` together with the text.
-
-`www` still serves the old site's `/legal/*` until every one of these addresses
-is in `LANDING_PAGES`, see "Where it runs". Add them together: the list on the
-page leads from one to another.
 
 ## Wait list
 

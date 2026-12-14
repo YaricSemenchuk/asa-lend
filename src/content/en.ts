@@ -5,7 +5,7 @@ export const en: Content = {
   meta: {
     title: "Promobile — Apple Ads campaign management and automation platform",
     description:
-      "Run Apple Ads past the install: one funnel from tap to revenue, rules you can test first, every feature on one plan. Free trial for 30 days or more.",
+      "Run Apple Ads past the install: one funnel from tap to revenue, rules you can test first, every core feature included. No minimum ad spend.",
     ogAlt: "Promobile — Apple Ads campaign management and automation platform",
   },
 
@@ -25,9 +25,9 @@ export const en: Content = {
 
   hero: {
     title: "Apple Ads campaign management\nand automation platform",
-    subtitle: "Every feature included. No minimum fee. Free trial for 30 days or more.",
+    subtitle: "Every core feature included. No minimum ad spend.",
     primary: "Book a demo",
-    secondary: "Start for free",
+    secondary: "Request a trial",
     loopAlt:
       "Promobile Keywords table: a rule cut three CPT bids, each old bid struck through next to the new one.",
     loopCaption: "Live product dashboard",
@@ -122,7 +122,7 @@ export const en: Content = {
       },
       {
         title: "Roles scoped per app",
-        body: "Three permission tiers, no view beyond a person's allotted apps, notifications in Slack, email or a webhook.",
+        body: "Assign Member and Viewer access by app. Workspace Owners can see all apps in their Workspace.",
         alt: "Team list with a role, app access and status for each person",
       },
       {
@@ -444,7 +444,7 @@ export const en: Content = {
       },
       {
         q: "What does the price cover?",
-        a: "$149 a month + 2% of Apple Ads spend, or $1,490 a year + the same 2%. No meter on apps, keywords, seats.",
+        a: "The Standard plan is $149 monthly or $1,490 annually, plus 2% of Apple Ads spend within the access you grant while connected on a paid plan. Apple bills your ad spend separately.",
       },
       {
         q: "What can campaigns be optimized toward?",
@@ -460,7 +460,7 @@ export const en: Content = {
       },
       {
         q: "Can multiple Apple Ads logins and people share one workspace?",
-        a: "Yes, each one confined to their own apps, at no charge per user.",
+        a: "Yes. Assign Member and Viewer access by app. Workspace Owners can see all apps in their Workspace.",
       },
       {
         q: "Can Promobile work with limited access to a client’s Apple Ads account?",
@@ -475,10 +475,10 @@ export const en: Content = {
 
   cta: {
     title: "Spend less time\non bids, more on growth",
-    lede: "Free during the trial, then $149 a month plus 2% of ad spend. No minimums, no seat fees.",
+    lede: "$149 a month plus 2% of Apple Ads spend within the access you grant while connected on a paid plan. No minimum ad spend. No seat fees.",
     pricing: "See pricing",
     primary: "Book a demo",
-    secondary: "Start for free",
+    secondary: "Request a trial",
   },
 
   waitlist: {
