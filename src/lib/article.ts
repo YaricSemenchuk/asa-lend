@@ -50,9 +50,9 @@ export function layOut(blocks: Block[] = []): Part[] {
         break;
 
       case "quote":
-        // a quote that is bold from end to end has nothing to stand out from
+        // the card already sets a quote apart, so its words are plain in the design
         if (block.text?.trim()) {
-          parts.push({ kind: "quote", text: block.text.trim().replace(BOLD, "$1") });
+          parts.push({ kind: "quote", text: block.text.replace(/\*\*([^*]+)\*\*/g, "$1") });
         }
         break;
 
