@@ -5,7 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 
 import { routing } from "@/i18n/routing";
 import { getContent } from "@/content";
-import { legalDocs } from "@/content/legal";
+import { legalDocs, legalNavNames } from "@/content/legal";
 import { Nav } from "@/components/nav/Nav";
 import { LegalNav } from "@/components/legal/LegalNav";
 import { ClosingCta } from "@/components/sections/ClosingCta";
@@ -41,7 +41,7 @@ export default async function LegalLayout({
         <div className={s.content}>
           <LegalNav
             label={c.legal.listLabel}
-            docs={legalDocs.map(({ slug, title }) => ({ slug, title }))}
+            docs={legalDocs.map(({ slug, title }) => ({ slug, title: legalNavNames[slug] ?? title }))}
           />
           {children}
         </div>

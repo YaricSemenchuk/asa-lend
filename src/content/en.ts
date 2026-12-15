@@ -25,7 +25,7 @@ export const en: Content = {
 
   hero: {
     title: "Apple Ads campaign management\nand automation platform",
-    subtitle: "Every core feature included. No minimum ad spend.",
+    subtitle: "Every feature included. No minimum fee. Free trial for 30 days or more.",
     primary: "Book a demo",
     secondary: "Start for free",
     loopAlt:
@@ -122,7 +122,7 @@ export const en: Content = {
       },
       {
         title: "Roles scoped per app",
-        body: "Assign Member and Viewer access by app. Workspace Owners can see all apps in their Workspace.",
+        body: "Four permission tiers, no view beyond a person's allotted apps, notifications in Slack, email or a webhook.",
         alt: "Team list with a role, app access and status for each person",
       },
       {
@@ -444,7 +444,7 @@ export const en: Content = {
       },
       {
         q: "What does the price cover?",
-        a: "The Standard plan is $149 monthly or $1,490 annually, plus 2% of Apple Ads spend within the access you grant while connected on a paid plan. Apple bills your ad spend separately.",
+        a: "$149 a month + 2% of Apple Ads spend, or $1,490 a year + the same 2%. No meter on apps, keywords, seats.",
       },
       {
         q: "What can campaigns be optimized toward?",
@@ -475,7 +475,7 @@ export const en: Content = {
 
   cta: {
     title: "Spend less time\non bids, more on growth",
-    lede: "$149 a month plus 2% of Apple Ads spend within the access you grant while connected on a paid plan. No minimum ad spend. No seat fees.",
+    lede: "Free during the trial, then $149 a month plus 2% of ad spend. No minimums, no seat fees.",
     pricing: "See pricing",
     primary: "Book a demo",
     secondary: "Start for free",
@@ -595,7 +595,7 @@ export const en: Content = {
     compare: "Compare",
     legal: "Legal",
     privacy: "Privacy policy",
-    terms: "Terms of Use",
+    terms: "Terms of Service",
     refunds: "Refund policy",
     cookies: "Cookies",
     cookieSettings: "Cookie settings",

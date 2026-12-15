@@ -6,7 +6,14 @@ import s from "./Cost.module.css";
 const copy = compare.price;
 
 /** The prices side by side; on the phone every row is a list of the four plans. */
-export function Cost({ price }: { price: ComparePage["price"] }) {
+export function Cost({
+  price,
+  lede = copy.lede,
+}: {
+  price: ComparePage["price"];
+  /** The page's own words above the prices, if it has them. */
+  lede?: string;
+}) {
   const plans = [...copy.columns, ...price.columns];
 
   return (
@@ -15,7 +22,7 @@ export function Cost({ price }: { price: ComparePage["price"] }) {
         <h2 className="h-section" id="cost-title">
           {copy.title}
         </h2>
-        <p>{copy.lede}</p>
+        <p>{lede}</p>
         <Link href={links.pricing}>{copy.link}</Link>
       </div>
 

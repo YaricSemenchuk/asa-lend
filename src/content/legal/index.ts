@@ -13,4 +13,15 @@ import { sla } from "./sla";
  */
 export const legalDocs: LegalDoc[] = [terms, privacy, refunds, cookies, dpa, sla];
 
+/**
+ * The names in the list on the page, in the words of the design; the documents
+ * keep their own titles. A document missing here is listed by its title.
+ */
+export const legalNavNames: Record<string, string> = {
+  terms: "Terms of Service",
+  privacy: "Privacy policy",
+  refunds: "Refund policy",
+  cookies: "Cookies",
+};
+
 export type { LegalDoc, LegalTable } from "./types";

@@ -22,8 +22,11 @@ const groups: { title: string; rows: Row[] }[] = [
       ],
       ["Custom Product Page tests", "Split and Rotation tests", true, true],
       ["Bulk actions", "Across countries and apps", true, true],
-      ["Campaign setup and migration", "", "Kickoff call", "Done with your team"],
     ],
+  },
+  {
+    title: "Campaign setup and migration",
+    rows: [["Kickoff call", "", "Done with your team", "Done with your team"]],
   },
   {
     title: "Automation",
@@ -39,7 +42,7 @@ const groups: { title: string; rows: Row[] }[] = [
         "Every 15 min, hourly, daily, weekly",
       ],
       ["Dry-run", "Replay a rule on the last 7 days", true, true],
-      ["Guardrails", "Bid limits, a daily rule action limit, cooldown and a conflict check", true, true],
+      ["Guardrails", "Bid floor and ceiling, daily cap, cooldown, conflict check", true, true],
       ["Alerts", "", "Email, Slack, custom webhooks", "Email, Slack, custom webhooks"],
       ["Activity log", "Every action with Ok or Failed status", true, true],
     ],
@@ -100,7 +103,7 @@ const groups: { title: string; rows: Row[] }[] = [
     title: "Team and access",
     rows: [
       ["Seats", "", "Unlimited", "Unlimited"],
-      ["Roles with app-level access controls", "", true, true],
+      ["Roles", "Scoped per app, client accounts kept separate", "4 roles", "4 roles"],
       ["SSO (SAML)", "", false, true],
     ],
   },
@@ -117,7 +120,7 @@ const groups: { title: string; rows: Row[] }[] = [
       ["Support channel", "", true, true],
       ["Dedicated account manager", "", true, true],
       ["Team onboarding and training", "", false, true],
-      ["Uptime SLA", "Monthly availability target agreed in the Enterprise Order", false, true],
+      ["Uptime SLA", "", false, true],
     ],
   },
   {
@@ -125,9 +128,8 @@ const groups: { title: string; rows: Row[] }[] = [
     rows: [
       ["Price", "", "$149/mo + 2% of spend", "Custom"],
       ["Payment", "", "Card and Invoice", "Card and Invoice"],
-      ["[Standard DPA](/legal/dpa)", "", true, true],
-      ["Custom contract terms and security review", "", false, true],
-      ["Trial availability", "", "By arrangement", "By arrangement"],
+      ["Security review, DPA, custom terms", "", false, true],
+      ["Early access", "", "Up to 90 days", "Up to 90 days"],
     ],
   },
 ];
@@ -139,23 +141,23 @@ export const pricing = {
   },
   hero: {
     /** The line break is the design's, for wide screens. */
-    title: "Apple Ads management\nat any spend",
+    title: "One plan for your Apple Ads,\nat any spend",
     lede: "Full access to every feature",
   },
   showMore: "Show more",
   standard: {
-    name: "Standard",
+    name: "Promobile",
     tagline: "For growing apps",
     yearly: "Yearly",
     badge: "Save $298",
     price: {
       yearly: {
         amount: "$1,490",
-        note: "per year, plus 2% of the Apple Ads spend within the access you grant while connected on a paid plan",
+        note: "per year + 2% of ad spend",
       },
       monthly: {
         amount: "$149",
-        note: "per month, plus 2% of the Apple Ads spend within the access you grant while connected on a paid plan",
+        note: "per month + 2% of ad spend",
       },
     },
     cta: "Book a demo",
@@ -182,10 +184,10 @@ export const pricing = {
     tagline: "For teams scaling with confidence",
     price: { amount: "Custom", note: "Custom percentage of ad spend" },
     cta: "Talk to sales",
-    includedTitle: "Everything in Standard, plus:",
+    includedTitle: "Everything in Promobile, plus:",
     included: [
       { icon: "person", text: "Dedicated manager, priority support" },
-      { icon: "file", text: "Contract terms: annual contract, invoicing, custom terms and security review" },
+      { icon: "file", text: "Contract terms: annual contract, invoicing, DPA and security questionnaire" },
       { icon: "key", text: "Access and reliability: SAML SSO and uptime SLA" },
       { icon: "book", text: "Team onboarding: rule migration, campaign setup and training" },
       { icon: "copy", text: "Rule templates built for your portfolio" },
@@ -224,11 +226,11 @@ export const pricing = {
     items: [
       {
         q: "How is Promobile priced?",
-        a: "The Standard plan is $149/month or $1,490/year, plus 2% of the Apple Ads spend within the access you grant while connected on a paid plan. Apple bills your ad spend separately.",
+        a: "One plan: $149/month or $1,490/year, plus 2% of ad spend. The fee covers the platform only, and Apple Ads spend is billed by Apple.",
       },
       {
         q: "How is the 2% fee calculated?",
-        a: "We charge 2% on all Apple Ads spend in the accounts and campaign groups we can access while connected on a paid plan. That includes manually managed campaigns and connections with read-only access. Apple bills your ad spend separately.",
+        a: "2% of the Apple Ads spend in the campaigns Promobile manages during the billing month.",
       },
       {
         q: "When does Enterprise make sense?",

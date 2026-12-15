@@ -16,12 +16,6 @@ export const blog = {
   published: "Published",
   breadcrumbLabel: "Breadcrumb",
   contents: "On this page",
-  /** The closing call as the blog frames word it; other pages follow the terms. */
-  cta: {
-    lede: "Free during the trial, then $149 a month plus 2% of ad spend. No minimums, no seat fees.",
-  },
-  /** The footer's link to /legal/terms, also in the words of the frames. */
-  terms: "Terms of Service",
 };
 
 /**

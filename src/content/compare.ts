@@ -3,8 +3,8 @@
  * `[label](href)` links are honoured in the answers.
  *
  * Competitor figures are the ones each vendor publishes; CHECKED is the day they
- * were last read. What is said about our own price and trial repeats the terms
- * and /pricing, so change them together.
+ * were last read. What is said about our own price and trial repeats /pricing
+ * and the design, so change them together.
  */
 import type { Cell } from "./pricing";
 
@@ -33,6 +33,10 @@ export type ComparePage = {
   };
   /** The last question: running both tools side by side. */
   both: { q: string; a: string };
+  /** "Migrate now" next to "Book a demo" at the top; the design has it on Asapty only. */
+  migrateInHero?: boolean;
+  /** This page's own words above the prices, in place of `compare.price.lede`. */
+  priceLede?: string;
 };
 
 const CHECKED = "17 November 2026";
@@ -47,7 +51,7 @@ const refresh = "Every 6 hours, campaigns live";
 const history = "90 days daily + 30 days hourly";
 const monthly = "$149/mo + 2% of spend";
 const annual = "$1,490/yr + 2% of spend";
-const trial = "By arrangement";
+const trial = "Up to 90 days";
 
 const bothAnswer =
   "Yes, while you evaluate. Your campaigns stay in your Apple Ads account. Keep automations on in one tool only, so one system changes your bids.";
@@ -70,7 +74,7 @@ export const compare = {
   migrateNow: "Migrate now",
   hero: {
     lede: "Optimize Apple Ads for ROAS with revenue tracked down to each keyword",
-    note: "Trial availability and duration are set by Promobile",
+    note: "Apply for early access: a limited number of teams get up to 90 days free",
   },
   different: {
     title: "What makes Promobile different",
@@ -128,7 +132,7 @@ export const compare = {
   },
   price: {
     title: "What it costs",
-    lede: "Every feature on one plan. No minimum ad spend. Enterprise includes custom pricing and an uptime SLA. We agree the monthly availability target in your Enterprise Order. Apple Ads spend is billed by Apple.",
+    lede: "Every feature on one plan, at any spend. Enterprise adds a custom rate, an SLA and a specialist who can run your campaigns. Apple Ads spend is billed by Apple.",
     link: "See pricing",
     columns: ["Promobile", "Promobile Enterprise"],
     /** Each row's name, then Promobile and Promobile Enterprise. */
@@ -138,7 +142,7 @@ export const compare = {
       ["Annual billing", annual, "Annual contract"],
       ["ASO tools", "Included", "Included"],
     ],
-    note: "Your agreed rates stay the same while you continue paying for the same subscription",
+    note: "Join Promobile during early access and your rate stays the same for as long as you are a customer",
   },
   migrate: {
     title: "Live in minutes, nothing to migrate",
@@ -160,7 +164,7 @@ export const compare = {
     chips: ["Campaigns", "Keywords", "Bids", "Rules"],
   },
   banner: {
-    title: "No minimum ad spend",
+    title: "Early access up to 90 days",
     text: "Book a 30-minute walkthrough with your own campaign data",
   },
   faq: {
@@ -168,7 +172,7 @@ export const compare = {
     items: [
       {
         q: "How is Promobile priced?",
-        a: "$149/mo + 2% of spend, or $1,490/yr + 2% of spend on annual billing. No minimum ad spend. Enterprise has a custom rate. Apple bills ad spend separately.",
+        a: "$149/mo + 2% of spend, or $1,490/yr + 2% of spend on annual billing. Enterprise has a custom rate. Apple bills ad spend separately.",
       },
       {
         q: "Is there a free trial?",
@@ -227,7 +231,7 @@ const asapty: ComparePage = {
           ["SKAG (one keyword per ad group)", true, true, true],
           ["Keyword discovery campaigns", true, true, true],
           ["Automatic campaign split by country", true, np, np],
-          ["Custom Product Page testing", true, np, true],
+          ["Custom Product Page testing", "Coming soon", np, true],
           ["Bulk actions", true, true, true],
         ],
       },
@@ -338,6 +342,7 @@ const asapty: ComparePage = {
     ],
   },
   both: { q: "Can I run Promobile and Asapty at the same time?", a: bothAnswer },
+  migrateInHero: true,
 };
 
 const splitmetrics: ComparePage = {
@@ -640,6 +645,8 @@ const apptweak: ComparePage = {
     q: "Can I run Promobile and AppTweak Campaign Manager at the same time?",
     a: "Yes, while you evaluate. Keep automations on in one tool only, so one system changes your bids.",
   },
+  priceLede:
+    "Every feature on one plan, at any spend. Enterprise adds a custom rate, a dedicated manager and an SLA. Apple Ads spend is billed by Apple.",
 };
 
 const mobileaction: ComparePage = {
