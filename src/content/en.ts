@@ -460,7 +460,7 @@ export const en: Content = {
       },
       {
         q: "Can multiple Apple Ads logins and people share one workspace?",
-        a: "Yes. Assign Member and Viewer access by app. Workspace Owners can see all apps in their Workspace.",
+        a: "Yes, each one confined to their own apps, at no charge per user.",
       },
       {
         q: "Can Promobile work with limited access to a client’s Apple Ads account?",
