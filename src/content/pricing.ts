@@ -238,11 +238,11 @@ export const pricing = {
       },
       {
         q: "Is there a free trial?",
-        a: "Trial availability and duration are set by Promobile. [Contact us to request a trial.](#sales)",
+        a: "During early access, a limited number of teams get up to 90 days free. [Apply for a free trial during your demo call.](/book-a-demo)",
       },
       {
         q: "Will my price go up?",
-        a: "Your agreed base fee and usage fee percentage stay the same while you continue paying for the same subscription. If the subscription ends and you sign up again, the rates available then apply.",
+        a: "No. Your pricing stays at $149/month or $1,490/year plus 2% of ad spend. As your ad spend grows we can discuss a lower percentage for your account.",
       },
       {
         q: "Is an MMP required?",
@@ -250,11 +250,11 @@ export const pricing = {
       },
       {
         q: "How many people and apps can I add?",
-        a: "There is no seat limit and no app limit. Roles with app-level access controls let agencies keep client accounts separate.",
+        a: "There is no seat limit and no app limit. Four roles with app-level permissions let agencies keep client accounts separate.",
       },
       {
-        q: "Can I cancel my subscription?",
-        a: "You can cancel a monthly subscription at any time and keep access until the end of the paid period. See our [Refund Policy](/legal/refunds) for annual refunds and early termination.",
+        q: "Can I cancel subscription?",
+        a: "Monthly plans can be cancelled at any time; see the [refund policy](/legal/refunds) for annual plans.",
       },
     ],
   },
