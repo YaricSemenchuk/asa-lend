@@ -243,6 +243,7 @@
 .planName {
   font-size: var(--h3);
   line-height: var(--h3-lh);
+  font-weight: 600;
 }
 
 .planNote {
@@ -493,12 +494,19 @@
     max-width: calc(37.4% - 24px);
   }
 
+  /* 11, not the design's 12: the label column is 133.9 here, not 134, and
+     the lines must break where the design breaks them */
   .table tbody th {
-    padding-right: 10px;
+    padding-right: 11px;
   }
 
   .table td {
     padding-inline: 10px;
+  }
+
+  /* a one-line row keeps 56 with its divider, as in the phone design */
+  .table tbody tr:not(.group) > * {
+    height: 56px;
   }
 }
 
@@ -557,6 +565,11 @@
 
   .table thead th:first-child {
     height: 132px;
+  }
+
+  /* a one-line row keeps 56 with its divider, as in the 1280 design */
+  .table tbody tr:not(.group) > * {
+    height: 56px;
   }
 
   .sub {

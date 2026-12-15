@@ -63,11 +63,7 @@ export default async function ComparisonPage({ params }: Props) {
           current={page.table.title}
         />
       </div>
-      <CompareHero
-        eyebrow={page.hero.eyebrow}
-        title={page.hero.title}
-        migrate={page.migrateInHero}
-      />
+      <CompareHero eyebrow={page.hero.eyebrow} title={page.hero.title} />
       <Different />
       <CompareTable table={page.table} prices={page.price.rows[1]} />
       <Funnel copy={compare.team} Scenes={TeamScenes} />

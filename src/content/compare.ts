@@ -33,8 +33,6 @@ export type ComparePage = {
   };
   /** The last question: running both tools side by side. */
   both: { q: string; a: string };
-  /** "Migrate now" next to "Book a demo" at the top; the design has it on Asapty only. */
-  migrateInHero?: boolean;
   /** This page's own words above the prices, in place of `compare.price.lede`. */
   priceLede?: string;
 };
@@ -326,7 +324,7 @@ const asapty: ComparePage = {
           ["Monthly billing", monthly, "Free up to $10K/mo spend, then $200/mo", "From $400/mo"],
           ["Annual billing", annual, np, np],
           ["Ad spend limit", "Unlimited", np, np],
-          ["Free trial", trial, "2 weeks above $10K/mo spend", "2 weeks"],
+          ["Free trial", trial, "2 weeks above $10K/\u200Bmo spend", "2 weeks"],
         ],
       },
     ],
@@ -342,7 +340,6 @@ const asapty: ComparePage = {
     ],
   },
   both: { q: "Can I run Promobile and Asapty at the same time?", a: bothAnswer },
-  migrateInHero: true,
 };
 
 const splitmetrics: ComparePage = {

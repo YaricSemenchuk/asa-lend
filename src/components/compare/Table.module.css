@@ -187,9 +187,20 @@
     padding-inline: 0 12px;
   }
 
+  /* on the phone the divider sits inside the row's 16px, it does not add a pixel */
+  .table tbody tr:not(.group) :is(th, td) {
+    padding-bottom: 15px;
+  }
+
+  /* a one-line row is 56 with its divider whether it holds a word or an icon */
+  .table tbody tr:not(.group) {
+    min-height: 56px;
+  }
+
   .table .group th {
     width: 37.4%;
     padding-block: 24px 8px;
+    padding-right: 16px;
   }
 
   /* one plan of the competitor at a time */
@@ -259,10 +270,11 @@
     align-items: stretch;
   }
 
+  /* no side padding: the plan's name takes the whole 112 of its column */
   .table .heads th {
     display: grid;
     place-items: center;
-    padding: 12px 4px;
+    padding: 12px 0;
   }
 
   .table .heads th:nth-child(2) {

@@ -203,7 +203,7 @@ export const pricing = {
     /** Under the plan's name in the head of the table. */
     notes: {
       monthly: "$149/mo + 2% of spend",
-      yearly: "$1,490 per year + 2% of ad spend",
+      yearly: "$1,490/yr + 2% of spend",
       enterprise: "Custom pricing",
     },
     /** Takes the place of the Price row while the switch is on Yearly. */

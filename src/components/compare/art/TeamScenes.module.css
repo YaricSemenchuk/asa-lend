@@ -235,10 +235,12 @@
 }
 
 @media (max-width: 767px) {
+  /* 40 to the list below, as in the design of /vs; home keeps the section's 24 */
   .plate {
     order: 2;
     aspect-ratio: 390 / 224;
     margin-inline: calc(-1 * var(--gutter));
+    margin-bottom: 16px;
   }
 
   .plate::after {

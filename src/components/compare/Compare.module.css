@@ -316,8 +316,10 @@
     line-height: 18px;
   }
 
+  /* the design breaks the line before "for Apple Ads?", not in the middle */
   .hero h1 {
-    max-width: 700px;
+    max-width: 960px;
+    text-wrap: wrap;
   }
 
   .different > ul {
