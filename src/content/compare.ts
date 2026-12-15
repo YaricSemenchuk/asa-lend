@@ -174,7 +174,7 @@ export const compare = {
       },
       {
         q: "Is there a free trial?",
-        a: "Trial availability and duration are set by Promobile.",
+        a: "Yes, up to 90 days during early access with no cap on ad spend.",
       },
       { q: "What does the plan include?", a: "All features in one plan." },
       {
