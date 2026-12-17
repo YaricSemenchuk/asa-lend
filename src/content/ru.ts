@@ -593,7 +593,7 @@ export const ru: Content = {
   },
 
   footer: {
-    tagline: "Управление и автоматизация кампаний Apple Ads",
+    support: "Связаться с командой",
     company: "Компания",
     pricing: "Тариф",
     blog: "Блог",

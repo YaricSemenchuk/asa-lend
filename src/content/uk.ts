@@ -593,7 +593,7 @@ export const uk: Content = {
   },
 
   footer: {
-    tagline: "Керування та автоматизація кампаній Apple Ads",
+    support: "Зв’язатися з командою",
     company: "Компанія",
     pricing: "Тариф",
     blog: "Блог",

@@ -587,7 +587,7 @@ export const en: Content = {
   },
 
   footer: {
-    tagline: "Apple Ads Campaign Management and Automation",
+    support: "Talk to the team",
     company: "Company",
     pricing: "Pricing",
     blog: "Blog",
