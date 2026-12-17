@@ -215,7 +215,8 @@ export type Content = {
   };
 
   footer: {
-    tagline: string;
+    /** Heading over the support address in the brand column. */
+    support: string;
     company: string;
     pricing: string;
     blog: string;

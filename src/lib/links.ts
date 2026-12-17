@@ -1,3 +1,6 @@
+/** The address the footer shows under "Talk to the team". */
+export const supportEmail = "support@promobile.app";
+
 /**
  * Every outbound destination in one place. Swap these once the real
  * wait-list backend is decided; nothing else changes.
@@ -22,6 +25,7 @@ export const links = {
   cookies: "/legal/cookies",
 
   email: "mailto:hello@promobile.app",
+  support: `mailto:${supportEmail}`,
   careers: "https://www.linkedin.com/company/promobile-app/jobs/",
   linkedin: "https://www.linkedin.com/company/promobile-app/",
   instagram: "https://www.instagram.com/promobile_app/",

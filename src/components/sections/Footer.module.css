@@ -90,9 +90,16 @@
   height: 41px;
 }
 
-.tagline {
-  max-width: 270px;
-  color: var(--text-secondary);
+.support {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.support a {
+  text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 .socials {
@@ -169,7 +176,8 @@
 
 @media (hover: hover) {
   .links a:hover,
-  .links button:hover {
+  .links button:hover,
+  .support a:hover {
     color: var(--text-accent);
   }
 
@@ -251,10 +259,6 @@
     margin-bottom: 24px;
   }
 
-  .tagline {
-    max-width: none;
-  }
-
   .legal {
     flex-direction: column;
     align-items: flex-start;
@@ -299,11 +303,6 @@
     margin-top: 64px;
   }
 
-  .tagline {
-    font-size: 14px;
-    line-height: 20px;
-  }
-
   .socials a {
     width: 40px;
     height: 40px;
@@ -316,6 +315,7 @@
   }
 
   .columns h3,
+  .support,
   .links,
   .legal {
     font-size: 12px;

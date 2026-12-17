@@ -3,7 +3,7 @@ import type { Content } from "@/content";
 import { CookieSettings } from "@/components/CookieBanner";
 import { LangSwitch } from "@/components/nav/LangSwitch";
 import { Logo } from "@/components/ui/Logo";
-import { links } from "@/lib/links";
+import { links, supportEmail } from "@/lib/links";
 import s from "./Footer.module.css";
 
 const COMPETITORS = [
@@ -59,7 +59,10 @@ export function Footer({
             <a href={home} className={s.logo} aria-label="Promobile">
               <Logo />
             </a>
-            <p className={s.tagline}>{copy.tagline}</p>
+            <div className={s.support}>
+              <h3>{copy.support}</h3>
+              <a href={links.support}>{supportEmail}</a>
+            </div>
             <ul className={s.socials}>
               {SOCIALS.map((social) => (
                 <li key={social.name}>
